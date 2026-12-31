@@ -1,0 +1,71 @@
+# The files that a pull request cannot change without a maintainer's approval. GitHub reads this list from main and never from the
+# pull request, so a pull request cannot take itself off it. It works once "Require review from Code Owners" is on for main:
+# docs/maintaining.md says where. `npm run pulls` reads the same list, and calls these files `guarded`.
+#
+# The owner is a team, so that a new maintainer joins the team and this file stays as it is. The team must be visible in the
+# organization and have write access to this repository, or GitHub assigns nobody and says so only on this file's page.
+#
+# What belongs here: whatever runs on a maintainer's computer or on the server, or with their keys, or tells an AI agent what to do,
+# and the checks that hold a pull request to the rules. The last line that fits a file is the one that counts.
+
+# Settings, licenses, the build and the instructions for agents: every file that lies at the top. The credits are for everybody.
+/* @SnapYard/maintainers
+/CREDITS.md
+
+# The same names in any folder. npm, git and AI agents obey them wherever they lie.
+package.json @SnapYard/maintainers
+package-lock.json @SnapYard/maintainers
+.npmrc @SnapYard/maintainers
+.gitattributes @SnapYard/maintainers
+.gitmodules @SnapYard/maintainers
+AGENTS.md @SnapYard/maintainers
+CLAUDE.md @SnapYard/maintainers
+CLAUDE.local.md @SnapYard/maintainers
+GEMINI.md @SnapYard/maintainers
+SKILL.md @SnapYard/maintainers
+.mcp.json @SnapYard/maintainers
+.env* @SnapYard/maintainers
+
+# What GitHub runs, and folders whose settings can start a program when an editor or an agent opens the project.
+/.github/ @SnapYard/maintainers
+.claude/ @SnapYard/maintainers
+.codex/ @SnapYard/maintainers
+.agents/ @SnapYard/maintainers
+.cursor/ @SnapYard/maintainers
+.gemini/ @SnapYard/maintainers
+.vscode/ @SnapYard/maintainers
+.idea/ @SnapYard/maintainers
+.devcontainer/ @SnapYard/maintainers
+.husky/ @SnapYard/maintainers
+/docs/skills/ @SnapYard/maintainers
+
+# What runs with keys, on the server, or on the computer that publishes.
+/scripts/ @SnapYard/maintainers
+/relay/ @SnapYard/maintainers
+/accounts/ @SnapYard/maintainers
+/discord/ @SnapYard/maintainers
+/audio/ @SnapYard/maintainers
+/src/places/ @SnapYard/maintainers
+/tests/version-list.ts @SnapYard/maintainers
+
+# What runs whenever a maintainer builds a model, whichever it is. The recipes run then too: read them first.
+/blender/*.mjs @SnapYard/maintainers
+/blender/*.ts @SnapYard/maintainers
+/blender/build_assets.py @SnapYard/maintainers
+/blender/kit.py @SnapYard/maintainers
+/blender/pack.py @SnapYard/maintainers
+/blender/far.py @SnapYard/maintainers
+/blender/bake.py @SnapYard/maintainers
+
+# What the site says about privacy and its terms, and what players have saved.
+/public/* @SnapYard/maintainers
+/tests/fixtures/saves/ @SnapYard/maintainers
+
+# The checks on everything that is sent in.
+/tests/tree.test.ts @SnapYard/maintainers
+/tests/open-sounds.test.ts @SnapYard/maintainers
+/tests/open-recordings.ts @SnapYard/maintainers
+/tests/model-files.test.ts @SnapYard/maintainers
+/tests/glb.ts @SnapYard/maintainers
+/tests/made.test.ts @SnapYard/maintainers
+/tests/standards.test.ts @SnapYard/maintainers

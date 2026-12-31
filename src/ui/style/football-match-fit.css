@@ -1,0 +1,231 @@
+/* The clock and the kicks on smaller screens. */
+@media (max-width: 1250px) {
+  .gridiron .bay-tip {
+    display: none;
+  }
+  .gridiron .bay-watch {
+    font-size: 0.84em;
+  }
+}
+@media (max-width: 1100px) {
+  .gridiron .bay-format {
+    min-width: auto;
+  }
+  .bay-timed .bay-score-team span {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  .gridiron .bay-timed .bay-score-team {
+    padding-inline: 0.44em;
+  }
+  .gridiron .bay-format .glyph:first-child,
+  .bay-kicks kbd,
+  .bay-lane kbd,
+  .bay-manage kbd {
+    display: none;
+  }
+  .bay-huddle:has(.bay-kicks) .bay-call-name {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .gridiron .bay-unit {
+    gap: 10px;
+  }
+  .gridiron .bay-strategy {
+    flex-direction: column;
+    gap: 0.4em;
+    text-align: center;
+  }
+  .bay-huddle .bay-strategies {
+    gap: 7px;
+  }
+  .gridiron .bay-lane {
+    gap: 0.24em;
+  }
+  .bay-strategy > svg,
+  .bay-strategy > .glyph,
+  .bay-lane > svg {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  .bay-huddle:has(.bay-kicks) .call-together {
+    display: none;
+  }
+  .bay-strategy small {
+    font-size: 0.71em;
+  }
+  .bay-job:has(~ .bay-timed) .bay-assignment small {
+    display: none;
+  }
+}
+@media (max-width: 570px) {
+  .gridiron .bay-format {
+    position: absolute;
+    bottom: auto;
+    left: calc(-1 * var(--edge) + 50vw);
+    transform: translateX(-50%);
+    top: calc(var(--roof) + var(--floor) + 54px - 100dvh + 100%);
+    padding-inline: 0.62em;
+    gap: 0.4em;
+  }
+  .gridiron .bay-format .glyph:first-child {
+    display: flex;
+  }
+  .bay-timed .bay-down {
+    min-width: 5.2em;
+    padding: 0.38em 0.3em;
+  }
+  .bay-timed .bay-period {
+    min-width: 3.85em;
+  }
+  .bay-timed .bay-score-team {
+    gap: 0.17em;
+  }
+  .bay-manage {
+    top: calc(56px + 3.35em);
+    gap: 0.36em;
+  }
+  .gridiron .bay-manage .bay-btn,
+  .bay-notice {
+    font-size: 14px;
+    min-height: 39px;
+  }
+  .bay-strategies:has(.bay-strategy) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bay-strategy > span > small {
+    font-size: 12px;
+  }
+  .gridiron .bay-strategy {
+    min-height: 61px;
+    flex-direction: row;
+    text-align: left;
+    font-size: 15px;
+  }
+  .bay-strategy:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .gridiron .bay-strategies .bay-lane {
+    flex-direction: column;
+    min-height: 65px;
+  }
+  .bay-kickbox .bay-primary kbd,
+  .bay-ballflight .bay-primary kbd {
+    display: none;
+  }
+  .bay-kickbox {
+    padding: 0.88em;
+  }
+  .bay-kickhead b {
+    font-size: 1.17em;
+  }
+  .bay-result h2 {
+    font-size: clamp(22px, 6.1vw, 31px);
+  }
+  .bay-ballflight {
+    gap: 10px;
+  }
+  .bay-huddle .bay-kicks {
+    font-size: 14px;
+  }
+  .bay-unit header .bay-breeze {
+    font-size: 13px;
+  }
+}
+@media (max-height: 490px) {
+  .gridiron .bay-unit {
+    padding: 0.57em 0.77em;
+    gap: 8px;
+  }
+  .gridiron :is(.bay-strategy, .bay-lane) {
+    min-height: 47px;
+    flex-direction: row;
+  }
+  .bay-strategy small,
+  .bay-strategy svg,
+  .bay-strategy .glyph,
+  .gridiron .bay-kicks svg {
+    display: none;
+  }
+  .gridiron .bay-kickbox,
+  .gridiron .bay-ballflight {
+    gap: 8px;
+    padding: 0.7em 0.94em;
+  }
+  .bay-kickbox {
+    width: min(420px, 93vw);
+    font-size: 14px;
+  }
+  .bay-kickbox .bay-primary kbd,
+  .bay-ballflight .bay-primary kbd {
+    display: none;
+  }
+  .bay-manage .bay-btn,
+  .bay-notice {
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .gridiron .bay-format {
+    position: relative;
+    bottom: auto;
+    top: auto;
+    left: auto;
+    transform: none;
+    gap: 0.13em;
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 490px) and (max-width: 760px) {
+  .gridiron .bay-room footer .bay-format {
+    padding-inline: 0.56em;
+    min-width: 83px;
+  }
+  .gridiron .bay-unit .bay-strategies:has(.bay-strategy) {
+    display: flex;
+    gap: 5px;
+  }
+  .gridiron .bay-unit .bay-strategy {
+    flex: 1;
+    font-size: 14px;
+    padding: 0.2em;
+    line-height: 1;
+    text-align: center;
+  }
+}
+@media (max-height: 375px) and (min-width: 540px) {
+  .gridiron .bay-manage {
+    top: calc(100% + 4px);
+  }
+  .gridiron .bay-ribbon .bay-job {
+    position: static;
+  }
+  .gridiron .bay-ribbon .bay-score {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .gridiron .bay-manage .bay-btn,
+  .gridiron .bay-notice {
+    min-height: 34px;
+  }
+}
+@media (max-width: 360px) {
+  .gridiron .bay-ribbon .bay-down {
+    min-width: 4.75em;
+    font-size: 0.92em;
+  }
+  .gridiron .bay-ribbon .bay-timed .bay-score-team {
+    padding-inline: 0.27em;
+  }
+}
+
+.bay-time .bay-urgent {
+  background: #bd2415;
+  color: white;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}

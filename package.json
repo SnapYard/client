@@ -1,0 +1,70 @@
+{
+  "name": "snapyard",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A brick-building sandbox in the browser, with real physics, battles and friends",
+  "homepage": "https://github.com/SnapYard/client#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SnapYard/client.git"
+  },
+  "bugs": "https://github.com/SnapYard/client/issues",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "imports": {
+    "#places": {
+      "node": "./src/places/disk.ts",
+      "default": "./src/places/page.ts"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "relay": "node relay/server.ts",
+    "relay:cells": "node relay/local.ts",
+    "dev:online": "vite --mode online --host",
+    "accounts": "npm start --prefix accounts",
+    "dev:accounts": "vite --mode accounts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.ts",
+    "test:group": "node tests/group-run.mjs test",
+    "groups": "node tests/group-run.mjs",
+    "catalog": "node blender/dump-catalog.ts",
+    "audio": "node audio/fetch.mjs",
+    "assets": "node blender/build.mjs",
+    "lint": "oxlint",
+    "check": "npm run format:check && npm run lint && tsc --noEmit && npm test",
+    "models": "node blender/build.mjs parts",
+    "scenes": "node tests/scenes-run.mjs",
+    "places": "node scripts/check-places.ts",
+    "raise": "node scripts/raise-version.ts",
+    "pairs": "node scripts/make-pairs.ts",
+    "pulls": "node scripts/pulls.ts",
+    "format": "prettier --write \"**/*.{ts,mjs,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs,css}\""
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@discord/embedded-app-sdk": "^2.5.0",
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "firebase": "^13.5.1",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "ws": "^8.23.4"
+  },
+  "engines": {
+    "node": ">=24.12"
+  }
+}

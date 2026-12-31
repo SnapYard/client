@@ -1,0 +1,51 @@
+{
+  "id": "sun-shelf",
+  "name": "Sun Shelf",
+  "world": "desert",
+  "at": [504, -56],
+  "land": {
+    "base": 6,
+    "rough": { "scale": 0.05, "seed": 21, "octaves": 3, "height": 1 },
+    "fine": { "scale": 0.11, "seed": 8, "octaves": 2, "height": 0.3 },
+    "coast": { "radius": 80, "beach": 30 },
+    "forms": [
+      { "shape": "flat", "name": "lane", "x": -38.5, "z": 0, "rx": 9, "rz": 40, "blend": 16, "plates": 40 },
+      { "shape": "flat", "name": "shelf", "x": -10, "z": 0, "rx": 20, "rz": 30, "blend": 0.7, "plates": 115 }
+    ]
+  },
+  "surfaces": {
+    "sand": { "color": "#d9a766", "soft": true },
+    "rock": "#a8593a",
+    "ember": { "color": "#ff9a3c", "glow": 0.4 }
+  },
+  "ground": [
+    { "ground": "ember", "in": "shelf", "x": { "above": 6 }, "z": { "above": 26 } },
+    { "ground": "rock", "in": "shelf", "over": 0.05 },
+    { "ground": "sand" }
+  ],
+  "landing": { "at": [-30, 0], "out": -1, "name": "Sun Landing", "deck": 115 },
+  "finds": [
+    {
+      "id": "visor",
+      "at": [4, 16.5, 8],
+      "model": "cinderPrize",
+      "glow": "#ffd27a",
+      "take": "Take the sun visor",
+      "guide": "Shelf",
+      "outfit": { "name": "Shelf Keeper", "look": { "skin": "plain honey", "shirt": "plain midnight black" } }
+    }
+  ],
+  "people": [
+    {
+      "id": "sefa",
+      "name": "Sefa",
+      "look": { "skin": "plain amber", "shirt": "plain midnight black" },
+      "walk": [
+        [-20, -4],
+        [-14, 4]
+      ],
+      "greeting": "The worms wait for you here."
+    }
+  ],
+  "labels": [{ "text": "Shelf", "x": -10, "z": 0 }]
+}

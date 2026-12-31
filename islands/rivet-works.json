@@ -1,0 +1,56 @@
+{
+  "id": "rivet-works",
+  "name": "Rivet Works",
+  "about": "Solve nine engineering challenges with a limited supply of bricks",
+  "search": "engineering island build challenge physics workbench test cars ramp stadium egg drop vehicle racing bridges boat plane water captain finn rescue co-op puzzles",
+  "order": 2.5,
+  "landmarks": [{ "kind": "foundry", "x": 0, "y": 2.52, "z": -9 }],
+  "engineering": { "yard": "proving-ground" },
+  "heights": {
+    "base": 3.36,
+    "coast": { "radius": 204, "vary": 14, "seed": 511 },
+    "noise": [{ "scale": 0.023, "height": 2.5, "octaves": 4, "seed": 47 }],
+    "mountains": { "seed": 691, "list": [
+      {"x":-75,"z":-152,"rx":46,"rz":29,"height":40,"ridge":38},
+      {"x":-37,"z":-132,"rx":23,"rz":31,"height":23,"ridge":32},
+      {"x":-117,"z":-113,"rx":24,"rz":26,"height":25,"ridge":31},
+      {"x":-162,"z":-86,"rx":19,"rz":35,"height":20,"ridge":28},
+      {"x":6,"z":-152,"rx":30,"rz":32,"height":17,"ridge":14},
+      {"x":41,"z":-86,"rx":17,"rz":24,"height":8,"ridge":9}
+    ] },
+    "mesas": { "seed": 89, "list": [
+      {"x":-159,"z":46,"rx":37,"rz":62,"height":15},
+      {"x":-85,"z":54,"rx":34,"rz":57,"height":8},
+      {"x":-104,"z":122,"rx":21,"rz":24,"height":21},
+      {"x":-142,"z":105,"rx":16,"rz":15,"height":12}
+    ] }
+  },
+  "road": [[-58,5],[-133,-13],[-147,-38],[-100,-48],[-72,-30],[-34,-35],[25,-51],[55,-33],[103,-21],[120,13],[115,56],[79,102],[35,94],[5,72],[-30,68],[-46,45]],
+  "ground": [
+    {"ground":"sand","height":{"below":2.18}},
+    {"ground":"snow","height":{"above":29}},
+    {"ground":"dirt","near":{"x":-133,"z":62,"below":89}},
+    {"ground":"rock","height":{"above":12}},
+    {"ground":"grass"}
+  ],
+  "plants": [
+    {"plant":{"pine":0.046,"boulder":0.011},"on":["snow","rock"]},
+    {"plant":{"cactus":0.009,"scrub":0.016,"crag":0.004,"rock":0.011},"on":["dirt"]},
+    {"plant":{"palm":0.015,"rock":0.012},"on":["sand"],"height":{"above":0.45},"near":{"x":0,"z":0,"above":138}},
+    {"plant":{"pine":0.012,"oak":0.007,"birch":0.005,"boulder":0.002,"flower":0.035},"on":["grass"],"patches":{"scale":0.038,"seed":337,"octaves":3,"over":0.15}}
+  ],
+  "colors": {
+    "grass":["#72bf49","#6aba47","#6cb746","#77c04c"],
+    "sand":["#f6cf87","#efc476","#f4d594"],
+    "rock":["#82889a","#77808e","#8e94a1","#686e84"],
+    "snow":["#fafbff","#e9f5fb","#c9e1ee"],
+    "yard":["#98a8b4","#a4b2ba"],
+    "road":["#39444f"],
+    "dirt":["#ce6534","#c95a2b","#e58040","#df7334","#e87c3a"],
+    "floor":"#074663"
+  },
+  "sky":{"map":"sky","light":"#fff2d8","haze":0.0017,"horizon":[1.18,1.48,1.54]},
+  "sound":{},
+  "labels":[{"text":"Red Rock Canyon","x":-116,"z":48},{"text":"High Ridge","x":-92,"z":-86},{"text":"Shipyard","x":117,"z":-54},{"text":"Rescue Bay","x":53,"z":139},{"text":"Rivet Works","x":0,"z":-6}],
+  "vehicles":{"car":"roadster","flyer":"plane"}
+}

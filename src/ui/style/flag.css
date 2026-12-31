@@ -1,0 +1,115 @@
+/* ---- capture the flag */
+.team strong {
+  margin-left: 4px;
+  font: 400 24px/1 var(--loud);
+  color: var(--gold);
+}
+.team strong:empty {
+  display: none;
+}
+.team li.has {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.battle .mark {
+  --c: var(--gold);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: #fff;
+  font: 400 16px/1 var(--loud);
+  text-shadow: 0 1px 3px #000c;
+}
+.battle .mark i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--hud);
+  box-shadow:
+    inset 0 0 0 4px var(--c),
+    0 3px 8px #0008;
+}
+.battle .mark.fort i {
+  width: 54px;
+  height: 54px;
+}
+.battle .mark svg {
+  position: static;
+  color: #fff;
+  stroke: #fff;
+}
+.battle .mark.near {
+  opacity: 0.35;
+}
+.names .hurt::after {
+  content: '';
+  display: block;
+  height: 5px;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--c) var(--h), #0009 0);
+}
+body.mapping .names,
+body.mapping .mark {
+  visibility: hidden;
+}
+.sum {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 400 30px/1 var(--loud);
+  color: #fff;
+  -webkit-text-stroke: 5px #0b1c3a;
+  paint-order: stroke fill;
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+.sum.big {
+  font-size: 42px;
+  color: var(--gold);
+}
+.sum.out {
+  font-size: 46px;
+  color: #ff6a4d;
+}
+.sum.stopped {
+  font-size: 22px;
+  color: #9fd8ff;
+}
+.hitmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  pointer-events: none;
+  --m: #fff;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1.8px), var(--m) 0 calc(50% + 1.8px), transparent 0),
+    linear-gradient(-45deg, transparent calc(50% - 1.8px), var(--m) 0 calc(50% + 1.8px), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 7px, #000 7.5px);
+  mask: radial-gradient(circle, transparent 7px, #000 7.5px);
+  filter: drop-shadow(0 0 1.5px #000);
+}
+.hitmark.out {
+  --m: #ff6a4d;
+  width: 46px;
+  height: 46px;
+}
+.hitmark.stopped {
+  --m: #9fd8ff;
+}
+
+.battle .mark b {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--hud);
+  font-weight: 400;
+}

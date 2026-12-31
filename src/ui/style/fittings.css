@@ -1,0 +1,122 @@
+.rw .rw-choice.can-fit {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.rw .rw-choice.can-fit:active {
+  cursor: grabbing;
+}
+.rw .rw-choice.trying {
+  border-color: #75eaff;
+  box-shadow: 0 0 0 1px #75eaff;
+}
+.rw-carried,
+.rw-studs,
+.rw .rw-stud {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.rw-carried,
+.rw-studs {
+  pointer-events: none;
+}
+.rw-carried {
+  width: 0;
+  height: 0;
+  z-index: 8;
+  filter: drop-shadow(0 5px 6px #001e4566);
+}
+.rw-carried canvas {
+  width: 96px;
+  height: 72px;
+  object-fit: contain;
+  position: absolute;
+  top: -78px;
+  left: -48px;
+}
+.rw-carried span {
+  display: none;
+}
+.rw-carried.on-jig canvas {
+  display: none;
+}
+.rw-carried.on-jig span {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: -48px;
+  transform: translateX(-50%);
+  background: #92f5d5;
+  border-radius: 14px;
+  white-space: nowrap;
+  font-size: 16px;
+  color: #102841;
+  padding: 5px 10px;
+}
+.rw-studs {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+.rw-studs .rw-target span {
+  left: var(--label-x, 0px);
+}
+.rw-studs .rw-target span::after {
+  left: calc(50% - var(--label-x, 0px));
+}
+.rw:has(.rw-choice.trying) .rw-target .rw-halo {
+  border-color: #affaff;
+  background: #49ecff60;
+}
+.rw:has(.rw-choice.trying) .rw-target span {
+  color: #affaff;
+}
+.rw .rw-stud {
+  pointer-events: auto;
+  touch-action: manipulation;
+  margin: -18px;
+  width: 36px;
+  height: 36px;
+  opacity: 0.95;
+}
+.rw .rw-stud[hidden] {
+  display: none;
+}
+.rw-stud span,
+.rw-stud svg {
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #0d2848df;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  box-shadow: 0 2px 6px #0006;
+  font: 700 13px/1 var(--font);
+}
+.rw-stud svg {
+  width: 18px;
+  height: 18px;
+  color: #b1fedd;
+  border-color: #b1fedd;
+  padding: 1px;
+}
+@media (hover: hover) {
+  .rw-stud:hover :is(span, svg) {
+    color: #092644;
+    background: #ffde65;
+    transform: scale(1.18);
+    border-color: white;
+  }
+}
+@media (max-width: 600px), (max-height: 480px) {
+  .rw-stud span,
+  .rw-stud svg {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+  }
+}

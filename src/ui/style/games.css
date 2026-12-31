@@ -1,0 +1,427 @@
+/* Games anyone can join. */
+.games {
+  pointer-events: auto;
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  height: min(720px, calc(100dvh - 32px));
+  max-height: none;
+  margin: auto;
+  padding: 14px 20px 18px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #496889 transparent;
+}
+.games[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.games:has(.none) {
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+}
+.games header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.games h1 {
+  flex: 1;
+  margin: 0;
+  font: 400 34px/1.1 var(--loud);
+}
+.games h2 {
+  margin: 0;
+  font: 400 21px/1.2 var(--loud);
+  color: white;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kinds button {
+  padding: 8px 8px 8px 12px;
+  border-radius: 30px;
+  background: var(--control);
+  color: #dceaff;
+  font: 400 17px/1.2 var(--loud);
+}
+.kinds button:hover {
+  background: #30537d;
+}
+.kinds b {
+  display: inline-block;
+  min-width: 24px;
+  margin-left: 7px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: #0a2f6599;
+  font: 700 15px/24px var(--font);
+  text-align: center;
+}
+.kinds b.some {
+  background: #136944;
+  color: #fff;
+}
+.kinds [aria-pressed='true'],
+.kinds [aria-pressed='true']:hover {
+  color: var(--ink);
+  background: var(--gold);
+}
+.kinds [aria-pressed='true'] b:not(.some) {
+  color: #fff;
+}
+.worlds {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+  min-height: 90px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6ea3e2 transparent;
+}
+.worlds .none {
+  align-self: center;
+  margin: 34px auto;
+  max-width: 24em;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+}
+.games .invite-to-play {
+  margin: 0;
+  max-width: none;
+  border-radius: 16px;
+  min-height: 168px;
+  padding: 28px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    linear-gradient(90deg, #153762 15%, #123158ed 39%, #10254208 80%),
+    url(../previews/hero-four-forts.webp) right 47% / 83% auto no-repeat;
+}
+.invite-to-play h2 {
+  font-size: 32px;
+  color: white;
+}
+.invite-to-play p {
+  margin: 5px 0 0;
+  max-width: 46%;
+  font: 500 18px/1.25 var(--font);
+  color: #daedff;
+}
+.worlds:has(.none) {
+  flex: none;
+  min-height: 0;
+  overflow: visible;
+}
+.world {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 7px 12px 7px 7px;
+  border-radius: 11px;
+  background: #142f50;
+  font: 600 17px/1.25 var(--font);
+  text-align: left;
+}
+.world:hover {
+  background: #25476e;
+}
+.world img,
+.world > i {
+  flex: none;
+  width: 112px;
+  height: 63px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #1c5fb8;
+}
+.world > span {
+  flex: 1;
+  min-width: 0;
+}
+.world strong,
+.world > span span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.world strong {
+  font: 400 22px/1.2 var(--loud);
+}
+.world > span span,
+.world small {
+  color: var(--pale);
+}
+.world u {
+  flex: none;
+  padding: 2px 10px 3px;
+  border-radius: 13px;
+  background: #1c5fb8;
+  font-size: 16px;
+  text-decoration: none;
+}
+.world .soon {
+  background: #136944;
+}
+.world .friend {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.world small {
+  flex: none;
+  width: 92px;
+  font-size: 15px;
+}
+.world small span {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+.world small i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #6ea3e2;
+}
+.world small .in {
+  background: #fff;
+  box-shadow: none;
+}
+.world em {
+  flex: none;
+  padding: 8px 18px 9px;
+  border-radius: 44px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 400 20px/1.1 var(--loud);
+}
+.hosts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(121px, 1fr));
+  gap: 10px;
+  max-height: min(32vh, 225px);
+  overflow: hidden auto;
+  flex: none;
+  scrollbar-width: thin;
+  scrollbar-color: #496889 transparent;
+}
+.hosts button {
+  padding: 0 0 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--control);
+  border: 1px solid var(--hairline);
+  font: 600 16px/1.2 var(--font);
+}
+.hosts button:hover {
+  background: #30537d;
+}
+.hosts img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 5px;
+  object-fit: cover;
+}
+@media (max-width: 860px) {
+  .games header {
+    flex-wrap: wrap;
+  }
+  .games h1 {
+    font-size: 28px;
+    white-space: nowrap;
+  }
+  .games header .choice button {
+    font-size: 15px;
+    padding-inline: 10px;
+  }
+  .kinds button {
+    font-size: 15px;
+  }
+  .hosts {
+    grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+    gap: 8px;
+  }
+  .hosts button {
+    font-size: 14px;
+  }
+  .world {
+    gap: 10px;
+  }
+  .world img,
+  .world > i {
+    width: 76px;
+    height: 50px;
+  }
+  .world small span {
+    display: none;
+  }
+  .world small {
+    width: auto;
+  }
+  .world em {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .world small {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .games {
+    padding: 12px;
+    width: calc(100vw - 18px);
+  }
+  .games h1 {
+    font-size: 27px;
+  }
+  .kinds {
+    gap: 5px;
+  }
+  .kinds button {
+    font-size: 14px;
+    padding: 5px 7px 5px 10px;
+  }
+  .kinds b {
+    margin-left: 5px;
+    min-width: 20px;
+    font: 700 14px/21px var(--font);
+  }
+  .games header {
+    gap: 8px;
+  }
+  .games .choice {
+    width: 100%;
+    order: 3;
+  }
+  .games header .choice button {
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+  .games .invite-to-play {
+    padding: 16px;
+    min-height: 145px;
+    background-size: cover;
+  }
+  .invite-to-play h2 {
+    font-size: 24px;
+  }
+  .invite-to-play p {
+    max-width: 68%;
+    font-size: 16px;
+  }
+  .games[open] {
+    gap: 9px;
+  }
+  .games .hosts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .games h2 {
+    font-size: 20px;
+  }
+  .worlds .none:not(.invite-to-play) {
+    margin: 12px auto;
+    font-size: 18px;
+  }
+  .world {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 3px 10px;
+    padding-right: 9px;
+  }
+  .world img,
+  .world > i,
+  .world em {
+    grid-row: 1 / 3;
+  }
+  .world em {
+    grid-column: 3;
+  }
+  .world u {
+    grid-area: 2 / 2;
+    justify-self: start;
+  }
+  .world .friend {
+    grid-area: 3/2;
+  }
+  .world strong {
+    font-size: 18px;
+  }
+  .world > span span {
+    font-size: 14px;
+  }
+  .world u {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  .world em {
+    font-size: 17px;
+  }
+}
+@media (max-height: 520px) {
+  .games {
+    padding: 10px 15px 12px;
+  }
+  .games[open] {
+    gap: 7px;
+  }
+  .games h1 {
+    font-size: 24px;
+  }
+  .games .choice {
+    order: 0;
+    width: auto;
+  }
+  .games h1 {
+    font-size: 23px;
+  }
+  .games header .choice button {
+    font-size: 15px;
+    padding-inline: 9px;
+  }
+  .games header {
+    gap: 6px;
+  }
+  .kinds {
+    gap: 4px;
+  }
+  .kinds button {
+    font-size: 14px;
+    padding-block: 5px;
+  }
+  .games .invite-to-play {
+    min-height: 115px;
+    padding-block: 12px;
+  }
+  .games .worlds:not(:has(.none)) {
+    min-height: 115px;
+  }
+}
+/* No keys on a touch screen. */
+@media (hover: none) and (pointer: coarse) {
+  .tools kbd {
+    display: none;
+  }
+}
+
+.games [hidden] {
+  display: none;
+}

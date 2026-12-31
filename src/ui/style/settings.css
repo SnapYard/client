@@ -1,0 +1,86 @@
+/* The page of settings, wherever there is width for it: all of it shows at once, down to a window 720 high, and it opens up in a higher one. */
+@media (min-width: 741px) and (min-height: 511px) {
+  .options {
+    /* From nothing at 720 high to all of it at 864. */
+    --air: clamp(0px, (100dvh - 720px) / 12, 12px);
+  }
+  /* The words, the choice and the gears side by side. */
+  .options .quality {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 18px;
+    padding: calc(9px + var(--air) / 2) 158px calc(10px + var(--air) / 2) 20px;
+  }
+  .options .quality h2 {
+    margin: 0;
+    font-size: 27px;
+    line-height: 1.1;
+  }
+  .options .quality small {
+    grid-row: 2;
+    max-width: none;
+    margin-top: 1px;
+  }
+  .options .quality .choice {
+    grid-area: 1 / 2 / span 2;
+    width: auto;
+    margin: 0;
+  }
+  .options .quality:before {
+    background-position: right 16px center;
+    background-size: auto 107px;
+  }
+  .options .pair {
+    gap: calc(7px + var(--air) / 4) 10px;
+    margin-top: calc(8px + var(--air) / 3);
+  }
+  .options .pair .setting {
+    min-height: calc(42px + var(--air));
+    padding-block: 6px;
+  }
+  .options .island-settings {
+    margin: calc(9px + var(--air) * 0.7) 0 0;
+    font-size: 24px;
+  }
+  .options .things {
+    margin-bottom: calc(4px + var(--air) / 3);
+  }
+  .options .things .setting {
+    min-height: calc(54px + var(--air) * 0.9);
+  }
+  .options > .setting {
+    min-height: calc(57px + var(--air) * 0.8);
+    padding-block: 5px;
+  }
+  .options > .setting:last-child {
+    padding-bottom: 0;
+  }
+}
+/* What puts vehicles on the island and clears it of loose pieces: two cards, like the switches above them. */
+.options .things small {
+  font-size: 16px;
+  white-space: normal;
+}
+.options .things .quiet {
+  background: #2a4a74;
+}
+.options .things .quiet:hover {
+  background: #3a608f;
+}
+@media (max-width: 740px) {
+  .options .things {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .options .things .setting {
+    padding: 10px 12px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 740px), (max-height: 510px) {
+  .options .things {
+    margin-bottom: 8px;
+  }
+}

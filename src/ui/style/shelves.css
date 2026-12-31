@@ -1,0 +1,189 @@
+/* Pieces and Wardrobe use the same shelves, paint and selection controls. */
+.panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  --edge: clamp(12px, 1.6vw, 26px);
+  --side: max(var(--edge), env(safe-area-inset-left));
+  width: var(--size);
+  left: var(--side);
+  top: max(var(--edge), env(safe-area-inset-top));
+  bottom: max(var(--edge), env(safe-area-inset-bottom));
+}
+.panel .top {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 18px 20px 18px 25px;
+  gap: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+.panel h2 {
+  margin: 0;
+  font: 400 36px/1 var(--loud);
+}
+.panel .top .close {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+.shelves {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.tabs {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  width: 146px;
+  gap: 5px;
+  padding: 18px 12px;
+  border-right: 1px solid var(--hairline);
+  overscroll-behavior: contain;
+}
+.panel .tabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  font: 400 18px/1 var(--loud);
+  color: #c0d5ef;
+  flex: 0 1 46px;
+  min-height: 39px;
+  border-radius: 24px;
+  text-align: left;
+}
+.panel .tabs button:hover {
+  background: var(--control);
+  color: white;
+}
+.panel .tabs button[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink-blue);
+}
+.paint {
+  display: grid;
+  grid-template-columns: repeat(var(--swatch), minmax(0, 1fr));
+  gap: 8px;
+}
+.paint button {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #fff3, #fff0 62%), var(--c);
+  box-shadow:
+    inset 0 1.5px 1px #ffffff80,
+    inset 0 -2px 2px #0004,
+    0 2px 3px #041a3da6;
+  transition: transform 0.1s;
+}
+.paint button.clear {
+  background: linear-gradient(135deg, #ffffffe6 0 24%, #fff0 25% 34%, #ffffff8c 35% 42%, #fff0 43%), var(--c);
+}
+.paint button:hover {
+  transform: scale(1.18);
+}
+
+.paint button.metal {
+  background: linear-gradient(160deg, #fffc 8%, #fff0 38%, #0005 62%, #ffffff8c 88%), var(--c);
+}
+.paint button.glow {
+  background: radial-gradient(circle, #fff 0 18%, var(--c) 62%);
+  box-shadow: 0 0 9px var(--c);
+}
+.panel .paint button[aria-pressed='true'] {
+  transform: none;
+  box-shadow:
+    0 0 0 1.5px var(--ink-blue),
+    0 0 0 4px var(--gold),
+    inset 0 1.5px 1px #ffffff87;
+}
+
+.panel :is(.part, .tile) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid #6587b34a;
+  background: radial-gradient(ellipse 89% 85% at 48% 18%, #406696, #1d3a5d 72%, #142c4b);
+  border-radius: 15px;
+  box-shadow: inset 0 1px #ffffff12;
+  padding: 6px 5px 8px;
+  color: #f6faff;
+  font: 600 16px/1.08 var(--font);
+  transition:
+    background-color 0.16s,
+    transform 0.12s,
+    border-color 0.16s;
+}
+:is(.part, .tile) canvas,
+:is(.part, .tile) i {
+  width: 100%;
+  max-width: 112px;
+  aspect-ratio: 1;
+  height: auto;
+  display: grid;
+  place-items: center;
+  object-fit: contain;
+}
+:is(.part, .tile) canvas {
+  filter: drop-shadow(0 5px 4px #06152ba6);
+}
+.tile.tall canvas,
+.tile.tall i {
+  aspect-ratio: 11/14;
+  max-width: clamp(86px, 11.5vh, 106px);
+}
+:is(.part, .tile) span {
+  text-align: center;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-wrap: balance;
+  padding-top: 3px;
+  min-height: 1.4em;
+  overflow-wrap: anywhere;
+}
+.panel :is(.part, .tile):hover {
+  border-color: #c4dbfa;
+  filter: brightness(1.1);
+}
+:is(.part, .tile):active {
+  transform: scale(0.97);
+}
+.panel :is(.part, .tile).on {
+  background: radial-gradient(ellipse 85% 85% at 50% 24%, #5579a3, #23446c 70%, #153050);
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+:is(.part:where(:not(.mine)), .tile).on:before,
+:is(.part:where(:not(.mine)), .tile).on:after {
+  position: absolute;
+  content: '';
+  z-index: 1;
+}
+:is(.part:where(:not(.mine)), .tile).on:before {
+  left: 5px;
+  top: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+:is(.part:where(:not(.mine)), .tile).on:after {
+  width: 9px;
+  height: 5px;
+  border: solid var(--ink-blue);
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg);
+  left: 10px;
+  top: 11px;
+}

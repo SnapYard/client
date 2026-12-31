@@ -1,0 +1,51 @@
+[Unit]
+Description=Snapyard Discord bot
+After=network-online.target
+Wants=network-online.target
+[Service]
+# Only root can read the token's own file. The bot gets a copy that is only in memory.
+LoadCredential=discord-token:/etc/snapyard/discord-token
+Environment=DISCORD_TOKEN_FILE=%d/discord-token NODE_ENV=production
+# Who connected their Discord to their Snapyard account. It stays when a new version comes.
+StateDirectory=snapyard-discord
+StateDirectoryMode=0700
+Environment=SNAPYARD_LINKS=%S/snapyard-discord/links.json SNAPYARD_LINK_PORT=5197
+# There when the release knows of the game's accounts. Without it nobody can connect one.
+Environment=SNAPYARD_FIREBASE_FILE=/opt/snapyard/bot/current/accounts.json
+# The number of the bot's application, which the relay is told too.
+EnvironmentFile=-/etc/snapyard/activity
+EnvironmentFile=/etc/snapyard/discord-env
+# For posting new videos: the address to post to, which channel to watch, and a folder to remember in.
+LoadCredential=discord-videos:/etc/snapyard/discord-videos
+Environment=DISCORD_VIDEOS_FILE=%d/discord-videos
+EnvironmentFile=-/etc/snapyard/discord-videos-env
+WorkingDirectory=/opt/snapyard/bot/current
+ExecStart=/usr/bin/node --max-old-space-size=96 discord/bot.ts
+Restart=always
+RestartSec=5
+# A token that Discord does not accept stays wrong however often it is tried.
+RestartPreventExitStatus=78
+DynamicUser=yes
+# The relay comes first when the server runs out of anything.
+MemoryMax=200M
+CPUWeight=20
+OOMScoreAdjust=500
+NoNewPrivileges=yes
+# The address where the server's own keys to its cloud account are handed out. Nothing here has a use for them.
+IPAddressDeny=169.254.169.254
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+[Install]
+WantedBy=multi-user.target

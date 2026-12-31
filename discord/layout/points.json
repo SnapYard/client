@@ -1,0 +1,33 @@
+{
+  "earn": {
+    "play": { "points": 10, "daily": 30 },
+    "joined": { "points": 5, "daily": 30 },
+    "voice": { "points": 2, "daily": 24, "minutes": 10 },
+    "shown": { "points": 15, "daily": 30 },
+    "liked": { "points": 2, "daily": 40, "days": 30 },
+    "helped": { "points": 25, "daily": 200 }
+  },
+  "builds": "show-your-builds",
+  "firsts": {
+    "play": 20,
+    "shown": 20,
+    "linked": 50
+  },
+  "streak": {
+    "counts": ["play", "joined", "voice"],
+    "bonuses": [
+      { "days": 3, "points": 20 },
+      { "days": 7, "points": 60 },
+      { "days": 30, "points": 300 }
+    ]
+  },
+  "events": [],
+  "tiers": [
+    { "role": "Yardmaster", "from": 3000 },
+    { "role": "Architect", "from": 1200 },
+    { "role": "Engineer", "from": 400 },
+    { "role": "Builder", "from": 100 },
+    { "role": "Apprentice", "from": 1 }
+  ],
+  "announce": "talk"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "frost",
+  "name": "Frost Cay",
+  "about": "A small snowy island, only for the tests",
+  "heights": {
+    "base": 4,
+    "noise": [{ "scale": 0.012, "seed": 400, "height": 6 }],
+    "mountains": { "seed": 410, "list": [{ "x": -90, "z": -90, "rx": 45, "rz": 40, "height": 24, "ridge": 26 }] },
+    "basins": [{ "x": 66, "z": 60, "rx": 20, "rz": 18, "depth": 9 }],
+    "coast": { "radius": 185, "vary": 40, "seed": 420 }
+  },
+  "road": [
+    [0, 32],
+    [45, 25],
+    [70, -20],
+    [30, -60],
+    [-40, -50],
+    [-65, 5],
+    [-35, 35]
+  ],
+  "ground": [
+    { "ground": "sand", "height": { "below": 0.9 } },
+    { "ground": "rock", "slope": { "above": 0.6 } },
+    { "ground": "dirt", "road": { "below": 5.8 } },
+    { "ground": "snow" }
+  ],
+  "stepped": { "on": ["rock"] },
+  "plants": [
+    { "plant": { "pine": 0.012 }, "on": ["snow"], "road": { "above": 7.4 } },
+    { "plant": { "crag": 0.004 }, "on": ["rock"] }
+  ],
+  "buildings": [{ "kind": "tower", "x": 34, "z": -30 }],
+  "colors": {
+    "grass": ["#7f9a86"],
+    "sand": ["#c9ccd0", "#bfc4c9"],
+    "rock": ["#5f6b7a", "#6c7888"],
+    "snow": ["#f2f6fa", "#e4ecf4"],
+    "yard": ["#8fa3b5", "#9aaec0"],
+    "road": ["#39424d"],
+    "dirt": ["#a9b4bf", "#b5bfc9"],
+    "floor": "#0a2433"
+  },
+  "sky": { "map": "sky", "light": "#e6f0ff", "haze": 0.0022 },
+  "sound": {},
+  "labels": [{ "text": "Watchtower", "x": 34, "z": -42 }],
+  "vehicles": { "car": "buggy", "flyer": "plane" }
+}

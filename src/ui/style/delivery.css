@@ -1,0 +1,390 @@
+/* First Delivery shares the ordinary build board and quick pieces. The lesson
+ * adds a single short instruction above them and counts on the tray. */
+.rw .rw-lesson {
+  color: #dffaff;
+  border: 1px solid #49dbcd77;
+  background: linear-gradient(96deg, #144b62, #132e4e);
+  min-height: 42px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  margin: 7px 0 1px;
+  font: 400 18px/1 var(--loud);
+  justify-content: flex-start;
+}
+.rw .rw-pin.rw-parcel {
+  left: 36.4%;
+  top: 50.6%;
+}
+.rw .rw-pin.rw-parcel:not(.solved, .on, .next) {
+  color: #dffaff;
+  background: #16627a;
+  box-shadow:
+    inset 0 -3px #104360,
+    0 0 0 3px #8dfbe0,
+    0 6px 6px #07153287;
+}
+.rw .rw-lesson.on,
+.rw .rw-lesson:hover {
+  background: #16627a;
+}
+.rw .rw-lesson > :last-child {
+  margin-left: auto;
+  font: 750 13px/1.1 var(--font);
+}
+.rw .rw-lesson > svg {
+  color: #85f4de;
+}
+.rw .rw-lesson.next > svg {
+  color: var(--gold);
+}
+.rw-lesson .rw-stars {
+  color: #7393ad;
+}
+.rw-skip {
+  display: flex;
+  gap: 10px;
+}
+.rw-skip .rw-link {
+  flex: 1;
+  white-space: nowrap;
+}
+body.loading-cart.live #ui > .rw {
+  pointer-events: none;
+  flex-direction: row;
+  background: none;
+  padding: 0;
+  align-items: flex-start;
+  justify-content: center;
+}
+.rw-loading {
+  margin: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0
+    max(12px, env(safe-area-inset-left));
+  width: min(100%, 965px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.rw-loading .rw-jobs,
+.rw-loading .rw-tool {
+  position: static;
+  flex: none;
+  height: 47px;
+  min-width: 47px;
+}
+.rw-loading-step,
+.rw-stock-total {
+  display: flex;
+  padding: 8px 14px;
+  align-items: center;
+  justify-content: center;
+  border: var(--stroke);
+  box-shadow: var(--cast);
+  background: var(--card);
+  gap: 12px;
+  border-radius: 14px;
+  min-height: 48px;
+}
+.rw-loading-step {
+  flex: auto;
+  max-width: 530px;
+  font-size: 18px;
+}
+.rw-loading-step span:first-child {
+  color: #0f2746;
+  border-radius: 8px;
+  background: #79f4d1;
+  padding: 5px 10px;
+  font: 400 18px/1.14 var(--loud);
+  white-space: nowrap;
+}
+.rw-stock-total {
+  color: var(--gold);
+  white-space: nowrap;
+}
+body.rivet.loading-cart.live.boarding #ui > .board {
+  display: grid !important;
+  grid-template: 'head' auto 'plot' minmax(0, 1fr) 'does' auto / minmax(0, 1fr);
+  padding: max(73px, calc(env(safe-area-inset-top) + 60px)) 12px max(125px, calc(env(safe-area-inset-bottom) + 117px));
+  gap: 4px;
+}
+body.loading-cart .board .head {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  grid-area: head;
+}
+body.loading-cart .board .sides button {
+  min-width: 65px;
+  height: 39px;
+}
+body.loading-cart .board .does {
+  grid-area: does;
+  justify-self: center;
+  width: min(500px, 100%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+body.loading-cart .board .does .tool {
+  height: 53px;
+  grid-column: auto;
+  order: initial;
+  font-size: 15px;
+}
+body.loading-cart .board .does .tool:nth-child(2),
+body.loading-cart .board .under,
+body.loading-cart .board .jacked {
+  display: none;
+}
+body.loading-cart .board .ready {
+  height: 48px;
+  min-width: 129px;
+  margin: 0;
+  font: 400 22px/1 var(--loud);
+}
+body.loading-cart .board .ready:disabled {
+  background: #16314fed;
+  box-shadow: inset 0 0 0 1px #b5d8f16b;
+  color: #c2d7eb;
+  cursor: default;
+}
+body.loading-cart .board .remove[aria-pressed='true'] {
+  background: #9e3352;
+}
+body.rivet.loading-cart.live.boarding #ui > .bar {
+  display: flex !important;
+  visibility: visible !important;
+  position: absolute;
+  margin: 0;
+  padding: 7px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  top: auto;
+  right: auto;
+  width: min(500px, 96vw);
+  transform: translateX(-50%);
+  gap: 6px;
+  height: auto;
+  overflow: visible;
+  justify-content: center;
+}
+.loading-cart.live #ui .bar .slot {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 88px;
+  padding-bottom: 22px;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.loading-cart .bar .slot[aria-pressed='true'] {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px #ffbf4077;
+}
+.loading-cart .bar .slot:disabled {
+  opacity: 0.47;
+  transform: none;
+}
+.loading-cart .bar .slot canvas {
+  width: 100%;
+  height: 100%;
+}
+.rw-stock {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4px 0;
+  line-height: 1;
+  font: 700 13px/1.2 var(--font);
+  color: white;
+  background: #061c37ec;
+  white-space: nowrap;
+}
+[aria-pressed='true'] .rw-stock {
+  background: var(--gold);
+  color: var(--ink-blue);
+}
+@media (max-width: 650px) {
+  .rw-loading {
+    gap: 4px;
+    margin-inline: max(7px, env(safe-area-inset-left)) max(7px, env(safe-area-inset-right));
+    align-items: flex-start;
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .rw-loading .rw-jobs,
+  .rw-loading .rw-tool {
+    font-size: 0;
+    gap: 0;
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+    height: 44px;
+  }
+  .rw-loading-step {
+    padding: 6px 7px;
+    line-height: 1.13;
+    gap: 6px;
+    font-size: 14px;
+    min-height: 54px;
+    min-width: 0;
+  }
+  .rw-loading-step span:first-child {
+    font-size: 14px;
+    padding: 5px 6px;
+  }
+  .rw-stock-total {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 5px 8px;
+  }
+  .rw-stock-total svg {
+    display: none;
+  }
+  body.rivet.loading-cart.live.boarding #ui > .board {
+    padding: calc(max(10px, env(safe-area-inset-top)) + 70px) 7px calc(max(10px, env(safe-area-inset-bottom)) + 103px);
+  }
+  body.loading-cart .board .head {
+    gap: 5px;
+  }
+  body.loading-cart .board .sides {
+    flex: auto;
+    gap: 1px;
+  }
+  body.loading-cart .board .sides button {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 14px;
+    padding: 0 3px;
+  }
+  body.loading-cart .board .ready {
+    min-width: 85px;
+    height: 44px;
+    padding-inline: 9px;
+    font-size: 17px;
+  }
+  body.rivet.loading-cart.live.boarding #ui > .bar {
+    gap: 4px;
+    padding: 5px;
+  }
+  .loading-cart.live #ui .bar .slot {
+    height: 76px;
+  }
+  .rw-stock {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .rw .rw-lesson {
+    font-size: 16px;
+    margin-top: 4px;
+    min-height: 37px;
+  }
+}
+@media (max-width: 369px) {
+  .rw-loading-step {
+    padding: 5px;
+    font-size: 13px;
+  }
+  .rw-loading-step span:first-child {
+    font-size: 13px;
+    padding: 4px;
+  }
+  .rw-loading:has(.rw-tool + .rw-tool) .rw-stock-total {
+    display: none;
+  }
+  .rw-loading .rw-tool,
+  .rw-loading .rw-jobs {
+    min-width: 36px;
+    width: 36px;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  body.rivet.loading-cart.live.boarding #ui > .board {
+    grid-template: 'head plot' auto 'does plot' minmax(0, 1fr) / 141px minmax(0, 1fr);
+    padding: calc(max(6px, env(safe-area-inset-top)) + 56px) calc(max(7px, env(safe-area-inset-right)) + 97px)
+      max(6px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
+  }
+  body.loading-cart .board .head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+  body.loading-cart .board .sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    padding: 3px;
+  }
+  body.loading-cart .board .sides button {
+    font-size: 14px;
+    min-width: 0;
+    width: auto;
+    padding: 0 3px;
+    height: clamp(24px, 7.7dvh, 38px);
+  }
+  body.loading-cart .board .sides button:first-child {
+    grid-column: 1/-1;
+    grid-row: auto;
+    height: clamp(26px, 8.3dvh, 40px);
+  }
+  body.loading-cart .board .ready {
+    height: clamp(32px, 11dvh, 47px);
+    font-size: 18px;
+  }
+  body.loading-cart .board .does {
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 4px;
+    grid-auto-flow: row;
+  }
+  body.loading-cart .board .does .tool {
+    font-size: 13px;
+    height: clamp(36px, 13dvh, 55px);
+  }
+  body.loading-cart .board .does .tool svg {
+    width: 19px;
+    height: 19px;
+  }
+  body.rivet.loading-cart.live.boarding #ui > .bar {
+    top: calc(max(6px, env(safe-area-inset-top)) + 56px);
+    bottom: max(6px, env(safe-area-inset-bottom));
+    left: auto;
+    right: max(7px, env(safe-area-inset-right));
+    transform: none;
+    flex-direction: column;
+    width: 91px;
+    gap: 3px;
+    padding: 4px;
+  }
+  .loading-cart.live #ui .bar .slot {
+    height: 0;
+    width: 100%;
+    padding-bottom: 18px;
+  }
+  .rw-stock {
+    font-size: 12px;
+  }
+  .rw-loading {
+    gap: 6px;
+    margin: max(5px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right)) 0
+      max(7px, env(safe-area-inset-left));
+  }
+  .rw-loading-step {
+    font-size: 15px;
+    padding: 4px 9px;
+    min-height: 41px;
+  }
+  .rw-stock-total {
+    font-size: 15px;
+    padding: 5px 9px;
+    min-height: 41px;
+  }
+  .rw-loading .rw-jobs,
+  .rw-loading .rw-tool {
+    height: 42px;
+    min-width: 42px;
+  }
+}

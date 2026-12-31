@@ -1,0 +1,49 @@
+/* ---- narrow and low windows, and people who want less movement */
+@media (max-width: 640px) {
+  .how {
+    grid-template-columns: 1fr;
+  }
+  .slot {
+    width: 8vw;
+    height: 8vw;
+  }
+  .bar {
+    gap: 3px;
+    padding: 4px;
+  }
+  .setting {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .take {
+    --s: 26px;
+  }
+  .take kbd {
+    display: none;
+  }
+}
+@media (max-height: 800px) {
+  .line {
+    min-height: 28px;
+  }
+  .setting {
+    min-height: 58px;
+  }
+}
+@media (max-height: 720px) {
+  .line {
+    min-height: 25px;
+  }
+  .line kbd {
+    font-size: 12px;
+  }
+  .setting {
+    min-height: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

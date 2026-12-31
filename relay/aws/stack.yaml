@@ -1,0 +1,166 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Snapyard. The relay on a small server, and the game's pages on CloudFront. See relay/aws/README.md.
+Parameters:
+  Domain: { Type: String, AllowedPattern: '[a-z0-9.-]+' }
+  ZoneId: { Type: AWS::Route53::HostedZone::Id }
+  AmiId: { Type: AWS::EC2::Image::Id, Description: Amazon Linux 2023 for ARM. Changing it replaces the server. }
+  Password: { Type: String, NoEcho: true, Default: '', Description: 'Base64 of name:password to ask visitors for, or empty for anyone' }
+  AlertEmail: { Type: String, NoEcho: true, Default: '', Description: 'Where to write when the month is getting dear, or empty for no warning' }
+  AlertDollars: { Type: Number, Default: 20, MinValue: 1, Description: 'What a month of the whole account may cost before that warning' }
+Conditions:
+  Locked: !Not [!Equals [!Ref Password, '']]
+  Alerted: !Not [!Equals [!Ref AlertEmail, '']]
+Resources:
+  # ---- The relay, in a network of its own
+  Vpc: { Type: AWS::EC2::VPC, Properties: { CidrBlock: 10.77.0.0/24, EnableDnsSupport: true, EnableDnsHostnames: true, Tags: [{ Key: Name, Value: snapyard }] } }
+  Gateway: { Type: AWS::EC2::InternetGateway }
+  Attached: { Type: AWS::EC2::VPCGatewayAttachment, Properties: { VpcId: !Ref Vpc, InternetGatewayId: !Ref Gateway } }
+  Subnet: { Type: AWS::EC2::Subnet, Properties: { VpcId: !Ref Vpc, CidrBlock: 10.77.0.0/26, MapPublicIpOnLaunch: true } }
+  Routes: { Type: AWS::EC2::RouteTable, Properties: { VpcId: !Ref Vpc } }
+  Out: { Type: AWS::EC2::Route, DependsOn: Attached, Properties: { RouteTableId: !Ref Routes, DestinationCidrBlock: 0.0.0.0/0, GatewayId: !Ref Gateway } }
+  Routed: { Type: AWS::EC2::SubnetRouteTableAssociation, Properties: { SubnetId: !Ref Subnet, RouteTableId: !Ref Routes } }
+  Firewall:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Web traffic only. Administration goes through SSM.
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: Allow, Principal: { Service: ec2.amazonaws.com }, Action: sts:AssumeRole }] }
+      ManagedPolicyArns: [!Sub 'arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore']
+      Policies:
+        - PolicyName: releases
+          PolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: Allow, Action: s3:GetObject, Resource: !Sub '${Releases.Arn}/*' }] }
+        # Amazon's policy above also lets the server read every stored parameter of the account, whichever project it is for.
+        # Nothing here keeps or reads one, so that is taken away again.
+        - PolicyName: no-parameters
+          PolicyDocument: { Version: '2012-10-17', Statement: [{ Effect: Deny, Action: ['ssm:GetParameter', 'ssm:GetParameters', 'ssm:GetParametersByPath', 'ssm:DescribeParameters'], Resource: '*' }] }
+  Profile: { Type: AWS::IAM::InstanceProfile, Properties: { Roles: [!Ref Role] } }
+  Server:
+    Type: AWS::EC2::Instance
+    DependsOn: [Out, Routed]
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: t4g.micro
+      IamInstanceProfile: !Ref Profile
+      SubnetId: !Ref Subnet
+      SecurityGroupIds: [!Ref Firewall]
+      # Unlimited credits: a busy day does not slow the server down, and costs more. README.md has the sums.
+      CreditSpecification: { CPUCredits: unlimited }
+      MetadataOptions: { HttpTokens: required, HttpPutResponseHopLimit: 1 }
+      BlockDeviceMappings: [{ DeviceName: /dev/xvda, Ebs: { VolumeType: gp3, VolumeSize: 8, Encrypted: true, DeleteOnTermination: true } }]
+      Tags: [{ Key: Name, Value: snapyard-relay }]
+  Address: { Type: AWS::EC2::EIP, DependsOn: Attached, Properties: { InstanceId: !Ref Server } }
+  Releases:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      LifecycleConfiguration: { Rules: [{ Status: Enabled, ExpirationInDays: 90 }] }
+  RelayName: { Type: AWS::Route53::RecordSet, Properties: { HostedZoneId: !Ref ZoneId, Name: !Sub 'relay.${Domain}', Type: A, TTL: '300', ResourceRecords: [!Ref Address] } }
+
+  # ---- The game's pages
+  Pages:
+    Type: AWS::S3::Bucket
+    Properties: { PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true } }
+  PagesPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Pages
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub '${Pages.Arn}/*'
+            Condition: { StringEquals: { AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Site}' } }
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref Domain
+      SubjectAlternativeNames: [!Sub 'www.${Domain}']
+      ValidationMethod: DNS
+      DomainValidationOptions: [{ DomainName: !Ref Domain, HostedZoneId: !Ref ZoneId }, { DomainName: !Sub 'www.${Domain}', HostedZoneId: !Ref ZoneId }]
+  Reader: { Type: AWS::CloudFront::OriginAccessControl, Properties: { OriginAccessControlConfig: { Name: !Sub '${AWS::StackName}-pages', OriginAccessControlOriginType: s3, SigningBehavior: always, SigningProtocol: sigv4 } } }
+  Door:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub '${AWS::StackName}-door'
+      AutoPublish: true
+      FunctionConfig: { Comment: Sends www to the bare name and asks for the password if there is one, Runtime: cloudfront-js-2.0 }
+      FunctionCode: !Sub
+        - |
+          function handler(event) {
+            var r = event.request, h = r.headers, key = '${Key}';
+            if (h.host && h.host.value === 'www.${Domain}') {
+              var q = Object.keys(r.querystring).map(function (k) { return k + '=' + r.querystring[k].value; }).join('&');
+              return { statusCode: 301, statusDescription: 'Moved Permanently', headers: { location: { value: 'https://${Domain}' + r.uri + (q ? '?' + q : '') } } };
+            }
+            if (key && (!h.authorization || h.authorization.value !== 'Basic ' + key))
+              return { statusCode: 401, statusDescription: 'Unauthorized', headers: { 'www-authenticate': { value: 'Basic realm="Snapyard"' }, 'cache-control': { value: 'no-store' } } };
+            return r;
+          }
+        - { Key: !If [Locked, !Ref Password, ''] }
+  Headers:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-headers'
+        SecurityHeadersConfig:
+          ContentTypeOptions: { Override: true }
+          # No other site may show the game in a frame. Said with this header and not with X-Frame-Options: Discord's proxy
+          # passes that one on and leaves this one out, and inside Discord the game is in Discord's frame. See discord/README.md.
+          # Nor may a page be given another base for its addresses, or a plug-in.
+          ContentSecurityPolicy: { ContentSecurityPolicy: "frame-ancestors 'none'; object-src 'none'; base-uri 'none'", Override: true }
+          ReferrerPolicy: { ReferrerPolicy: no-referrer, Override: true }
+          StrictTransportSecurity: { AccessControlMaxAgeSec: 31536000, Override: true }
+  Site:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Snapyard
+        Aliases: [!Ref Domain, !Sub 'www.${Domain}']
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        ViewerCertificate: { AcmCertificateArn: !Ref Certificate, SslSupportMethod: sni-only, MinimumProtocolVersion: TLSv1.2_2021 }
+        Origins: [{ Id: pages, DomainName: !GetAtt Pages.RegionalDomainName, OriginAccessControlId: !Ref Reader, S3OriginConfig: { OriginAccessIdentity: '' } }]
+        DefaultCacheBehavior:
+          TargetOriginId: pages
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # Amazon's CachingOptimized
+          ResponseHeadersPolicyId: !Ref Headers
+          FunctionAssociations: [{ EventType: viewer-request, FunctionARN: !GetAtt Door.FunctionARN }]
+  Names:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref ZoneId
+      RecordSets:
+        - { Name: !Ref Domain, Type: A, AliasTarget: { DNSName: !GetAtt Site.DomainName, HostedZoneId: Z2FDTNDATAQYW2 } }
+        - { Name: !Ref Domain, Type: AAAA, AliasTarget: { DNSName: !GetAtt Site.DomainName, HostedZoneId: Z2FDTNDATAQYW2 } }
+        - { Name: !Sub 'www.${Domain}', Type: A, AliasTarget: { DNSName: !GetAtt Site.DomainName, HostedZoneId: Z2FDTNDATAQYW2 } }
+        - { Name: !Sub 'www.${Domain}', Type: AAAA, AliasTarget: { DNSName: !GetAtt Site.DomainName, HostedZoneId: Z2FDTNDATAQYW2 } }
+  # ---- A word when the bill grows. Anybody can fetch the pages over and over, and nothing else here would say so.
+  # It counts everything in the account, not only this.
+  Budget:
+    Type: AWS::Budgets::Budget
+    Condition: Alerted
+    Properties:
+      Budget: { BudgetName: !Sub '${AWS::StackName}-month', BudgetType: COST, TimeUnit: MONTHLY, BudgetLimit: { Amount: !Ref AlertDollars, Unit: USD } }
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+        - Notification: { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+Outputs:
+  Server: { Value: !Ref Server }
+  Releases: { Value: !Ref Releases }
+  Pages: { Value: !Ref Pages }
+  Site: { Value: !Ref Site }

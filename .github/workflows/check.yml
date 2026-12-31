@@ -1,0 +1,133 @@
+name: Check
+# A pull request from a fork runs all of this too, with no secrets and with a token that can only read. Nothing here may need more:
+# never `pull_request_target`, which would hand a stranger's code both.
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+# A newer push to a pull request stops the checks of the older one. Every commit on main gets its answer.
+concurrency:
+  group: check-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+  # The tests, each group of tests/groups.mjs on a computer of its own. The list is read from there, so a new island needs no change here.
+  groups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      parts: ${{ steps.read.outputs.parts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24 }
+      - id: read
+        run: |
+          parts=$(node --input-type=module -e "import { parts } from './tests/groups.mjs'; console.log(JSON.stringify(parts()))")
+          echo "parts=$parts" | tee -a "$GITHUB_OUTPUT"
+  tests:
+    needs: groups
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.groups.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # Two words for a part of a group, such as `engine 1/2`.
+      - run: npm run test:group -- $PART
+        env: { PART: '${{ matrix.part }}' }
+  # One answer for the lint and all the groups, whose names come and go. It has to run when they fail: GitHub takes a skipped check for a passed one.
+  test:
+    needs: [lint, groups, tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: The lint and every group passed
+        run: |
+          echo "The lint: $LINT_RESULT. The list of groups: $GROUPS_RESULT. The tests: $TESTS_RESULT."
+          [ "$LINT_RESULT" = success ] && [ "$GROUPS_RESULT" = success ] && [ "$TESTS_RESULT" = success ]
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          GROUPS_RESULT: ${{ needs.groups.result }}
+          TESTS_RESULT: ${{ needs.tests.result }}
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { play: [discover drive, build phone-islands] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # The menu, building, driving and a phone, really played. There is no graphics card here, so they are slow and small.
+      - run: npm run scenes -- ${{ matrix.play }}
+        env: { NO_GPU: 1 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with: { name: 'pictures ${{ strategy.job-index }}', path: shots, retention-days: 7 }
+  accounts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: npm ci
+      - run: npm ci
+        working-directory: accounts
+      - run: npm test
+        working-directory: accounts
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run: { working-directory: relay }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: relay/package-lock.json }
+      - run: npm ci
+      - name: It starts
+        run: |
+          node server.ts & server=$!
+          curl -fs --retry 20 --retry-delay 1 --retry-connrefused http://localhost:${PORT:-5190}/healthz
+          kill $server

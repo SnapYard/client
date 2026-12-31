@@ -1,0 +1,10 @@
+{
+  "name": "snapyard-relay",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": { "start": "node server.ts" },
+  "dependencies": { "ws": "^8.23.4" },
+  "engines": { "node": ">=22.18" }
+}

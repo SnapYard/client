@@ -1,0 +1,129 @@
+/* The meters of a kick, and the ball in the air. */
+.bay-kickbox,
+.bay-ballflight {
+  position: absolute;
+  bottom: var(--floor);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.9em;
+  width: min(530px, 100% - 2 * var(--edge));
+  background: linear-gradient(130deg, #09274bf7, #031a34fc);
+  box-shadow: var(--seam);
+  padding: 1em 1.2em;
+  border-radius: 19px;
+  border-top: 4px solid var(--edge-team);
+  z-index: 4;
+  font-variant-numeric: tabular-nums;
+}
+.bay-kickhead,
+.bay-kickrow,
+.bay-ballflight {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.bay-kickhead b,
+.bay-ballflight b {
+  font: 400 1.35em/1 var(--loud);
+}
+.bay-kickhead span {
+  color: #c3edff;
+  font-size: 0.86em;
+}
+.bay-kickhead .bay-reading {
+  color: var(--lit);
+  margin-right: auto;
+}
+.bay-meter {
+  position: relative;
+  height: 1.43em;
+  background: #091423;
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 2px #99cdff5c,
+    inset 0 1px 5px #01152c;
+}
+.bay-meter u {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #ffdd3b47;
+  box-shadow:
+    inset 2px 0 #ffd220,
+    inset -2px 0 #ffd220;
+}
+.bay-kickrule {
+  margin: 0;
+  color: #c3edff;
+  font-size: 0.86em;
+  text-align: center;
+}
+.bay-meter b,
+.bay-meter i,
+.bay-meter em {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.bay-meter b {
+  width: var(--reading);
+  left: 0;
+  background: repeating-linear-gradient(115deg, #0b84c5 0 7px, #069dd9 8px 12px);
+  border-radius: 6px;
+}
+.bay-meter i {
+  width: 12%;
+  left: clamp(0%, calc(var(--sweet) - 6%), 88%);
+  background: linear-gradient(#fff582, #ffc12a);
+  border-radius: 4px;
+  box-shadow: 0 0 13px #ffcd3f78;
+}
+.bay-meter em {
+  left: var(--reading);
+  top: -6px;
+  bottom: -6px;
+  width: 7px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 0 2px #03142c;
+  border-radius: 3px;
+}
+.bay-bearing {
+  text-align: center;
+  min-width: 4.4em;
+}
+.gridiron .bay-kickrow .bay-btn {
+  background: #1b3c62;
+  padding: 0;
+  min-width: 45px;
+  min-height: 45px;
+}
+.gridiron .bay-timing {
+  flex: 1;
+  padding-inline: 0.69em;
+  font-size: 1.21em;
+  gap: 0.44em;
+  min-height: 48px;
+}
+.gridiron .bay-timing:disabled {
+  filter: saturate(0.35);
+  opacity: 0.76;
+}
+.bay-ballflight {
+  width: max-content;
+  justify-content: space-between;
+  gap: 1.44em;
+  padding: 0.7em 1.05em;
+  min-width: min(285px, 93vw);
+  max-width: calc(100% - var(--edge) * 2);
+}
+.bay-ballflight > div {
+  display: grid;
+  gap: 0.27em;
+}
+.bay-air {
+  color: #c6e7ff;
+  font-size: 0.91em;
+}

@@ -1,0 +1,23 @@
+node_modules
+dist
+shots
+test-results
+accounts/*-debug.log
+accounts/.firebase
+blender/catalog.json
+blender/place.json
+blender/.light
+__pycache__
+*.blend1
+*.log
+.DS_Store
+.idea/
+.vscode/
+# Settings and keys of your own. Nothing in the repository needs any.
+.env
+.env.local
+.env.*.local
+*.pem
+# The maintainers' recordings, which may not be given away: see CREDITS.md. Those that may are in public/assets/open-sounds/
+audio/takes/
+public/assets/sounds/

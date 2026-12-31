@@ -1,0 +1,254 @@
+/* Rivet Works on smaller windows. Held upright and held sideways are in the two sheets after this one. */
+@media (max-height: 700px), (max-width: 910px) {
+  .rw {
+    --edge: 14px;
+    --dock: clamp(340px, 40vw, 385px);
+    font-size: 16px;
+  }
+  .rw h2 {
+    font-size: 30px;
+  }
+  .rw .rw-card {
+    border-radius: 19px;
+    padding: 18px;
+  }
+  .rw .rw-editor {
+    --g: 9px;
+    padding: 13px;
+  }
+  .rw-editor h2 {
+    font-size: 23px;
+  }
+  .rw-quote {
+    font-size: 19px;
+    line-height: 1.23;
+    margin: 11px 0 15px;
+  }
+  .rw-byline {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+  .rw-face {
+    width: 42px;
+    height: 42px;
+  }
+  .rw .rw-primary {
+    min-height: 46px;
+    font-size: 21px;
+  }
+  .rw .rw-next {
+    font-size: 17px;
+  }
+  .rw .rw-jobs,
+  .rw .rw-tool,
+  .rw .rw-stop {
+    height: 42px;
+  }
+  .rw .rw-tool {
+    width: 42px;
+  }
+  .rw .rw-stop {
+    padding-inline: 12px;
+  }
+  .rw .rw-link {
+    padding-top: 10px;
+  }
+  .rw-facts {
+    padding: 10px 0;
+  }
+  .rw-goal,
+  .rw-tally {
+    margin-bottom: 14px;
+  }
+  .rw-editor .rw-goal {
+    font-size: 16px;
+  }
+  .rw-sockets {
+    gap: 5px;
+  }
+  .rw .rw-socket {
+    padding: 5px 7px;
+    min-height: 43px;
+    gap: 6px;
+  }
+  .rw-socket .rw-num {
+    width: 22px;
+    height: 22px;
+  }
+  .rw-fitting span:first-child {
+    font-size: 15px;
+  }
+  .rw-fitting span + span {
+    font-size: 13px;
+  }
+  .rw-sub {
+    height: 34px;
+  }
+  .rw-actions .rw-tool {
+    border-radius: 12px;
+  }
+  .rw-swatch {
+    height: clamp(57px, 10.25dvh, 79px);
+  }
+  .rw-hint {
+    font-size: 15px;
+    margin: 7px 0;
+  }
+  .rw-count {
+    font-size: 16px;
+  }
+  .rw-magnify {
+    gap: 6px;
+  }
+  .rw-picks {
+    gap: 5px;
+  }
+  .rw-editor h2 + .rw-count span + span {
+    display: none;
+  }
+  .rw-spin {
+    font-size: 14px;
+    padding: 8px 10px;
+    gap: 4px;
+  }
+  .rw-target span {
+    font-size: 14px;
+    top: -42px;
+  }
+  .rw-map-title h2 {
+    font-size: 26px;
+  }
+  .rw-map-title {
+    padding: 9px 0;
+  }
+  .rw-district {
+    min-height: 31px;
+    font-size: 16px;
+  }
+  .rw-district .rw-face {
+    width: 24px;
+    height: 24px;
+  }
+  .rw-paper {
+    height: calc(100dvh - 20px);
+    width: calc(100vw - 20px);
+  }
+  .rw-book {
+    padding: 0 12px 9px;
+  }
+  .rw .rw-row {
+    min-height: 35px;
+    font-size: 16px;
+  }
+  .rw .rw-pin {
+    min-width: 33px;
+    height: 33px;
+    font-size: 19px;
+  }
+}
+@media (max-height: 575px), (max-width: 749px), (max-aspect-ratio: 1/1) {
+  .rw .rw-editor {
+    --g: 6px;
+    display: flex;
+    flex-direction: column;
+    padding: 11px 12px;
+    overflow: visible;
+  }
+  .rw-sockets {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    scroll-padding: 0 15px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .rw .rw-socket {
+    scroll-snap-align: center;
+    flex: 0 0 auto;
+    min-width: 108px;
+    padding: 4px 7px;
+    border-radius: 11px;
+  }
+  .rw .rw-socket:focus-visible {
+    outline-offset: -3px;
+  }
+  .rw-tray {
+    border-top: 0;
+    margin: 0;
+  }
+  .rw .rw-hint {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+  .rw .rw-primary {
+    min-height: 45px;
+    font-size: 20px;
+  }
+  .rw .rw-next {
+    font-size: 17px;
+  }
+  .rw .rw-choice {
+    padding: 3px 2px 5px;
+    min-height: 76px;
+    font-size: 14px;
+  }
+  .rw-swatch {
+    height: 51px;
+  }
+  .rw .rw-swatch canvas {
+    width: 100%;
+  }
+  .rw-editor .rw-meter {
+    min-height: 5px;
+    margin-top: 6px;
+  }
+  .rw-target span {
+    font-size: 13px;
+    padding: 4px 7px;
+    top: -38px;
+  }
+  .rw-halo {
+    width: 19px;
+    height: 19px;
+    margin: -9.5px;
+  }
+  .rw-editor .rw-goal {
+    font-size: 15px;
+    margin: 6px 0 7px;
+  }
+  .rw-head {
+    width: min(50vw, 394px);
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+  .rw-head .rw-line {
+    margin-bottom: 5px;
+  }
+  .rw-live h2 {
+    font-size: 20px;
+  }
+  .rw-readouts {
+    width: min(390px, 80vw);
+    padding: 9px 4px;
+  }
+  .rw-readouts span + span {
+    font-size: 22px;
+  }
+  .rw-summary {
+    font-size: 15px;
+    margin-bottom: 10px;
+    padding: 10px 8px;
+  }
+  .rw-goals {
+    gap: 5px;
+    margin-bottom: 13px;
+    font-size: 15px;
+  }
+  .rw-stars.large {
+    margin-top: 7px;
+  }
+  .rw-stars.large svg {
+    width: 35px;
+    height: 35px;
+  }
+}

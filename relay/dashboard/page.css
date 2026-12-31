@@ -1,0 +1,325 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f9f9f9, #0b0b0b);
+  --card: light-dark(#ffffff, #191919);
+  --ink: light-dark(#191919, #efefef);
+  --soft: light-dark(#666666, #9c9c9c);
+  --grid: light-dark(#e7e7e7, #303030);
+  --axis: light-dark(#c2c2c2, #474747);
+  --edge: light-dark(rgb(11 11 11 / 0.1), rgb(255 255 255 / 0.1));
+  --one: light-dark(#257de0, #338ced);
+  --two: light-dark(#f47230, #e76624);
+  --track: light-dark(#cce3fd, #0e3d7e);
+  --good: #0aac23;
+  --near: #fbb315;
+  --full: #dc3c3d;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    15px/1.45 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-bottom: 14px;
+}
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+h2 {
+  margin: 30px 0 10px;
+  font-size: 17px;
+}
+h3 {
+  margin: 0;
+  font-size: 15px;
+}
+p {
+  margin: 0;
+}
+.note,
+#fresh {
+  color: var(--soft);
+  font-size: 14px;
+}
+.note {
+  margin: -6px 0 10px;
+}
+.stale main {
+  opacity: 0.5;
+}
+.stale #fresh {
+  color: var(--ink);
+  font-weight: 600;
+}
+.card,
+#alarm {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--card);
+}
+#alarm {
+  margin-bottom: 12px;
+}
+#alarm p {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+#alarm p + p {
+  margin-top: 6px;
+}
+.dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--good);
+}
+.dot.near {
+  border-radius: 2px;
+  background: var(--near);
+}
+.dot.one {
+  background: var(--axis);
+}
+.dot.full {
+  border-radius: 2px;
+  background: var(--full);
+  rotate: 45deg;
+}
+#glance,
+.charts,
+#details {
+  display: grid;
+  gap: 12px;
+}
+#glance {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#glance h3 {
+  color: var(--soft);
+  font-weight: 500;
+}
+.big {
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+#glance .card:first-child .big {
+  font-size: 52px;
+  line-height: 1.05;
+}
+.under {
+  color: var(--soft);
+  font-size: 14px;
+}
+.charts,
+#details {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.meter {
+  height: 8px;
+  margin: 8px 0 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--track);
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--one);
+}
+.meter.near i {
+  background: var(--near);
+}
+.meter.full i {
+  background: var(--full);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.top span {
+  color: var(--soft);
+  font-size: 13px;
+}
+.key {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: var(--one);
+}
+.key.two {
+  margin-left: 12px;
+  background: var(--two);
+}
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+svg:focus-visible {
+  outline: 2px solid var(--one);
+  outline-offset: 4px;
+}
+svg text {
+  fill: var(--soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.grid {
+  stroke: var(--grid);
+}
+.axis,
+.cross {
+  stroke: var(--axis);
+}
+.line {
+  fill: none;
+  stroke: var(--one);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.line.two {
+  stroke: var(--two);
+}
+.wash {
+  fill: var(--one);
+  opacity: 0.1;
+}
+.bar {
+  fill: var(--one);
+}
+.bar.lit {
+  opacity: 0.7;
+}
+.spot {
+  fill: var(--one);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.spot.two {
+  fill: var(--two);
+}
+#tip {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  max-width: 240px;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: 0 3px 14px rgb(0 0 0 / 0.18);
+  font-size: 13px;
+  pointer-events: none;
+}
+#tip b {
+  display: block;
+}
+#tip span {
+  color: var(--soft);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 5px 0 5px 12px;
+  border-top: 1px solid var(--grid);
+  text-align: right;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+td {
+  white-space: nowrap;
+}
+th {
+  color: var(--soft);
+  font-weight: 500;
+}
+thead th {
+  border-top: 0;
+}
+th:first-child,
+td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+tbody th {
+  color: var(--ink);
+  font-weight: 400;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+details {
+  margin-top: 24px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#tables div {
+  max-height: 420px;
+  margin-top: 12px;
+  overflow: auto;
+}
+@media (max-width: 860px) {
+  #glance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .charts,
+  #details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  body {
+    padding: 14px 12px 36px;
+  }
+  .card,
+  #alarm {
+    padding: 12px;
+  }
+  .big {
+    font-size: 27px;
+  }
+  #glance .card:first-child .big {
+    font-size: 42px;
+  }
+}

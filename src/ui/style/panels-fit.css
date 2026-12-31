@@ -1,0 +1,247 @@
+@media (max-height: 770px) {
+  .menu-pages header {
+    padding-block: 11px;
+  }
+  .pages {
+    padding-block: 15px;
+  }
+  .menu-pages .scene-band {
+    padding-block: 16px;
+  }
+  .menu-pages .scene-band h2 {
+    font-size: 31px;
+  }
+  .quality .choice {
+    margin-top: 9px;
+  }
+  .menu-pages .setting {
+    padding-block: 8px;
+    min-height: 59px;
+  }
+  .options .pair .setting {
+    min-height: 54px;
+  }
+  .options .island-settings {
+    margin-top: 17px;
+    font-size: 24px;
+  }
+}
+@media (max-width: 740px) {
+  .menu-pages header {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .menu-pages .turn {
+    gap: 3px;
+  }
+  .menu-pages .turn button {
+    font-size: 16px;
+    padding-inline: 10px;
+  }
+  .menu-pages .turn:has(button:nth-child(4)) .glyph {
+    display: none;
+  }
+  .menu-pages .setting {
+    font-size: 18px;
+    gap: 10px;
+  }
+  .menu-pages small {
+    font-size: 16px;
+  }
+  .menu-pages .quiet,
+  .menu-pages .danger {
+    font-size: 16px;
+    padding-inline: 13px;
+  }
+  .menu-pages .choice button {
+    font-size: 16px;
+    padding-inline: 10px;
+  }
+  .options .pair {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .options .pair:has(> :nth-child(4)) {
+    display: grid;
+  }
+  .options .pair .setting {
+    flex: auto;
+    padding: 10px;
+    min-height: 50px;
+    gap: 8px;
+    font-size: 16px;
+  }
+  .quality:before {
+    background-size: 45% auto;
+  }
+}
+@media (max-width: 600px), (max-height: 510px) {
+  .menu-pages {
+    width: calc(100vw - 18px);
+    max-height: calc(100dvh - 18px);
+    border-radius: 20px;
+    --inset: 15px;
+  }
+  .menu-pages header {
+    padding: 10px;
+    gap: 7px;
+  }
+  .menu-pages .turn button {
+    font-size: 16px;
+    padding-inline: 8px;
+  }
+  .menu-pages .turn .glyph {
+    display: none;
+  }
+  .menu-pages .shut {
+    width: 38px;
+    min-height: 38px;
+  }
+  .pages {
+    padding-block: 14px;
+  }
+  .menu-pages .scene-band {
+    padding: 17px;
+    border-radius: 14px;
+  }
+  .menu-pages .scene-band h2 {
+    font-size: 32px;
+  }
+  .quality small {
+    max-width: 63%;
+    min-height: 2.4em;
+  }
+  .quality:before {
+    background-position: right 1% top -5px;
+    background-size: auto 73%;
+  }
+  .quality .choice {
+    position: relative;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .options .pair {
+    margin-top: 10px;
+  }
+  .options .island-settings {
+    margin-top: 18px;
+    font-size: 24px;
+  }
+  .menu-pages .setting {
+    flex-wrap: wrap;
+    padding-block: 13px;
+  }
+  .menu-pages .setting > .glyph {
+    display: none;
+  }
+  .options > .setting > span:not(.find, .sure) {
+    flex: 1;
+    min-width: 110px;
+  }
+  .options > .setting.for-touch .choice {
+    min-width: 186px;
+  }
+  .menu-pages .setting.reset-world:has(.sure:not([hidden])) {
+    display: grid;
+  }
+  .menu-pages .sure {
+    gap: 7px;
+  }
+  .menu-pages .how {
+    grid-template-columns: 1fr;
+  }
+  .menu-pages .setting > span:not(.find, .sure, .glyph) {
+    overflow-wrap: normal;
+  }
+}
+@media (max-width: 440px) {
+  .menu-pages .turn:has(button:nth-child(4)) button {
+    font-size: 15px;
+    padding-inline: 6px;
+  }
+  .menu-pages .quiet,
+  .menu-pages .danger {
+    font-size: 16px;
+  }
+  .menu-pages .turn {
+    gap: 2px;
+  }
+  .menu-pages .scene-band {
+    padding: 14px;
+  }
+  .options .pair .setting {
+    flex: 1 0 40%;
+    flex-wrap: nowrap;
+    white-space: normal;
+    gap: 6px;
+    padding: 8px;
+    font-size: 15px;
+    line-height: 1.12;
+  }
+  .options .pair .setting:last-child {
+    flex: auto;
+  }
+  .menu-pages .setting {
+    font-size: 18px;
+  }
+  .menu-pages .choice button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 374px) {
+  .menu-pages {
+    --inset: 11px;
+  }
+  .menu-pages .turn button {
+    font-size: 15px;
+    padding-inline: 5px;
+  }
+  .menu-pages .turn:has(button:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .menu-pages .turn:has(button:nth-child(4)) button {
+    min-height: 35px;
+  }
+  .menu-pages .turn:has(button:nth-child(4)) .glyph {
+    display: inline-flex;
+  }
+  .menu-pages .setting {
+    flex-wrap: wrap;
+  }
+  .options > .setting:not(.for-touch) > .quiet {
+    font-size: 15px;
+    padding-inline: 10px;
+  }
+  .options > .setting.for-touch .choice {
+    flex: 1;
+  }
+  .menu-pages small {
+    font-size: 15px;
+  }
+}
+
+/* Keep the extra two boating sections together on short screens. */
+@media (min-width: 660px) and (max-height: 710px) {
+  .menu-pages .how:has(section:nth-child(4)) {
+    row-gap: 13px;
+  }
+  .menu-pages .how.for-keys:has(section:nth-child(4)) .line {
+    min-height: clamp(26px, 7.2dvh - 15px, 35px);
+  }
+}
+@media (min-width: 660px) and (max-height: 510px) {
+  .menu-pages .how.for-touch:has(section:nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+  .menu-pages .how.for-touch:has(section:nth-child(4)) h2 {
+    margin-bottom: 5px;
+    font-size: 20px;
+  }
+  .menu-pages .how.for-touch:has(section:nth-child(4)) .tell {
+    grid-template-columns: 77px 1fr;
+    margin-bottom: 5px;
+    gap: 6px;
+  }
+}

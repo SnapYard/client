@@ -1,0 +1,146 @@
+/* Blitz Bay on smaller windows. Held upright and held sideways are in the two sheets after this one. */
+.bay-huddle h2 span::before {
+  content: ' · ';
+}
+.bay-key {
+  display: none;
+}
+@media (min-width: 1141px) and (min-height: 611px) {
+  .bay-pick {
+    display: none;
+  }
+  .bay-key {
+    display: inline;
+    color: var(--ghost);
+  }
+}
+@media (max-width: 1140px) {
+  .bay-seats {
+    width: calc(100% - var(--edge) * 2);
+    gap: 1em;
+  }
+  .gridiron .bay-place {
+    padding: 0.36em 0.47em;
+    gap: 0.44em;
+  }
+  .bay-tip {
+    font-size: 0.94em;
+  }
+  .gridiron .bay-btn {
+    padding: 0 0.72em;
+  }
+  .gridiron .bay-huddle {
+    font-size: 16px;
+  }
+  .gridiron .call-card > span {
+    display: none;
+  }
+  .bay-roster .jersey {
+    font-size: 1em;
+  }
+}
+@media (max-width: 930px) {
+  .bay-tip {
+    display: none;
+  }
+  .bay-level {
+    margin-right: auto;
+  }
+  .bay-down span {
+    font-size: 13px;
+  }
+  .bay-score-team {
+    padding: 0.5em 0.65em;
+    gap: 0.29em;
+  }
+  .bay-score-team span {
+    font-size: 1em;
+  }
+  .bay-huddle footer .bay-btn kbd,
+  .bay-pad kbd,
+  .bay-place .jersey {
+    display: none;
+  }
+  .bay-pad .bay-walk kbd {
+    display: block;
+  }
+  .bay-book {
+    gap: 0.47em;
+  }
+  .bay-place.trade b {
+    font-size: 11px;
+    white-space: normal;
+    max-width: 37%;
+  }
+  .gridiron .bay-huddle {
+    padding: 0.63em 0.75em 0.84em;
+  }
+}
+@media (max-width: 760px) {
+  .gridiron {
+    --edge: max(10px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --roof: max(10px, env(safe-area-inset-top));
+  }
+  .gridiron .bay-btn span:not(.glyph),
+  .bay-primary kbd,
+  .bay-invites .bay-btn span:not(.glyph) {
+    display: none;
+  }
+  .gridiron .bay-tour span:not(.glyph) {
+    display: inline;
+  }
+  .gridiron .bay-invites .bay-btn {
+    width: 44px;
+  }
+  .bay-level {
+    margin: 0;
+  }
+  .bay-level > span {
+    font-size: 14px;
+    padding: 0 3px;
+  }
+  .bay-job {
+    padding: 6px;
+  }
+  .bay-job svg {
+    display: none;
+  }
+  .bay-job small {
+    font-size: 13px;
+  }
+  .bay-score-team > span {
+    display: none;
+  }
+  .gridiron .bay-action,
+  .gridiron .bay-burst {
+    font-size: 1em;
+  }
+  .bay-huddle footer .bay-btn {
+    font-size: 0.88em;
+    padding: 0 0.57em;
+  }
+  .bay-huddle .bay-help {
+    font-size: 0.87em;
+  }
+  .bay-roster header {
+    font-size: 0.89em;
+    padding: 0.31em 0.58em;
+  }
+  .gridiron .bay-person {
+    font-size: 0.9em;
+  }
+  .gridiron .bay-person span {
+    font-size: 12px;
+  }
+  .bay-seats {
+    gap: 0.53em;
+  }
+  .bay-totals > div {
+    min-width: 0;
+    width: 43vw;
+    padding: 0.45em 0.72em;
+  }
+  .bay-totals small {
+    font-size: 14px;
+  }
+}

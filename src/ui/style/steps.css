@@ -1,0 +1,289 @@
+/* The first steps of a new player: top left, the one corner that is free on foot, driving and flying. */
+.steps {
+  position: absolute;
+  z-index: 2;
+  left: max(22px, env(safe-area-inset-left));
+  top: max(19px, env(safe-area-inset-top));
+  width: 304px;
+  padding: 11px 14px 13px;
+  border-radius: 16px;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  color: #fff;
+  font: 600 16px/1.42 var(--font);
+}
+.steps.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+/* The compass comes first in the page, and keeps its place. */
+body:not(.touch) .sailing:not([hidden]) ~ .steps {
+  top: calc(max(19px, env(safe-area-inset-top)) + 54px);
+}
+.steps header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.steps h2 {
+  margin: 0;
+  font: 400 17px/1.2 var(--loud);
+}
+.steps .skip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fog);
+  font-size: 14px;
+}
+.steps ol {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 19px 1fr;
+  gap: 9px;
+}
+.steps li.done {
+  color: #9db6d2;
+}
+.steps li.later {
+  color: #8ea6c2;
+}
+.steps kbd {
+  color: var(--ink-blue);
+  background: var(--key-bg);
+  border-radius: 6px;
+  font: 700 0.88em/1.6 var(--font);
+  box-shadow: 0 2px #819eba;
+  white-space: nowrap;
+}
+.steps li:not(.now) kbd {
+  opacity: 0.6;
+}
+.steps .skip kbd {
+  color: #fff;
+  background: #27466a;
+  box-shadow: 0 0 0 1px #91adc8;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.steps .tick {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #173857;
+  box-shadow: inset 0 0 0 1.5px #527799;
+}
+.steps li .tick {
+  margin-top: 2px;
+}
+.steps .tick.now {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.steps .tick.done {
+  color: var(--ink-blue);
+  background: var(--energy);
+  box-shadow: none;
+}
+.steps .tick:not(.done) svg {
+  opacity: 0;
+}
+
+/*
+ * With fingers: a tick for each and the words of one, at the top and as near its middle as there is room. `--from` and `--to` are what is
+ * taken there at the left and at the right, and `--down` how far below the top it hangs where a row is full.
+ */
+.touch .steps {
+  --l: max(16px, env(safe-area-inset-left));
+  --r: max(16px, env(safe-area-inset-right));
+  --middle: calc(50% - 142px);
+  --round: calc(158px + var(--home));
+  --speed: 176px;
+  --from: 0px;
+  --to: calc(var(--round) + 12px);
+  --down: 0px;
+  left: max(var(--l) + var(--from), min(var(--middle), 100% - var(--r) - var(--to) - 284px));
+  top: calc(max(12px, env(safe-area-inset-top)) + var(--down));
+  width: min(284px, 100% - var(--l) - var(--from) - var(--r) - var(--to));
+  padding: 7px 48px 8px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.15;
+}
+/* The round buttons are one more where there is a next song. */
+.touch:has(.tools > .vignette:not([hidden])) .steps {
+  --round: calc(214px + var(--home));
+}
+.touch .steps header {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 5px;
+  margin: 0 0 4px;
+}
+.touch .steps h2 {
+  margin-right: 4px;
+  font-size: 13px;
+  line-height: 15px;
+}
+.steps p {
+  margin: 0;
+}
+.steps p b {
+  color: var(--gold);
+  white-space: nowrap;
+}
+.touch .steps .tick {
+  width: 15px;
+  height: 15px;
+}
+.touch .steps .tick svg {
+  width: 10px;
+  height: 10px;
+}
+/* All of what is pressed is seen: the end of the box. */
+.touch .steps .skip {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 0 14px 14px 0;
+  background: #ffffff14;
+  pointer-events: auto;
+}
+.touch .steps.gone .skip {
+  pointer-events: none;
+}
+/* Beside the compass on foot, and beside the speed in a seat. */
+.touch .sailing:not([hidden]) ~ .steps {
+  --from: 244px;
+}
+.touch .dash:not([hidden]) ~ .steps {
+  --from: var(--speed);
+}
+@media (min-width: 681px) {
+  .touch .dash.flying ~ .steps {
+    --speed: 218px;
+  }
+}
+/* Under the speed where the compass has the middle. */
+.touch .dash:not([hidden]) ~ .sailing:not([hidden]) ~ .steps {
+  --middle: 0px;
+  --from: 0px;
+  --to: 120px;
+  --down: 92px;
+}
+@media (max-width: 840px) {
+  .touch .sailing:not([hidden]) ~ .steps {
+    --middle: 0px;
+    --from: 0px;
+    --to: 0px;
+    --down: 46px;
+  }
+}
+@media (max-width: 740px) and (min-height: 431px) {
+  .touch .dash:not([hidden]) ~ .steps.steps {
+    --middle: 0px;
+    --from: 0px;
+    --to: 120px;
+    --down: 92px;
+  }
+  /* Here it is the compass that goes under the speed. */
+  .touch .dash:not([hidden]) ~ .sailing:not([hidden]) ~ .steps.steps {
+    --down: 134px;
+  }
+}
+@media (max-width: 740px) and (max-height: 430px) {
+  /* There is no room under them, so it stays beside the speed. */
+  .touch .dash:not([hidden]) ~ .sailing:not([hidden]) ~ .steps {
+    --from: var(--speed);
+    --to: calc(var(--round) + 12px);
+    --down: 0px;
+  }
+}
+@media (max-width: 740px) {
+  /* On a jack the compass hangs over the speed, and the box under both. */
+  .touch:not(:has(.aboard)) .dash:not([hidden]) ~ .sailing:not([hidden]) ~ .steps.steps {
+    --middle: 0px;
+    --from: 0px;
+    --to: 0px;
+    --down: 100px;
+  }
+}
+@media (max-width: 700px) and (max-height: 430px) {
+  /* Nor is there for five things in one row: the next song waits until the steps are over. */
+  .touch:has(.dash:not([hidden]) ~ .steps:not([hidden])) .tools > .vignette {
+    display: none;
+  }
+  .touch:has(.tools > .vignette:not([hidden])) .dash:not([hidden]) ~ .steps {
+    --round: calc(158px + var(--home));
+  }
+}
+@media (max-width: 640px) and (max-aspect-ratio: 1/1) {
+  .touch .steps {
+    --l: max(12px, env(safe-area-inset-left));
+    --r: max(12px, env(safe-area-inset-right));
+    --middle: 0px;
+    --to: 0px;
+    --down: 58px;
+  }
+  .touch .sailing:not([hidden]) ~ .steps {
+    --down: 104px;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch .steps {
+    --round: calc(200px + var(--home));
+  }
+  .touch:has(.tools > .vignette:not([hidden])) .steps {
+    --round: calc(270px + var(--home));
+  }
+}
+@media (max-width: 374px) {
+  .touch .dash:not([hidden]) ~ .steps.steps.steps.steps {
+    --to: 108px;
+  }
+}
+@media (max-width: 374px), (max-width: 780px) and (max-height: 430px) {
+  /* Five of them, and the cross beside them. */
+  .touch .steps {
+    padding-left: 10px;
+  }
+  .touch .steps header {
+    gap: 2px;
+  }
+  .touch .steps h2 {
+    margin-right: 1px;
+    font-size: 12px;
+  }
+  .touch .steps .tick {
+    width: 12px;
+    height: 12px;
+  }
+  .touch .steps .tick svg {
+    width: 8px;
+    height: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .steps {
+    transition: opacity 0.6s;
+  }
+  .steps .fresh svg {
+    animation: tick 0.35s ease-out;
+  }
+  @keyframes tick {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+}

@@ -1,0 +1,113 @@
+/* Back to the start, first in the row at the top right. It has its word, so that nobody takes it for the main menu. */
+.live .tools .round.go-home {
+  order: -2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  padding: 0 15px 0 11px;
+  border-radius: 99px;
+  font: 400 17px/1 var(--loud);
+}
+.go-home .glyph {
+  display: grid;
+}
+.live .tools .round.go-home.armed {
+  color: var(--ink-blue);
+  background: var(--gold);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 3px 12px #071d3988;
+}
+/* Not in the menu, over a window or on the workbench. Nobody goes from the back of an eagle or a worm, and the clock of a run needs the room. */
+body:is(:not(.live), .finding, .boarding, .touch.timing) .go-home {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  body:not(.touch) .go-home .word {
+    display: none;
+  }
+  body.live:not(.touch) .tools .round.go-home {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+}
+/* What it asks is said close under it. */
+.touch.touch.live:has(.go-home.armed) .toast {
+  top: 66px;
+}
+/*
+ * With fingers. `--home` is what it adds to the row, for the box of first steps. In a seat, on a ride and under a glider there are no emotes,
+ * and the house alone has just their room, for the speed and the compass need the rest.
+ */
+.touch {
+  --home: 102px;
+}
+@media (max-width: 920px) {
+  .touch:has(.pads.riding) {
+    --home: 0px;
+  }
+  .touch:has(.pads.riding) .go-home .word {
+    display: none;
+  }
+  .touch.live:has(.pads.riding) .tools .round.go-home {
+    aspect-ratio: 1;
+    padding: 0;
+  }
+}
+@media (max-width: 480px), (max-width: 800px) and (min-height: 700px) {
+  /* Four in a row do not fit beside the speed, or on a tablet beside the compass. */
+  .touch:has(.dash:not([hidden])) .tools > .vignette {
+    display: none;
+  }
+}
+@media (max-width: 600px) and (min-aspect-ratio: 1/1) {
+  /* Nor do five and the word beside the compass. */
+  .touch:has(.sailing:not([hidden])) .tools > .vignette {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  .touch.live:has(.dash:not([hidden])) .tools,
+  .touch.live:has(.tools > .vignette:not([hidden])) .tools {
+    gap: 5px;
+    right: max(10px, env(safe-area-inset-right));
+  }
+}
+@media (max-width: 354px) {
+  /* Nobody goes from the air, and the height is wider than the speed. */
+  .touch:has(.dash.flying:not([hidden])) .go-home {
+    display: none;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch {
+    --home: 130px;
+  }
+  .touch.live .tools .round.go-home {
+    gap: 8px;
+    padding: 0 20px 0 15px;
+    font-size: 21px;
+  }
+}
+@media (max-width: 740px) and (min-aspect-ratio: 1/1) {
+  /* The first steps hang clear of the row where they reach under it. */
+  .touch .sailing:not([hidden]) ~ .steps {
+    --down: 47px;
+  }
+}
+@media (min-width: 700px) and (max-width: 760px) and (min-height: 700px) {
+  .touch .sailing:not([hidden]) ~ .steps {
+    --down: 64px;
+  }
+}
+@media (min-width: 841px) and (max-width: 900px) {
+  /* Beside the compass and five in a row there is too little room for them. */
+  .touch:has(.tools > .vignette:not([hidden])):not(:has(.pads.riding)) .sailing:not([hidden]) ~ .steps {
+    --middle: 0px;
+    --from: 0px;
+    --to: 0px;
+    --down: 47px;
+  }
+}

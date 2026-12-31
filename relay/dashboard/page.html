@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>Snapyard relay</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /*style*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Snapyard relay</h1>
+      <p id="fresh" role="status">Asking the relay…</p>
+    </header>
+    <main id="main" hidden>
+      <section id="alarm" aria-live="polite"></section>
+      <section id="glance" aria-label="Right now"></section>
+      <h2>The last 48 hours</h2>
+      <section id="hours" class="charts"></section>
+      <h2>The last 30 days</h2>
+      <p class="note">Days begin at midnight UTC. Today is not over yet.</p>
+      <section id="days" class="charts"></section>
+      <h2>Details</h2>
+      <section id="details"></section>
+      <details id="table">
+        <summary>The charts as tables</summary>
+        <div id="tables"></div>
+      </details>
+    </main>
+    <div id="tip" hidden></div>
+    <noscript>This page needs JavaScript.</noscript>
+    <script type="module">
+      /*script*/
+    </script>
+  </body>
+</html>

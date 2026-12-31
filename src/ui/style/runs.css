@@ -1,0 +1,42 @@
+/* ---- timed runs */
+.timing .toast {
+  top: 136px;
+}
+body:not(.live) .run {
+  display: none;
+}
+.run .clock {
+  min-width: 210px;
+}
+.run .clock .best:empty {
+  display: none;
+}
+.run .clock .best {
+  color: var(--energy);
+  font-size: 15px;
+}
+.run .mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  color: var(--gold);
+  font-weight: 700;
+  filter: drop-shadow(0 2px 3px #000a);
+}
+.run .mark i {
+  display: flex;
+}
+.run .mark svg {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.run .mark span {
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  color: #fff;
+  font-size: 15px;
+}

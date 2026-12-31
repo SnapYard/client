@@ -1,0 +1,36 @@
+name: A new piece, island or idea
+description: Suggest something, or say that you would like to build it
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: Please search the open issues first. If your idea is there, add to it instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it?
+      description: One idea to an issue. The smallest version that would be fun is a good start.
+    validations:
+      required: true
+  - type: textarea
+    id: play
+    attributes:
+      label: What could a player do with it?
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Would you like to build it yourself?
+      options:
+        - Yes, myself
+        - Yes, with an AI agent
+        - Yes, with some help
+        - No, it is free to take
+    validations:
+      required: true
+  - type: textarea
+    id: engine
+    attributes:
+      label: If you would build it, what would have to change in the engine?
+      description: Leave it empty if you do not know, or if it needs only a piece or a data file.

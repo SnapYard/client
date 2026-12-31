@@ -1,0 +1,148 @@
+/* ---- firing a catapult with a finger, on a map of the whole siege */
+.sling {
+  display: none;
+}
+.slinging .sling {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.sling .surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+.sling canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sling .tell {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 96px);
+  margin: 0;
+  padding: 8px 16px 9px;
+  border-radius: 11px;
+  color: var(--ink-blue);
+  background: var(--gold);
+  box-shadow: 0 3px 7px #04132840;
+  font: 400 19px/1.15 var(--loud);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.sling [hidden] {
+  display: none;
+}
+.sling .arc {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  font: 400 17px/1 var(--loud);
+}
+.sling .arc[hidden] {
+  display: none;
+}
+.sling .arc span {
+  padding: 0 8px 0 10px;
+}
+.sling .arc button {
+  min-width: 62px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.sling .arc button:active {
+  transform: translateY(2px);
+}
+.sling .arc [aria-pressed='true'] {
+  color: var(--ink-blue);
+  background: var(--gold);
+}
+.slinging .cross,
+.slinging .build,
+.slinging .chart,
+.slinging .pull {
+  display: none !important;
+}
+/* Everybody's name fits on the map this way. */
+.touch.slinging .match .rivals {
+  z-index: 1;
+  pointer-events: none;
+}
+.sling .isles .gone {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+/* Upright there is no room for all the names beside the scores. */
+@media (max-aspect-ratio: 1/1) {
+  .sling .isles {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 142px);
+  }
+  .sling .isles button {
+    flex: 1;
+    min-width: 0;
+    padding: 0 4px;
+  }
+  .sling:has(.isles:not([hidden])) .tell {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 206px) !important;
+  }
+}
+@media (max-width: 380px) {
+  .sling .arc span {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sling .tell {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 136px);
+  }
+  .touch.slinging .match .rivals {
+    translate: none;
+    top: auto;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) / var(--z, 1));
+  }
+  .touch.matching.live.slinging .toast {
+    top: calc(max(10px, env(safe-area-inset-top)) + 72px);
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  /* Off the fort at the far side. */
+  .touch.slinging .clock {
+    left: auto;
+    right: calc((max(16px, env(safe-area-inset-right)) + 62px) / var(--z, 1));
+    transform: none;
+  }
+  .sling .tell {
+    left: auto;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 78px);
+    transform: none;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .sling .arc {
+    font-size: 22px;
+  }
+  .sling .arc button {
+    height: 58px;
+    min-width: 84px;
+  }
+  .sling .tell {
+    font-size: 24px;
+  }
+}

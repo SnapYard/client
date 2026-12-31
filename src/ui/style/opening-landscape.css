@@ -1,0 +1,233 @@
+@media (orientation: landscape) and (max-width: 799px) {
+  .sheet {
+    --round: 38px;
+  }
+  .opening .title {
+    width: 28vw;
+  }
+  .navigation {
+    font-size: 14px;
+    --gap: 6px;
+  }
+  .opening .nav-button:not(.circle) {
+    padding-inline: 0.65em;
+  }
+  .feature {
+    max-width: 49vw;
+  }
+}
+@media (orientation: landscape) and (max-width: 720px) {
+  .navigation .social .nav-button .glyph {
+    display: none;
+  }
+  .navigation .contribute .glyph {
+    display: none;
+  }
+  .navigation .nav-button {
+    gap: 5px;
+  }
+  .navigation {
+    font-size: 14px;
+  }
+}
+@media (orientation: landscape) and (max-width: 620px) {
+  .navigation {
+    display: contents;
+  }
+  .opening .utilities,
+  .opening .social {
+    position: absolute;
+    right: var(--edge);
+    gap: 5px;
+    z-index: 2;
+    top: 9px;
+    font: 400 14px var(--loud);
+  }
+  .opening .social {
+    right: calc(var(--edge) + 86px);
+  }
+  .opening .contribute {
+    position: absolute;
+    right: 0;
+    top: 46px;
+    background: #061c3dda;
+    height: 34px;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .sheet {
+    --round: 39px;
+  }
+  .opening {
+    min-height: 320px;
+    height: max(100svh, 320px);
+  }
+  .opening .title {
+    top: 3%;
+    width: min(31vw, 56vh);
+  }
+  .navigation {
+    top: 3.5%;
+  }
+  .feature {
+    top: 23%;
+    max-width: 49vw;
+  }
+  .island-copy h1 {
+    font-size: clamp(36px, 10.9vh, 58px);
+  }
+  .island-copy h1.long {
+    font-size: clamp(30px, 8.8vh, 48px);
+  }
+  .island-copy p {
+    margin-top: 3px;
+    font-size: clamp(15px, 3.9vh, 20px);
+    max-width: 45vw;
+  }
+  .actions {
+    margin-top: 9px;
+    gap: 2vw;
+  }
+  .opening .go {
+    --s: clamp(24px, 6.45vh, 34px);
+    font-size: clamp(20px, 5.51vh, 26px);
+  }
+  .control {
+    font-size: 16px;
+    margin-bottom: 0;
+    padding-block: 8px;
+  }
+  .island-rail {
+    bottom: max(0.6%, env(safe-area-inset-bottom));
+  }
+  .rail-head {
+    margin-bottom: 0;
+  }
+  .rail-head h2 {
+    font-size: clamp(20px, 5.3vh, 27px);
+  }
+  .browse {
+    padding-block: 6px;
+    font-size: 15px;
+  }
+  .rail-list {
+    padding-block: 5px 7px;
+  }
+  .place {
+    height: clamp(80px, 22vh, 105px);
+    padding: 0 8px 8px;
+  }
+  .island-name {
+    font-size: clamp(14px, 1.78vw, 18px);
+  }
+  .player-count {
+    font-size: 13px;
+  }
+  .island-mark {
+    font-size: 12px;
+  }
+  .shade {
+    background:
+      linear-gradient(90deg, #031633fa, #041938ba 26%, transparent 62%),
+      linear-gradient(0deg, #081a35 0%, #07162ed9 20%, #06162e70 34%, transparent 48%, transparent 77%, #04153157 100%);
+  }
+}
+@media (max-width: 500px) {
+  .sheet .social:has(.opens[hidden]) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  .opening {
+    min-height: 320px;
+  }
+  .feature {
+    top: 20%;
+  }
+  .island-copy h1 {
+    font-size: 33px;
+  }
+  .actions {
+    margin-top: 6px;
+  }
+  .island-rail {
+    bottom: 0;
+  }
+  .place {
+    height: 76px;
+  }
+  .rail-list {
+    padding-bottom: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .island-filters {
+    flex-wrap: wrap;
+  }
+  .island-filters button {
+    font-size: 16px;
+    padding-inline: 12px;
+  }
+}
+
+/* On a phone in landscape or a tablet, the grid follows the artwork in normal page flow. */
+@media (orientation: landscape) and (max-width: 1049px),
+  (min-width: 800px) and (max-width: 1049px) and (min-aspect-ratio: 10/11) {
+  .opening {
+    --scene-height: clamp(250px, 47vw, 478px);
+    min-height: var(--scene-height);
+    height: auto;
+  }
+  .opening .title,
+  .navigation {
+    top: max(1.85vw, env(safe-area-inset-top));
+  }
+  .opening .title {
+    width: min(30vw, 56vh);
+  }
+  .scenes,
+  .shade {
+    height: var(--scene-height);
+  }
+  .feature {
+    position: relative;
+    top: auto;
+    left: 0;
+    padding-top: clamp(72px, 14.2vw, 158px);
+    margin: 0 var(--edge);
+    min-height: calc(var(--scene-height) - 7vw);
+    padding-bottom: 19px;
+  }
+  .island-rail {
+    position: relative;
+    bottom: auto;
+  }
+  .rail-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: 9px 13px;
+    gap: 14px;
+  }
+  .place {
+    height: clamp(118px, 15vw, 158px);
+    padding: 0 13px 13px;
+  }
+  .island-name {
+    font-size: clamp(18px, 2.5vw, 23px);
+  }
+  .player-count {
+    font-size: 15px;
+  }
+}
+@media (orientation: landscape) and (max-width: 1049px) and (max-height: 550px) {
+  .rail-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .place {
+    height: clamp(122px, 19vw, 191px);
+  }
+  .island-mark {
+    font-size: 16px;
+  }
+}

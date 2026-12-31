@@ -1,0 +1,112 @@
+/* The directions around the finger that holds Throw. The numbers look like those over the receivers. */
+.bay-fan {
+  position: absolute;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.bay-fan i {
+  position: absolute;
+  inset: calc(var(--u) * -106);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #04182fe0 97.6%, #d3f5ffb0 98.2% 99.4%, transparent);
+  mask: conic-gradient(
+    from calc(var(--from) + 0.5deg),
+    transparent,
+    #000 0.7deg calc(var(--wide) - 1.7deg),
+    transparent calc(var(--wide) - 1deg)
+  );
+}
+.bay-fan i.picked {
+  background: radial-gradient(closest-side, #0b6b66f0 20%, #22c9aaf0 97.6%, #d8fff5 98.2% 99.4%, transparent);
+}
+/* Where the finger came down. */
+.bay-fan::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * -13);
+  border-radius: 50%;
+  background: linear-gradient(#ffeb76, #ffc223);
+  box-shadow: 0 0 0 calc(var(--u) * 4) #04182f;
+}
+.bay-fan b {
+  --rim: #fff;
+  --ink: #0a223c;
+  position: absolute;
+  display: grid;
+  place-content: center;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--rim);
+  box-shadow: 0 0 0 calc(var(--u) * 2.5) #051b35;
+  font: 400 calc(var(--u) * 28) var(--loud);
+}
+.bay-fan b.primary {
+  --rim: #ffdf41;
+}
+.bay-fan b.asking {
+  --rim: #5cffe6;
+}
+.bay-fan b.picked {
+  z-index: 1;
+  box-shadow:
+    0 0 0 calc(var(--u) * 2.5) #051b35,
+    0 0 0 calc(var(--u) * 5.5) #6fffdf;
+}
+/* Whoever gets the ball stands out, even behind the fan. */
+.gridiron .bay-target.picked {
+  z-index: 4;
+}
+.gridiron .bay-target.picked b {
+  transform: scale(1.35);
+  box-shadow:
+    0 0 0 3px #051b35,
+    0 0 0 7px #6fffdf,
+    0 0 16px 8px #13e1af8f;
+}
+/* While the fan is open, an arrow at each receiver's number says which way to slide. */
+.gridiron:has(.bay-fan:not([hidden])) .bay-target::before,
+.gridiron:has(.bay-fan:not([hidden])) .bay-target::after {
+  --out: calc(var(--n) / 2 + 14px);
+  content: '';
+  position: absolute;
+  left: calc(50% - 11px);
+  top: calc(50% - 8px);
+  width: 22px;
+  height: 16px;
+  background: var(--rim);
+  clip-path: polygon(0 30%, 46% 30%, 46% 0, 100% 50%, 46% 100%, 46% 70%, 0 70%);
+  transform: rotate(var(--way)) translateX(var(--out));
+}
+/* Its dark edge. */
+.gridiron:has(.bay-fan:not([hidden])) .bay-target::before {
+  left: calc(50% - 14px);
+  top: calc(50% - 12px);
+  width: 30px;
+  height: 24px;
+  background: #051b35;
+  clip-path: polygon(0 24%, 34% 24%, 34% 0, 100% 50%, 34% 100%, 34% 76%, 0 76%);
+}
+.gridiron:has(.bay-fan:not([hidden])) .bay-target.picked::before,
+.gridiron:has(.bay-fan:not([hidden])) .bay-target.picked::after {
+  --out: calc(var(--n) * 0.675 + 20px);
+}
+.gridiron:has(.bay-fan:not([hidden])) .bay-target.picked::after {
+  background: #6fffdf;
+}
+/* What the fan lies over makes way. Only a warning still has something to say. */
+.gridiron:has(.bay-fan:not([hidden])) .bay-pad :is(.bay-action, .bay-burst, .bay-skill) {
+  opacity: 0;
+}
+.gridiron:has(.bay-fan:not([hidden])) .bay-coach:not(.bay-pressure) {
+  visibility: hidden;
+}
+@media (max-width: 570px) {
+  .gridiron:has(.bay-fan:not([hidden])) .bay-pad .bay-coach {
+    bottom: calc(100% + 58px);
+  }
+}

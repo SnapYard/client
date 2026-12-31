@@ -1,0 +1,138 @@
+/* The island pages, game controls and messages share the same ink and key colors. */
+:root {
+  --blue: #14509f;
+  --blue-lit: #2468bf;
+  --blue-low: #0e3f82;
+  --blue-deep: #0a2f65;
+  --pale: #c6dcf5;
+  --well: #e9eff4;
+  --white: #fff;
+  --ink: #101c2b;
+  --yellow: #ffc20e;
+  --yellow-low: #b57f00;
+  --red: #d3190f;
+  --font: 'Barlow Semi Condensed', system-ui, sans-serif;
+  --loud: 'Lilita One', 'Barlow Semi Condensed', sans-serif;
+  --gold: #ffd135;
+  --ink-blue: #081a35;
+  --fog: #bdd4ef;
+  --hud: #071d39ee;
+  --control: #1d385c;
+  --edge-light: #a9d2ff42;
+  --hud-shadow: inset 0 0 0 1px var(--edge-light), inset 0 2px 0 #b2d9ff10, 0 4px 13px #02132d50;
+  --key-bg: #d9ecff;
+  --hit: #ff6556;
+  --energy: #69ecbc;
+  --sunk: inset 0 2px 4px #041a3d99, inset 0 0 0 1px #0a2f6599, 0 1px 0 #ffffff2e;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* The same as in index.html, so that nothing flashes before the menu is there. */
+  background: #081a35;
+  color: var(--ink);
+  font: 500 16px/1.35 var(--font);
+}
+body.live:not(.dressing) #view {
+  cursor: none;
+}
+#view,
+.backup-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.backup-view {
+  pointer-events: none;
+}
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+:focus-visible {
+  outline: 0;
+}
+body.keyed :focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+/* A panel takes the keyboard after a click on an empty part of it, only to pass the keys on. */
+body.keyed [tabindex='-1']:focus-visible {
+  outline: 0;
+}
+[hidden] {
+  display: none !important;
+}
+small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--pale);
+}
+kbd {
+  display: inline-block;
+  min-width: 1.75em;
+  padding: 0 0.45em;
+  border-radius: 5px;
+  background: linear-gradient(#fff, #e4ebf1);
+  color: var(--ink);
+  font: 600 0.88em/1.65 var(--font);
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #8fa3b8,
+    0 3px 4px #0005;
+}
+
+.tray {
+  color: #f4f9ff;
+  background: #0a1d38;
+  border: 1px solid #6184b466;
+  border-radius: 22px;
+  box-shadow:
+    0 20px 64px #000c2191,
+    inset 0 1px #c2dfff0d;
+}
+/* A button: one long brick, seen from the front. --s is the size of a stud; the studs take the top quarter. */
+.brick {
+  position: relative;
+  border: 0 solid transparent;
+  border-image: var(--brick) 0 64 fill / 0 var(--s) / 0 round stretch;
+  height: calc(var(--s) * 2);
+  padding: calc(var(--s) * 0.48) calc(var(--s) * 0.6) 0;
+  font: 400 calc(var(--s) * 0.72)/1 var(--loud);
+  color: #fff;
+  text-shadow: 0 2px 0 #0000004d;
+  filter: drop-shadow(0 4px 3px #041a3d80);
+  --s: 28px;
+}
+.yellow {
+  color: var(--ink);
+  text-shadow: 0 1px 0 #ffffff80;
+}
+.red {
+  --brick: url(/assets/ui/brick-red.webp);
+}
+.yellow {
+  --brick: url(/assets/ui/brick-yellow.webp);
+}

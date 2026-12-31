@@ -1,0 +1,1 @@
+Open Activities here and choose Snapyard to play right inside Discord with everybody in this channel. Or type `/play` for a link to the same game in your browser. Four play together, so there is room for all of you.

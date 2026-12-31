@@ -1,0 +1,99 @@
+{
+  "id": "blitz-bay",
+  "name": "Blitz Bay",
+  "about": "Read the defense and find the open receiver in 11v11 football",
+  "search": "football sports stadium two teams quarterback touchdowns receivers american gridiron 2v2 pass blitz tackle 11v11 playbook running back",
+  "order": 2,
+  "heights": {
+    "base": 2.52,
+    "coast": {
+      "radius": 117,
+      "vary": 12,
+      "seed": 413
+    }
+  },
+  "road": [],
+  "ground": [
+    {
+      "ground": "sand",
+      "height": {
+        "below": 2.3
+      }
+    },
+    {
+      "ground": "grass"
+    }
+  ],
+  "plants": [
+    {
+      "plant": {
+        "boulder": 0.024,
+        "pine": 0.03
+      },
+      "near": {
+        "x": 0,
+        "z": 0,
+        "above": 102
+      },
+      "on": [
+        "grass"
+      ]
+    }
+  ],
+  "colors": {
+    "grass": [
+      "#459951",
+      "#469750",
+      "#41974c",
+      "#43984c"
+    ],
+    "sand": [
+      "#eed79c",
+      "#e8cd8c",
+      "#f2dfae"
+    ],
+    "rock": [
+      "#8f8a86",
+      "#9c9691",
+      "#827c78"
+    ],
+    "snow": [
+      "#f0f2f3",
+      "#e6eaed"
+    ],
+    "yard": [
+      "#a9aeb2",
+      "#b5babd"
+    ],
+    "road": [
+      "#43474b"
+    ],
+    "dirt": [
+      "#8a6a3c",
+      "#7d5f35",
+      "#957443"
+    ],
+    "floor": "#06303c"
+  },
+  "sky": {
+    "map": "sky-dusk",
+    "light": "#ffddbf",
+    "haze": 0.00094,
+    "horizon": [
+      0.27,
+      0.36,
+      0.6
+    ]
+  },
+  "sound": {},
+  "labels": [],
+  "vehicles": {
+    "car": "roadster",
+    "flyer": "plane"
+  },
+  "football": {
+    "drives": 2,
+    "huddle": 30,
+    "quarter": 180
+  }
+}

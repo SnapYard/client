@@ -1,0 +1,147 @@
+/* The player's worlds and the party's on every size of screen. */
+@media (orientation: landscape) and (max-width: 1049px) {
+  .in-world {
+    max-width: 27vw;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .in-world {
+    --w: 30px;
+  }
+}
+@media (max-width: 799px) and (orientation: portrait), (max-aspect-ratio: 10/11) {
+  .actions {
+    width: auto;
+    max-width: none;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .in-world:not(.only) {
+    --w: 38px;
+    order: -1;
+    flex: 1 0 100%;
+    max-width: none;
+    height: 62px;
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 600px), (max-height: 510px) {
+  :is(.own-worlds, .choosing) header h2 {
+    font-size: 25px;
+    padding-left: 6px;
+  }
+  .own-worlds li {
+    padding: 9px;
+  }
+  .own-worlds .pick {
+    gap: 11px;
+  }
+  .own-worlds .shot {
+    width: 92px;
+  }
+  .own-worlds .about strong,
+  :is(.own-worlds, .choosing) .sure-of strong {
+    font-size: 21px;
+  }
+  .own-worlds .where {
+    font-size: 16px;
+    gap: 1px 12px;
+    margin-top: 4px;
+  }
+  :is(.own-worlds, .choosing) footer {
+    padding: 9px 12px;
+    gap: 9px;
+  }
+  .menu-pages.own-worlds footer .make {
+    min-height: 44px;
+    font-size: 19px;
+  }
+  .choosing .two {
+    gap: 11px;
+  }
+  .choosing .place {
+    height: 176px;
+    padding: 0 12px 12px;
+  }
+  .choosing .place .island-name {
+    font-size: 22px;
+  }
+  .choosing .place small {
+    font-size: 16px;
+  }
+  .choosing .fresh > .glyph {
+    top: 16%;
+    font-size: 44px;
+  }
+  .choosing h3 {
+    margin: 14px 0 7px;
+    font-size: 19px;
+  }
+  .choosing li .pick {
+    gap: 11px;
+    flex-wrap: nowrap;
+  }
+  .choosing li strong {
+    font-size: 19px;
+  }
+  .choosing li img {
+    width: 60px;
+  }
+  .menu-pages .party-world {
+    min-height: 104px;
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .choosing li .pick {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 11px;
+  }
+  .choosing li img {
+    grid-row: span 2;
+  }
+  .own-worlds .shot {
+    width: 74px;
+    align-self: flex-start;
+    aspect-ratio: 1.15;
+  }
+  .own-worlds .tools-of {
+    flex-direction: column;
+  }
+  .own-worlds .naming .find {
+    flex-basis: 100%;
+  }
+  .own-worlds .sure {
+    flex: 1 1 auto;
+  }
+  .own-worlds .sure button {
+    flex: 1;
+  }
+  .own-worlds footer .make {
+    flex: 1 1 auto;
+  }
+}
+@media (max-height: 510px) {
+  .choosing .place {
+    height: 132px;
+  }
+  .choosing .fresh > .glyph {
+    top: 9%;
+    font-size: 38px;
+  }
+}
+.own-worlds .tools-of {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.menu-pages .trash-word {
+  align-self: center;
+  flex: none;
+  min-height: 44px;
+  padding-inline: 14px;
+}
+.menu-pages .trash-word:hover {
+  background: #aa2434;
+}

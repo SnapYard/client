@@ -1,0 +1,293 @@
+/* The player's worlds: the button beside Start, and the window that has them all. */
+.world-place {
+  display: contents;
+}
+.actions {
+  width: max-content;
+  max-width: 56vw;
+}
+.actions .control {
+  flex: none;
+  white-space: nowrap;
+}
+.in-world {
+  --w: clamp(35px, min(3.13vw, 5.75vh), 64px);
+  display: flex;
+  align-items: center;
+  gap: calc(0.3 * var(--w));
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(7.6 * var(--w));
+  height: max(44px, calc(1.6 * var(--w)));
+  padding: 0 calc(0.4 * var(--w));
+  border-radius: calc(0.38 * var(--w));
+  text-align: left;
+  color: white;
+  background: #061c3ded;
+  box-shadow:
+    0 0 0 2.5px var(--gold),
+    0 4px 12px #02163499;
+}
+button.in-world:hover {
+  background: #214878;
+}
+.in-world > .glyph {
+  color: var(--gold);
+  font-size: calc(0.62 * var(--w));
+}
+.in-world > .glyph:last-child {
+  font-size: calc(0.44 * var(--w));
+  margin-left: auto;
+}
+.in-world > span:not(.glyph) {
+  min-width: 0;
+}
+.in-world small {
+  color: var(--soft);
+  font: 600 max(13px, calc(0.34 * var(--w))) / 1.1 var(--font);
+}
+.in-world strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 max(18px, calc(0.6 * var(--w))) / 1.16 var(--loud);
+}
+/* Somebody with one world sees no more than a word beside Controls. */
+.in-world.only {
+  height: auto;
+  padding: 0.69em 0;
+  gap: 0.56em;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.in-world.only > .glyph {
+  color: inherit;
+  font-size: inherit;
+}
+/* In a party the world stays, and in somebody else's there is nothing to choose. */
+.in-world.fixed {
+  box-shadow:
+    inset 0 0 0 1px #b6dbff42,
+    0 4px 12px #02163499;
+}
+.in-world.fixed > .glyph {
+  margin-left: 0;
+  font-size: calc(0.62 * var(--w));
+}
+
+.own-worlds header h2,
+.choosing header h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 32px;
+}
+.own-worlds ul,
+.choosing ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.own-worlds li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: #122e4f;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.own-worlds li:has(.before) {
+  flex-wrap: wrap;
+}
+.menu-pages.own-worlds .before {
+  flex: 1 0 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+.own-worlds .going-back .sure {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.own-worlds li:has(.pick:hover) {
+  background: #1b4170;
+}
+.own-worlds li.here {
+  background: linear-gradient(112deg, #1e4067, #132f52);
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+.own-worlds .pick {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.own-worlds .shot {
+  position: relative;
+  flex: none;
+  width: 132px;
+  aspect-ratio: 1.7;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b2140;
+}
+.own-worlds .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.own-worlds .here .shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #06193355;
+}
+.own-worlds .shot .glyph {
+  position: absolute;
+  z-index: 1;
+  left: 7px;
+  top: 7px;
+  width: 27px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #081f3f;
+  background: var(--gold);
+}
+.own-worlds .shot .glyph svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 3.6;
+}
+.own-worlds .about {
+  flex: 1;
+  min-width: 0;
+}
+.own-worlds .about strong,
+:is(.own-worlds, .choosing) .sure-of strong {
+  display: block;
+  font: 400 25px/1.08 var(--loud);
+  overflow-wrap: anywhere;
+}
+.own-worlds .here .about strong {
+  color: var(--gold);
+}
+.own-worlds .where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+  margin-top: 7px;
+  font: 600 17px/1.2 var(--font);
+  color: #e1eefe;
+}
+.own-worlds .where b {
+  color: #91c9ff;
+  font-weight: 700;
+}
+.own-worlds .tool {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #254970;
+}
+.own-worlds .tool:hover {
+  background: #35608d;
+}
+.own-worlds .tool.trash:hover {
+  background: #aa2434;
+}
+:is(.own-worlds, .choosing) .sure-of,
+.own-worlds .naming {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  min-height: 78px;
+}
+:is(.own-worlds, .choosing) .sure-of > span:first-child {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.own-worlds .sure,
+.choosing .sure {
+  display: flex;
+  flex: none;
+  gap: 9px;
+  flex-wrap: nowrap;
+}
+:is(.own-worlds, .choosing) .find {
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #37567c;
+  border-radius: 13px;
+  background: #06152c;
+}
+:is(.own-worlds, .choosing) .find:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+:is(.own-worlds, .choosing) .find input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: white;
+  font: 600 19px/1 var(--font);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.choosing .fresh:disabled {
+  opacity: 0.55;
+}
+:is(.own-worlds, .choosing) footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  flex: none;
+  gap: 12px;
+  padding: 15px var(--inset);
+  border-top: 1px solid var(--hairline);
+  background: #0619379c;
+}
+:is(.own-worlds, .choosing) footer .no-more {
+  flex: 1 1 200px;
+  min-width: 0;
+  font: 600 18px/1.25 var(--font);
+  color: #ffdf73;
+}
+.choosing footer .no-more small {
+  display: block;
+  margin-top: 4px;
+  color: #e1eefe;
+}
+.menu-pages.own-worlds footer .make {
+  min-height: 48px;
+  padding-inline: 24px;
+  font-size: 21px;
+}
+.menu-pages.own-worlds footer .make:disabled {
+  cursor: default;
+  opacity: 0.45;
+}

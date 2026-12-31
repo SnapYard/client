@@ -1,0 +1,390 @@
+@media (max-width: 1119px), (max-height: 650px) {
+  .panel.wardrobe {
+    --card: 92px;
+    --edge: 12px;
+    border-radius: 19px;
+  }
+  .wardrobe .top {
+    padding: 12px 14px 12px 18px;
+    gap: 8px;
+  }
+  .wardrobe h2 {
+    font-size: 30px;
+  }
+  .wardrobe .top button {
+    font-size: 16px;
+    padding-inline: 12px;
+  }
+  .wardrobe .tabs {
+    width: 116px;
+    padding: 13px 8px;
+    gap: 3px;
+  }
+  .wardrobe .tabs button {
+    font-size: 16px;
+    padding-inline: 9px;
+    gap: 7px;
+    min-height: 36px;
+    flex-basis: 41px;
+  }
+  .racks {
+    padding: 0 13px 17px;
+  }
+  .rack {
+    gap: 9px;
+  }
+  .racks h3 {
+    font-size: 21px;
+    margin: 15px 0 9px;
+  }
+  .dyes {
+    padding: 9px 16px 15px;
+  }
+  .which {
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .which strong {
+    font-size: 19px;
+  }
+  .wardrobe .choice button {
+    font-size: 15px;
+    padding-inline: 11px;
+    min-height: 31px;
+  }
+  .wardrobe .paint {
+    gap: 6px;
+  }
+  .racks .paint {
+    --swatch: 9;
+  }
+  .turn-figure button {
+    height: 44px;
+    width: 44px;
+    font-size: 19px;
+  }
+}
+/* On an upright screen the whole upper section stays free to turn the figure. */
+@media (max-aspect-ratio: 1/1) {
+  .panel.wardrobe {
+    --preview: 38%;
+    top: var(--preview);
+    right: var(--side);
+    width: auto;
+    margin: 0;
+  }
+  .turn-figure {
+    left: var(--side);
+    top: calc(var(--preview) / 2);
+  }
+}
+@media (max-width: 920px) and (aspect-ratio > 1/1), (max-width: 520px), (max-height: 520px) {
+  .panel.wardrobe {
+    --edge: 8px;
+    --card: 77px;
+    border-radius: 17px;
+    margin: 0;
+  }
+  .panel.wardrobe .top {
+    padding: 8px 9px 8px 13px;
+    gap: 6px;
+  }
+  .wardrobe h2 {
+    font-size: 25px;
+  }
+  .wardrobe .top button {
+    font-size: 15px;
+    gap: 6px;
+    padding-inline: 11px;
+    min-height: 38px;
+  }
+  .wardrobe .top .quiet:not(.shuffle) {
+    font-size: 0;
+    width: 38px;
+    padding: 0;
+    gap: 0;
+  }
+  .wardrobe .top .quiet .glyph {
+    font-size: 16px;
+  }
+  .wardrobe .top .close {
+    height: 38px;
+    width: 38px;
+  }
+  .wardrobe .tabs {
+    width: 95px;
+    padding: 10px 5px;
+    gap: 2px;
+  }
+  .wardrobe .tabs button {
+    font-size: 15px;
+    gap: 5px;
+    padding-inline: 6px;
+    min-height: 35px;
+  }
+  .wardrobe .tabs .glyph {
+    font-size: 14px;
+  }
+  .racks {
+    padding: 0 10px 13px;
+  }
+  .racks h3 {
+    font-size: 18px;
+    margin: 12px 0 8px;
+  }
+  .rack {
+    gap: 7px;
+  }
+  .wardrobe .tile {
+    font-size: 14px;
+    padding: 4px 4px 7px;
+    border-radius: 11px;
+  }
+  .tile.add:only-child {
+    min-height: 41px;
+    padding: 2px 9px;
+    font-size: 16px;
+  }
+  .tile.on:before {
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+  }
+  .tile.on:after {
+    width: 7px;
+    height: 4px;
+    top: 8px;
+    left: 7px;
+  }
+  .dyes {
+    padding: 8px 12px 11px;
+  }
+  .wardrobe .paint {
+    gap: 6px;
+  }
+  .racks .paint {
+    --swatch: 7;
+  }
+  .wardrobe .choice {
+    padding: 2px;
+    gap: 2px;
+  }
+  .wardrobe .choice button {
+    font-size: 14px;
+    padding: 5px 8px;
+    min-height: 31px;
+    white-space: nowrap;
+  }
+  .which {
+    min-height: 31px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .which strong {
+    font-size: 17px;
+    flex: 1;
+  }
+  .which em {
+    order: 3;
+    width: 100%;
+    font-size: 14px;
+  }
+  .turn-figure button {
+    width: 41px;
+    height: 41px;
+  }
+}
+@media (max-width: 370px), (max-width: 684px) and (aspect-ratio > 1/1) {
+  .wardrobe .top .shuffle {
+    font-size: 0;
+    gap: 0;
+    width: 38px;
+    padding: 0;
+  }
+  .wardrobe .tabs {
+    width: 88px;
+  }
+  .wardrobe .tabs button {
+    padding-inline: 5px;
+    font-size: 14px;
+  }
+  .wardrobe .choice button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .which strong {
+    font-size: 16px;
+  }
+}
+/* Keep adjacent swatches large enough to distinguish on a narrow phone. */
+@media (max-width: 469px) and (max-aspect-ratio: 1/1) {
+  .panel.wardrobe {
+    --swatch: 10;
+    --preview: clamp(35%, 100% - 536px, 38%);
+  }
+  .wardrobe .paint:not(:has(button:nth-child(17))) {
+    --swatch: 8;
+  }
+  .racks .paint {
+    --swatch: 7;
+  }
+  .wardrobe .tabs {
+    padding-block: 6px;
+    gap: 1px;
+  }
+  .wardrobe .tabs button {
+    min-height: 28px;
+  }
+}
+@media (max-height: 520px) and (aspect-ratio > 1/1) {
+  .panel.wardrobe {
+    --size: 56vw;
+  }
+  .wardrobe .top .shuffle {
+    min-height: 37px;
+  }
+  .wardrobe .tile {
+    padding-block: 3px 6px;
+  }
+  .tile canvas,
+  .tile i {
+    max-width: 78px;
+  }
+  .dyes {
+    padding: 6px 13px 10px;
+  }
+  .which {
+    margin-bottom: 6px;
+  }
+  .which em {
+    font-size: 13px;
+  }
+  .wardrobe .paint {
+    gap: 5px;
+    max-width: 480px;
+  }
+  .wardrobe .paint button[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 1px var(--ink-blue),
+      0 0 0 3px var(--gold);
+  }
+  .racks h3 {
+    margin: 9px 0 7px;
+  }
+  .turn-figure button {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+/* In the shortest windows show the whole strip, with the active tab named in the header. */
+@media (max-height: 560px), (max-aspect-ratio: 1/1) and (max-height: 800px) {
+  .panel.wardrobe {
+    --card: 78px;
+    --preview: 35%;
+  }
+  .panel.wardrobe .top {
+    padding: 6px 8px 6px 12px;
+  }
+  .wardrobe .shelves {
+    flex-direction: column;
+  }
+  .wardrobe .tabs {
+    width: auto;
+    flex-direction: row;
+    border: none;
+    gap: 0;
+    padding: 4px 3px;
+    overflow: visible;
+  }
+  .wardrobe .tabs button {
+    min-height: 35px;
+    padding: 0;
+    flex: 1;
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+  }
+  .wardrobe .tabs button .glyph {
+    font-size: 17px;
+  }
+  .wardrobe h2 span:first-child {
+    display: none;
+  }
+  .wardrobe h2 .current-tab {
+    display: inline;
+  }
+  /* Glider has only one rack. Its name is already in the header. */
+  .wardrobe[data-tab='Glider'] .racks h3 {
+    display: none;
+  }
+  .wardrobe[data-tab='Glider'] .racks {
+    padding-top: 5px;
+  }
+  .wardrobe .tile {
+    padding: 2px 4px 5px;
+  }
+  .racks h3 {
+    margin: 8px 0 6px;
+  }
+  .racks .paint {
+    --swatch: 9;
+  }
+  .racks {
+    padding-inline: 9px;
+  }
+  .dyes {
+    padding-block: 6px 8px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 660px) {
+  .wardrobe .tile canvas,
+  .wardrobe .tile i {
+    max-width: 65px;
+  }
+  .racks h3 {
+    font-size: 16px;
+    margin: 5px 0;
+  }
+  .wardrobe .tile {
+    font-size: 13px;
+    padding-block: 2px 4px;
+  }
+}
+@media (max-height: 350px) {
+  .panel.wardrobe {
+    --card: 62px;
+  }
+  .panel.wardrobe .top {
+    padding-block: 3px;
+  }
+  .wardrobe .tabs {
+    padding-block: 2px;
+  }
+  .wardrobe .tabs button {
+    min-height: 31px;
+  }
+  .racks h3 {
+    font-size: 16px;
+    margin: 5px 0;
+  }
+  .which em {
+    line-height: 1.1;
+  }
+  .wardrobe .tile {
+    font-size: 13px;
+  }
+  .wardrobe .tile canvas,
+  .wardrobe .tile i {
+    max-width: 51px;
+  }
+  .wardrobe .paint {
+    max-width: 340px;
+  }
+}
+@media (max-height: 520px), (max-aspect-ratio: 1/1) and (max-width: 700px) {
+  .dressing .tools {
+    display: none;
+  }
+}

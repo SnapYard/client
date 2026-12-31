@@ -1,0 +1,567 @@
+{
+  "id": "volcano-island",
+  "name": "Volcano Island",
+  "world": "island",
+  "order": 1,
+  "at": [515.2, 336],
+  "land": {
+    "base": 3.2,
+    "rough": { "scale": 0.046, "seed": 74, "octaves": 3, "height": 2.1 },
+    "fine": { "scale": 0.096, "seed": 29, "octaves": 2, "height": 0.55 },
+    "coast": {
+      "radius": 103,
+      "beach": 27,
+      "stretch": [0.93, 1.08],
+      "rough": 13,
+      "wander": { "scale": 0.021, "seed": 99, "height": 17 }
+    },
+    "stepped": 10,
+    "forms": [
+      {
+        "shape": "volcano",
+        "name": "peak",
+        "x": 11.2,
+        "z": 3.5,
+        "height": 65.6,
+        "rim": 65.1,
+        "crater": 12,
+        "foot": 68,
+        "lava": [
+          [-2.62, 51, 1.6],
+          [-1.64, 46, 1.06],
+          [2.79, 55, 1.35],
+          [0.3, 69, 1.53],
+          [1.51, 48, 1.23]
+        ]
+      },
+      { "shape": "falls", "name": "falls", "x": -25.2, "z": -67.2 },
+      { "shape": "flat", "name": "cave", "x": -31.5, "z": -41.3, "rx": 10, "rz": 6, "blend": 4, "plates": 24 },
+      {
+        "shape": "oval",
+        "name": "harbor",
+        "x": -83,
+        "z": -49,
+        "rx": 13,
+        "rz": 10.5,
+        "plates": 8,
+        "edge": [1.42, 0.85],
+        "ragged": 0.185
+      },
+      {
+        "shape": "ramp",
+        "name": "walkway",
+        "x": -72,
+        "z": -49,
+        "rx": 8,
+        "rz": 4,
+        "blend": 3,
+        "from": [-83, 8],
+        "to": [-64, 22]
+      },
+      {
+        "shape": "airstrip",
+        "name": "strip",
+        "x": -62,
+        "z": 0,
+        "rx": 7,
+        "rz": 46,
+        "blend": 6,
+        "plates": 22,
+        "lights": true
+      },
+      { "shape": "flat", "name": "hangar", "x": -77, "z": -23.1, "rx": 10, "rz": 13, "blend": 4, "plates": 22 },
+      {
+        "shape": "ramp",
+        "name": "path",
+        "x": -48,
+        "z": -41.3,
+        "rx": 12,
+        "rz": 2.25,
+        "blend": 3,
+        "from": [-58, 22],
+        "to": [-40, 24]
+      },
+      {
+        "shape": "oval",
+        "name": "reef",
+        "x": -50.4,
+        "z": 64.4,
+        "rx": 13.8,
+        "rz": 8.1,
+        "plates": 4,
+        "edge": [1.39, 0.92],
+        "ragged": 0.18
+      },
+      { "shape": "flat", "name": "clearing", "x": -50.4, "z": 69.3, "rx": 7.2, "rz": 3.15, "blend": 1.75, "plates": 4 },
+      {
+        "shape": "flat",
+        "name": "forge",
+        "x": 64.05,
+        "z": -3.85,
+        "rx": 29.75,
+        "rz": 17.15,
+        "blend": 0.7,
+        "plates": 10
+      },
+      {
+        "shape": "flat",
+        "name": "castingBed",
+        "x": 73.5,
+        "z": -11.2,
+        "rx": 5.25,
+        "rz": 5.25,
+        "blend": 0.5,
+        "plates": 9
+      },
+      { "shape": "flat", "name": "apron", "x": 93.8, "z": -11.9, "rx": 6.3, "rz": 9.1, "blend": 0.7, "plates": 10 },
+      { "shape": "flat", "name": "fairway", "x": 77, "z": 3.5, "rx": 17.5, "rz": 6.3, "blend": 0.7, "plates": -20 },
+      { "shape": "flat", "name": "dock", "x": 48.65, "z": 3.5, "rx": 10.85, "rz": 8.4, "blend": 0.7, "plates": -20 }
+    ]
+  },
+  "surfaces": {
+    "shelf": "#228f93",
+    "beach": "#444053",
+    "moss": "#8cab39",
+    "jungle": "#367b39",
+    "basalt": "#443b50",
+    "cinder": "#6d3941",
+    "caldera": "#281d31",
+    "lava": { "color": "#ff4717", "glow": 0.64 },
+    "fire": { "color": "#ffb129", "glow": 1 },
+    "runway": "#505568",
+    "apron": "#8890a0",
+    "pool": "#18acbe",
+    "stripe": "#f6ecd1",
+    "threshold": "#ffba28",
+    "trail": "#a26948"
+  },
+  "ground": [
+    { "ground": "threshold", "in": "strip.ends" },
+    { "ground": "stripe", "in": "strip.lines" },
+    { "ground": "runway", "in": "strip" },
+    { "ground": "apron", "in": "hangar" },
+    { "ground": "trail", "in": "walkway", "over": 0.94 },
+    { "ground": "trail", "in": "path", "over": 0.94, "x": { "below": -40 } },
+    { "ground": "basalt", "in": "cave", "over": 0.7 },
+    { "ground": "basalt", "in": "forge", "over": 0.05, "height": { "above": 0 } },
+    { "ground": "basalt", "in": "apron", "over": 0.05, "height": { "above": 0 } },
+    { "ground": "pool", "in": "falls.pool" },
+    { "ground": "fire", "in": "peak.fire" },
+    { "ground": "lava", "in": "peak.lava" },
+    { "ground": "caldera", "in": "peak.crater" },
+    { "ground": "shelf", "height": { "below": -0.1 } },
+    {
+      "ground": "beach",
+      "height": { "below": 1.68, "wobble": 0.6 },
+      "wobble": { "scale": 0.046, "seed": 74, "octaves": 3 }
+    },
+    { "ground": "cinder", "height": { "above": 31 } },
+    { "ground": "basalt", "height": { "above": 7 } },
+    { "ground": "moss", "noise": [{ "scale": 0.046, "seed": 74, "octaves": 3, "above": 0.06 }] },
+    { "ground": "jungle" }
+  ],
+  "pier": { "at": [-109.9, -49], "out": -1, "name": "Cinder Pier", "deck": 10 },
+  "sites": [
+    { "kind": "grotto", "x": -31.5, "z": -41.3, "y": 3.36 },
+    { "kind": "castaway", "x": -50.4, "z": 64.4, "y": 0.56 },
+    { "kind": "windsock", "x": -71.4, "z": 22.4, "turn": 2.41 },
+    { "kind": "geode", "x": -40.5, "z": -43.55, "y": 3.36, "scale": 1.03, "turn": 9 },
+    { "kind": "geode", "x": -36.5, "z": -43.24, "y": 3.36, "scale": 1.24, "turn": 5 },
+    { "kind": "geode", "x": -32.5, "z": -43.24, "y": 3.36, "scale": 1.05, "turn": 1 },
+    { "kind": "geode", "x": -30.5, "z": -43.24, "y": 3.36, "scale": 0.57, "turn": -1 },
+    { "kind": "geode", "x": -26.5, "z": -43.24, "y": 3.36, "scale": 1.1, "turn": -5 },
+    { "kind": "geode", "x": -40.5, "z": -39.05, "y": 3.36, "scale": 0.77, "turn": -9 },
+    { "kind": "geode", "x": -36.5, "z": -39.36, "y": 3.36, "scale": 1.14, "turn": -5 },
+    { "kind": "geode", "x": -32.5, "z": -39.36, "y": 3.36, "scale": 1.21, "turn": -1 },
+    { "kind": "geode", "x": -30.5, "z": -39.36, "y": 3.36, "scale": 1.1, "turn": 1 },
+    { "kind": "geode", "x": -26.5, "z": -39.36, "y": 3.36, "scale": 0.86, "turn": 5 },
+    { "kind": "forge", "x": 73.5, "z": -4.9, "y": 0 },
+    { "kind": "forgeHall", "x": 73.5, "z": -4.9, "y": 0 },
+    { "kind": "forgeDock", "x": 73.5, "z": -4.9, "y": 0 },
+    { "kind": "forgeRockA", "x": 38.5, "z": -4.2, "y": 0 },
+    { "kind": "forgeRockB", "x": 44.5, "z": -4.2, "y": 0 },
+    { "kind": "forgeRockC", "x": 50.5, "z": -4.2, "y": 0 },
+    { "kind": "forgeRockD", "x": 56.5, "z": -4.2, "y": 0 }
+  ],
+  "scatter": {
+    "tries": 1740,
+    "height": { "above": 0.45, "below": 22 },
+    "clear": [
+      [-62, 0, 10, 55],
+      [-78, -49, 14, 5],
+      [-77, -23.1, 12, 15],
+      [-31.5, -41.3, 12, 7],
+      [-50.4, 64.4, 12, 9],
+      [-25.2, -67.2, 8, 10],
+      [69, -5.85, 36, 20.5],
+      [81.2, -34.2, 5.8, 7.9]
+    ],
+    "plants": [
+      { "on": ["basalt"], "plant": { "columns": 0.17 } },
+      { "on": ["jungle", "moss", "beach"], "plant": { "coconut": 0.4, "ginger": 0.44 } }
+    ]
+  },
+  "builds": [
+    { "prefab": "hangar", "x": -69.3, "z": -36.4, "plates": 22 },
+    {
+      "x": -50.4,
+      "z": 71.05,
+      "plates": 4,
+      "pieces": [
+        ["plate-4x6", "Brown", -15, 0, 0],
+        ["brick-1x4", "Dark Gray", -17.5, 1, 0, 2],
+        ["brick-1x4", "Dark Gray", -12.5, 1, 0, 2],
+        ["brick-4x4", "Teal", -15, 1, 0],
+        ["plate-4x4", "Yellow", -15, 4, 0],
+        ["pit-tools", "Black", -15, 5, 0],
+        ["plate-4x6", "Brown", -7, 0, 0],
+        ["brick-1x4", "Dark Gray", -9.5, 1, 0, 2],
+        ["brick-1x4", "Dark Gray", -4.5, 1, 0, 2],
+        ["engine-v8", "Orange", -7, 1, 0.5],
+        ["plate-4x6", "Brown", 13, 0, 0],
+        ["brick-1x4", "Dark Gray", 10.5, 1, 0, 2],
+        ["brick-1x4", "Dark Gray", 15.5, 1, 0, 2],
+        ["brick-4x4", "Red", 13, 1, 0],
+        ["plate-4x4", "Yellow", 13, 4, 0],
+        ["pit-tools", "Black", 13, 5, 0]
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "id": "crown",
+      "at": [-27.5, 3.76, -41.3],
+      "model": "cinderPrize",
+      "glow": "#6feaff",
+      "take": "Take Cinder Crown",
+      "guide": "Crystal cave",
+      "outfit": {
+        "name": "Cinder Captain",
+        "look": {
+          "skin": "plain amber",
+          "hair": "braids jet gold",
+          "head": "cinder",
+          "gaze": "bright",
+          "mouth": "smirk",
+          "brows": "thin jet",
+          "marks": "runes lava-glow",
+          "shirt": "plain midnight black",
+          "gloves": "gloves black",
+          "chest": "scale midnight gold",
+          "trousers": "plain midnight black",
+          "boots": "plain black",
+          "shoulders": "spiked midnight lava-glow",
+          "arms": "gauntlets midnight gold",
+          "legs": "greaves midnight copper",
+          "back": "royal maroon gold",
+          "emblem": "flame lava-glow"
+        }
+      }
+    },
+    {
+      "id": "plans",
+      "at": [-50.4, 0.88, 65.2],
+      "model": "boatPlans",
+      "glow": "#ffc128",
+      "faces": true,
+      "take": "Take Firecrest plans",
+      "guide": "Shipwreck",
+      "build": {
+        "name": "Firecrest",
+        "pieces": [
+          ["jack", "Yellow", 0, 0, 0],
+          ["boat-deck", "Dark Gray", 0, 9, 0],
+          ["pontoon-2x14", "Black", -3, 4, 0],
+          ["pontoon-2x14", "Black", 3, 4, 0],
+          ["seat", "Red", 0, 10, 0],
+          ["outboard", "Red", -1, 10, 6],
+          ["outboard", "Red", 1, 10, 6],
+          ["rudder", "Black", -2.5, 10, 6],
+          ["rudder", "Black", 2.5, 10, 6],
+          ["boat-bow", "Red", 0, 10, -5.5],
+          ["boat-screen", "Black", 0, 10, -3],
+          ["boat-rail", "Red", -3.5, 10, -1],
+          ["lamp-head", "White", -2.5, 10, -1.5],
+          ["lamp-tail", "Black", -3.5, 10, 6.5, 4],
+          ["brick-1x4", "Black", -2.5, 10, 1, 2],
+          ["boat-rail", "Red", 3.5, 10, -1],
+          ["lamp-head", "White", 2.5, 10, -1.5],
+          ["lamp-tail", "Black", 3.5, 10, 6.5, 4],
+          ["brick-1x4", "Black", 2.5, 10, 1, 2],
+          ["boat-arch", "Yellow", 0, 10, 3],
+          ["plate-2x4", "Red", 0, 26, 3],
+          ["rally-wing", "Black", 0, 27, 3],
+          ["plate-2x4", "Yellow", 0, 28, 3]
+        ]
+      }
+    },
+    {
+      "id": "emberkeel",
+      "at": [49.9, 1.94, -6.2],
+      "glow": "#ff8a2c",
+      "take": "Take the Emberkeel",
+      "guide": "Forge dock",
+      "berth": { "at": [48.3, 3.5], "bow": "east", "after": "casting-floor" },
+      "build": {
+        "name": "Emberkeel",
+        "pieces": [
+          ["jack", "Black", 0, 0, 0],
+          ["ironclad-hull", "Dark Gray", 0, 9, -6],
+          ["ironclad-hull-aft", "Dark Gray", 0, 9, 6],
+          ["ironclad-bow", "Dark Gray", 0, 9, -21],
+          ["ironclad-stern", "Dark Gray", 0, 9, 19.5],
+          ["ironclad-screw", "Black", -3, 11, 21],
+          ["ironclad-screw", "Black", 3, 11, 21],
+          ["ironclad-rudder", "Black", 0, 10, 24.5],
+          ["ironclad-crest", "Dark Gray", 0, 35, -27.5],
+          ["ironclad-citadel", "Dark Gray", 0, 27, 1],
+          ["ironclad-tower", "Dark Gray", 0, 35, -5.5],
+          ["ironclad-helm", "Red", 0, 43, -6],
+          ["ironclad-mast", "Black", 0, 35, -0.5],
+          ["ironclad-funnel", "Black", 0, 35, 1.5],
+          ["ironclad-funnel", "Black", 0, 35, 6.5],
+          ["ironclad-turret", "Dark Gray", 0, 27, -16],
+          ["ironclad-turret", "Dark Gray", 0, 27, 18, 4],
+          ["ironclad-hatch", "Black", 0, 27, -19.5],
+          ["ironclad-windlass", "Black", 0, 27, -22.5],
+          ["ironclad-crane", "Black", -6, 27, -20, 2],
+          ["ironclad-crane", "Black", 6, 27, -20, 6],
+          ["ironclad-boat", "Red", -5.5, 27, 3.5, 4],
+          ["ironclad-boat", "Red", 5.5, 27, 3.5],
+          ["ironclad-bollards", "Black", -5.5, 27, -14.5],
+          ["ironclad-bollards", "Black", 5.5, 27, -14.5],
+          ["ironclad-bollards", "Black", -5.5, 27, 14.5],
+          ["ironclad-bollards", "Black", 5.5, 27, 14.5],
+          ["ironclad-cowl-tall", "Black", -3, 35, 2],
+          ["ironclad-cowl-tall", "Black", 3, 35, 2],
+          ["ironclad-cowl", "Black", -3, 35, 5],
+          ["ironclad-cowl", "Black", 3, 35, 5],
+          ["ironclad-lantern", "Black", -3.5, 35, 7.5],
+          ["ironclad-lantern", "Black", 3.5, 35, 7.5],
+          ["ironclad-ensign", "Red", 0, 27, 26]
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "finn",
+      "name": "Captain Finn",
+      "short": "Finn",
+      "look": {
+        "skin": "plain honey",
+        "head": "skipper yellow midnight",
+        "hair": "short silver",
+        "beard": "full snow",
+        "gaze": "bright",
+        "brows": "soft silver",
+        "mouth": "smile",
+        "marks": "wrinkles brown",
+        "shirt": "sailor midnight white",
+        "chest": "lifejacket orange midnight",
+        "trousers": "plain midnight navy",
+        "boots": "plain black"
+      },
+      "size": 1.075,
+      "walk": [
+        [-90.6, -47.6],
+        [-86.7, -45.4],
+        [-82.8, -47.4],
+        [-84.9, -51.85],
+        [-90.1, -51.1]
+      ],
+      "voice": "captain-finn",
+      "greeting": "Good to see you, skipper!",
+      "quest": {
+        "title": "Light the way",
+        "offer": "Ahoy! A squall knocked out three channel lights. Can you help?",
+        "helping": "Look for the gold rings, just off the pier.",
+        "finished": "Lights on!",
+        "ready": "Three lights shining! Welcome to the harbor crew, skipper!",
+        "rings": [
+          [-152.9, -49, 0, 1],
+          [-170.9, -1, -1, 0],
+          [-119.9, 15, 0, 1]
+        ],
+        "reward": {
+          "name": "Harbor Pilot",
+          "look": {
+            "skin": "plain honey",
+            "head": "skipper",
+            "hair": "curls",
+            "gaze": "bright",
+            "brows": "soft",
+            "mouth": "smile",
+            "shirt": "sailor navy white",
+            "chest": "lifejacket",
+            "trousers": "plain midnight navy",
+            "boots": "plain black"
+          }
+        }
+      }
+    },
+    {
+      "id": "odell",
+      "name": "Forgemaster Odell",
+      "short": "Odell",
+      "look": {
+        "skin": "plain chestnut",
+        "beard": "full auburn",
+        "gaze": "bright",
+        "brows": "bushy auburn",
+        "mouth": "calm",
+        "marks": "cheeks dark-gray",
+        "eyes": "goggles gunmetal copper",
+        "shirt": "plain white black",
+        "gloves": "gloves black",
+        "chest": "apron black copper",
+        "shoulders": "layered gunmetal copper",
+        "arms": "gauntlets gunmetal copper",
+        "held": "hammer gunmetal copper",
+        "trousers": "plain black dark-gray",
+        "boots": "plain black"
+      },
+      "size": 1.1,
+      "walk": [[73.5, -4.9]],
+      "lift": 0.14,
+      "voice": "forgemaster-odell",
+      "greeting": "Mind the sparks, sailor.",
+      "quest": {
+        "title": "The casting floor",
+        "offer": "Each crucible pours as many plates as its number, in one rectangle. Will you pour them?",
+        "helping": "One crucible to a mold, every mold a rectangle, no stud left bare. Plates to go: {left}.",
+        "stuck": "No stud is bare, yet the metal will not run. Count each mold against its crucible.",
+        "finished": "She runs! The gate goes down.",
+        "ready": "The gate is down. Go and see what the mountain has been keeping.",
+        "solve": "casting-floor",
+        "reward": {
+          "name": "Ember Admiral",
+          "look": {
+            "skin": "plain honey",
+            "head": "ramhelm",
+            "hair": "short dark-brown",
+            "gaze": "bright",
+            "brows": "soft dark-brown",
+            "mouth": "smirk",
+            "marks": "cheeks dark-gray",
+            "shirt": "plain red black",
+            "emblem": "flame gold",
+            "gloves": "gloves black",
+            "chest": "furnace",
+            "shoulders": "funnels",
+            "arms": "gauntlets gold black",
+            "legs": "greaves black gold",
+            "back": "knightcape red gold",
+            "trousers": "plain red black",
+            "boots": "plain black"
+          }
+        }
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "casting-floor",
+      "kind": "molds",
+      "at": [68.25, -5.95],
+      "plates": 9,
+      "faces": "up",
+      "size": [30, 30],
+      "field": { "at": [1, 1], "cells": [7, 7], "cell": 4 },
+      "key": {
+        "a": "Orange",
+        "b": "Yellow",
+        "c": "Orange",
+        "d": "Yellow",
+        "e": "Yellow",
+        "f": "White",
+        "g": "White",
+        "h": "Orange",
+        "i": "Teal"
+      },
+      "solution": ["aaabccd", "aaabccd", "aaabccd", "effbggd", "effhggd", "effhggd", "effiiii"],
+      "stones": [".......", "...b...", "..a.c.d", ".......", "e..hg..", "..f....", "....i.."],
+      "board": [["mould-bed-4x4", "Dark Gray", 1, 1, 0, 0, 7, 7]],
+      "frame": [
+        ["casting-edge-4x1", "Black", 1, 0, 0, 2, 7],
+        ["casting-edge-4x1", "Black", 1, 29, 0, 0, 7],
+        ["casting-edge-4x1", "Black", 0, 1, 0, 1, 1, 7],
+        ["casting-edge-4x1", "Black", 29, 1, 0, 3, 1, 7],
+        ["casting-corner-1x1", "Black", 0, 0, 0],
+        ["casting-corner-1x1", "Black", 29, 0, 0],
+        ["casting-corner-1x1", "Black", 0, 29, 0],
+        ["casting-corner-1x1", "Black", 29, 29, 0]
+      ],
+      "stone": [
+        ["cast-plate-4x4", "pair", 0, 0, 1],
+        ["crucible-4x4", "pair", 0, 0, 2]
+      ],
+      "tile": "cast-plate-4x4"
+    }
+  ],
+  "doors": [
+    {
+      "id": "sluice",
+      "model": "forgeGate",
+      "at": [60.2, -2.8, 1.4],
+      "turn": 1.5707963267948966,
+      "opens": "casting-floor",
+      "seconds": 7,
+      "sound": "iron-gate",
+      "room": [42, 24.5]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "forge-hall",
+      "at": [74.2, 0, -4.9],
+      "size": [26.6, 17, 29.4],
+      "entrance": "east",
+      "sound": "forge-hall",
+      "sources": [
+        { "kind": "lava-fall", "at": [70.35, 2, 9.5] },
+        { "kind": "hearth", "at": [73.5, 2.8, -17.9] },
+        { "kind": "hearth", "at": [67.6, 2.9, -4.25] },
+        { "kind": "hearth", "at": [85.3, 2.9, -4] },
+        { "kind": "hearth", "at": [64.6, 2.9, -17.5] },
+        { "kind": "hearth", "at": [64.6, 2.9, -13.8] },
+        { "kind": "hearth", "at": [64.6, 2.9, -10.1] },
+        { "kind": "hearth", "at": [64.4, 3.5, 9.7] },
+        { "kind": "hearth", "at": [76.65, 3.5, 9.7] },
+        { "kind": "hearth", "at": [82.6, 3.5, 9.7] },
+        { "kind": "water", "at": [66, 0.2, -2.8] },
+        { "kind": "water", "at": [75, 0.2, -2.8] },
+        { "kind": "water", "at": [83.6, 0.2, -1.3] },
+        { "kind": "water", "at": [79.5, 0.2, 9.6] }
+      ]
+    },
+    {
+      "id": "forge-dock",
+      "at": [48.3, 0, -3.85],
+      "size": [25.2, 15, 31.5],
+      "entrance": "east",
+      "sound": "forge-dock",
+      "behind": "sluice",
+      "sources": [
+        { "kind": "mooring", "at": [45.7, 0.2, -2] },
+        { "kind": "mooring", "at": [55.5, 0.2, -2] },
+        { "kind": "hearth", "at": [43, 2.9, -17.4] },
+        { "kind": "hearth", "at": [50.5, 2.9, -17.4] },
+        { "kind": "hearth", "at": [37.4, 2.2, -18.1] },
+        { "kind": "hearth", "at": [36, 3.5, 2.7] },
+        { "kind": "hearth", "at": [42.1, 0.8, 11.4] },
+        { "kind": "hearth", "at": [50.6, 0.8, 11.4] },
+        { "kind": "hearth", "at": [56.7, 0.8, 11.4] }
+      ]
+    }
+  ],
+  "havens": [
+    { "name": "Cinder Forge", "room": "forge-hall", "stairs": [84.5, -1.6], "ashore": [79.6, 1.54, -4.6],
+      "walk": [[-88, -47], [-60, -54], [-50, -62], [-45, -71], [-34, -76], [-14, -80], [-4, -78], [4, -68], [28, -65], [46, -61], [60, -53], [68, -42], [78, -33], [82.9, -27], [82.9, -18]] }
+  ],
+  "labels": [
+    { "text": "Cinder Forge", "x": 100, "z": 34 },
+    { "text": "Wreck", "x": -72, "z": 83 },
+    { "text": "Crystal cave", "x": -12, "z": -106 }
+  ]
+}

@@ -1,0 +1,1 @@
+Open Activities here and choose Snapyard to play right inside Discord. Or type `/play` for a link to the same game in your browser. Four play together. A fifth who joins starts a second party, so everybody gets to play.

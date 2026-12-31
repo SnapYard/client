@@ -1,0 +1,14 @@
+/* The key on the row that goes there. */
+.back-to-start kbd {
+  margin-left: 0.55em;
+  font-size: 0.72em;
+  vertical-align: 0.1em;
+}
+/* The dusk while the view goes back to the start: under the rest of the screen, deepest at the edges, and never light. */
+.dip {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #14263ff2 0%, #0c1a2ef7 55%, #070f1dfc 100%);
+}

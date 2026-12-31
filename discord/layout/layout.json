@@ -1,0 +1,291 @@
+{
+  "server": {
+    "notifications": "mentions",
+    "verification": "medium",
+    "filter": "everyone",
+    "community": true,
+    "rules": "rules",
+    "updates": "maintainers",
+    "system": "talk",
+    "quiet": ["boosts", "tips"]
+  },
+  "everyone": [
+    "VIEW_CHANNEL",
+    "CREATE_INSTANT_INVITE",
+    "CHANGE_NICKNAME",
+    "SEND_MESSAGES",
+    "SEND_MESSAGES_IN_THREADS",
+    "CREATE_PUBLIC_THREADS",
+    "EMBED_LINKS",
+    "ATTACH_FILES",
+    "ADD_REACTIONS",
+    "READ_MESSAGE_HISTORY",
+    "USE_EXTERNAL_EMOJIS",
+    "USE_APPLICATION_COMMANDS",
+    "USE_EMBEDDED_ACTIVITIES",
+    "CONNECT",
+    "SPEAK",
+    "STREAM",
+    "USE_VAD"
+  ],
+  "roles": [
+    {
+      "name": "Maintainer",
+      "color": "#e8483f",
+      "apart": true,
+      "mentionable": true,
+      "may": [
+        "VIEW_AUDIT_LOG",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MODERATE_MEMBERS",
+        "MANAGE_NICKNAMES",
+        "MANAGE_MESSAGES",
+        "MANAGE_THREADS",
+        "PIN_MESSAGES",
+        "MUTE_MEMBERS",
+        "MOVE_MEMBERS",
+        "MENTION_EVERYONE"
+      ]
+    },
+    {
+      "name": "Contributor",
+      "color": "#ffd23f",
+      "apart": true,
+      "mentionable": false,
+      "may": []
+    },
+    {
+      "name": "Yardmaster",
+      "color": "#b06cf0",
+      "apart": false,
+      "mentionable": false,
+      "may": []
+    },
+    {
+      "name": "Architect",
+      "color": "#2fb8a6",
+      "apart": false,
+      "mentionable": false,
+      "may": []
+    },
+    {
+      "name": "Engineer",
+      "color": "#e88a3f",
+      "apart": false,
+      "mentionable": false,
+      "may": []
+    },
+    {
+      "name": "Builder",
+      "color": "#3f8fe8",
+      "apart": false,
+      "mentionable": false,
+      "may": []
+    },
+    {
+      "name": "Apprentice",
+      "color": "#9fb3c8",
+      "apart": false,
+      "mentionable": false,
+      "may": []
+    },
+    {
+      "name": "Maker",
+      "color": "#6fbf4a",
+      "apart": false,
+      "mentionable": false,
+      "may": []
+    },
+    {
+      "name": "Video alerts",
+      "color": "#e05a7a",
+      "apart": false,
+      "mentionable": false,
+      "may": []
+    }
+  ],
+  "categories": [
+    {
+      "name": "Start here",
+      "rights": {
+        "@everyone": {
+          "not": ["SEND_MESSAGES", "CREATE_PUBLIC_THREADS"]
+        },
+        "Maintainer": {
+          "may": ["SEND_MESSAGES"]
+        }
+      },
+      "channels": [
+        {
+          "name": "welcome",
+          "kind": "text",
+          "topic": "What Snapyard is, and where things are",
+          "posts": [
+            {
+              "file": "welcome.md"
+            }
+          ]
+        },
+        {
+          "name": "rules",
+          "kind": "text",
+          "topic": "How we treat each other here",
+          "posts": [
+            {
+              "file": "rules.md"
+            }
+          ]
+        },
+        {
+          "name": "announcements",
+          "kind": "announcement",
+          "topic": "What is new in the game"
+        },
+        {
+          "name": "videos",
+          "kind": "text",
+          "topic": "New videos from our YouTube channel. Choose Video alerts in Channels & Roles to be told of them"
+        }
+      ]
+    },
+    {
+      "name": "The yard",
+      "channels": [
+        {
+          "name": "talk",
+          "kind": "text",
+          "topic": "Questions, ideas and anything else about Snapyard"
+        },
+        {
+          "name": "find-players",
+          "kind": "text",
+          "topic": "Say what you want to play and when. Or join a voice channel, open Activities and choose Snapyard: everybody there is in the same world",
+          "slow": 30
+        },
+        {
+          "name": "show-your-builds",
+          "kind": "text",
+          "topic": "Pictures and clips of what you made. Say what it does and how it works",
+          "slow": 10
+        },
+        {
+          "name": "bugs",
+          "kind": "forum",
+          "topic": "One post for each bug. Say what you did, what happened, and what you thought would happen. Say which island you were on and which browser you use. A picture helps. In the game, Report a bug in the menu sends us the details by itself.",
+          "tags": ["Building", "Vehicles", "Playing together", "Phone", "Sound", "Fixed"]
+        },
+        {
+          "name": "making-things",
+          "kind": "text",
+          "topic": "Islands, places to travel to, pieces and outfits for the game. How to begin is in the pinned message, and at https://snapyard.org/contribute.html",
+          "posts": [
+            {
+              "file": "making-things.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Voice",
+      "channels": [
+        {
+          "name": "Yard 1",
+          "kind": "voice",
+          "people": 4,
+          "posts": [
+            {
+              "file": "yard-1.md"
+            }
+          ]
+        },
+        {
+          "name": "Yard 2",
+          "kind": "voice",
+          "people": 4,
+          "posts": [
+            {
+              "file": "yard-2.md"
+            }
+          ]
+        },
+        {
+          "name": "Big yard",
+          "kind": "voice",
+          "posts": [
+            {
+              "file": "big-yard.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maintainers",
+      "rights": {
+        "@everyone": {
+          "not": ["VIEW_CHANNEL"]
+        },
+        "Maintainer": {
+          "may": ["VIEW_CHANNEL"]
+        }
+      },
+      "channels": [
+        {
+          "name": "maintainers",
+          "kind": "text",
+          "topic": "For those who look after the server. Discord’s notices come here too"
+        }
+      ]
+    }
+  ],
+  "onboarding": {
+    "channels": [
+      "welcome",
+      "rules",
+      "announcements",
+      "videos",
+      "talk",
+      "find-players",
+      "show-your-builds",
+      "bugs",
+      "making-things"
+    ],
+    "questions": [
+      {
+        "title": "What brings you here?",
+        "one": false,
+        "required": false,
+        "answers": [
+          {
+            "title": "I want to play with others",
+            "text": "Shows you where to find them",
+            "emoji": "🎮",
+            "channels": ["find-players"]
+          },
+          {
+            "title": "I like to build machines",
+            "text": "Shows you where to put pictures of them",
+            "emoji": "🔧",
+            "channels": ["show-your-builds"]
+          },
+          {
+            "title": "I want to make things for the game",
+            "text": "Gives you the Maker role",
+            "emoji": "🧱",
+            "channels": ["making-things"],
+            "roles": ["Maker"]
+          },
+          {
+            "title": "I want to hear of new videos",
+            "text": "Gives you the Video alerts role",
+            "emoji": "🎬",
+            "channels": ["videos"],
+            "roles": ["Video alerts"]
+          }
+        ]
+      }
+    ]
+  }
+}

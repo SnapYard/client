@@ -1,0 +1,409 @@
+/* ---- playing together */
+.names {
+  position: absolute;
+  /* Keep labels over the view but behind the controls and roster. */
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.names span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 9px 3px;
+  border-radius: 7px;
+  background: #061b35e6;
+  box-shadow: inset 0 0 0 1px var(--edge-light);
+  color: var(--c);
+  font: 600 17px/1.3 var(--font);
+  white-space: nowrap;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.names span[hidden] {
+  display: none;
+}
+body:not(.live) .names {
+  visibility: hidden;
+}
+.joining {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(430px, calc(100vw - 48px));
+  padding: 16px 20px 20px;
+  text-align: center;
+  pointer-events: auto;
+}
+.joining h1 {
+  margin: 0 0 6px;
+  font: 400 31px/1.1 var(--loud);
+}
+.joining p {
+  margin: 0 0 14px;
+  color: var(--pale);
+  font-size: 18px;
+}
+.joining a {
+  display: inline-block;
+  margin: 4px;
+  color: #fff;
+  text-decoration: none;
+}
+.joining .first {
+  min-height: 48px;
+  padding: 14px 26px;
+  border-radius: 30px;
+  background: var(--gold);
+  box-shadow: 0 3px 8px #04132850;
+  color: var(--ink-blue);
+  font: 400 20px/1 var(--loud);
+}
+.joining .first:hover {
+  background: var(--gold);
+  filter: brightness(1.09);
+}
+
+/* Local link sharing and signed-in friends use the same pages. */
+.together .find {
+  flex: 0 1 240px;
+  min-width: 0;
+  height: 48px;
+  background: #06152c;
+  border: 1px solid #37567c;
+  border-radius: 13px;
+  box-shadow: none;
+  color: #b3d2ef;
+}
+.together .find:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.together .find input {
+  width: 100%;
+  height: 100%;
+  font: 600 18px/1 var(--font);
+  color: white;
+}
+.together .find input::placeholder {
+  color: #9cb5d6;
+}
+.together .find input[readonly] {
+  cursor: text;
+}
+.together .invite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.together .add-friend {
+  margin-top: 0;
+}
+.together .invite .find {
+  flex: 1;
+}
+.together h2 {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 19px 0 10px;
+}
+.together h2:first-child {
+  margin-top: 0;
+}
+.together p {
+  margin: 11px 0 15px;
+  font: 500 17px/1.35 var(--font);
+  color: var(--fog);
+}
+.together p:last-child {
+  margin-bottom: 1px;
+}
+.together .your-name {
+  margin-top: 12px;
+  padding: 12px 0;
+}
+.together .your-name > span:not(.find, .glyph) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.menu-pages .group-art {
+  padding: clamp(22px, 3.2vw, 40px) 28px;
+  background: #102e54;
+}
+.group-art:before {
+  background:
+    linear-gradient(90deg, #14365e 6%, #102e54fc 26%, #0b2744d1 44%, #06234c05 74%),
+    url(../previews/hero-training-ground.webp) right 44% / 79% auto no-repeat;
+}
+.group-art p {
+  max-width: 48%;
+  font-size: 19px;
+  color: #d9ecff;
+  margin: 9px 0 20px;
+  text-wrap: pretty;
+}
+.group-art h2 {
+  text-shadow: 0 2px 5px #071b38a1;
+}
+.menu-pages .group-art .yes {
+  font-size: 19px;
+  min-height: 49px;
+  padding-inline: 21px;
+}
+.crew {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.crew > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 18px/1.1 var(--font);
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--control);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.crew .glyph {
+  color: var(--c);
+}
+.crew button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+  background: #091c36;
+}
+.crew button .glyph {
+  width: 15px;
+  height: 15px;
+  color: inherit;
+}
+.crew button:hover {
+  background: #aa2434;
+}
+.crew button.lead {
+  width: auto;
+  padding-inline: 12px;
+  border-radius: 15px;
+  font: 600 14px/1 var(--font);
+}
+.crew button.lead:hover {
+  background: var(--blue-lit);
+}
+.together .sure {
+  margin-top: 18px;
+}
+.friends .online-total span {
+  padding: 6px 12px;
+  color: #79f2b8;
+  background: #12423f;
+  font: 700 16px/1 var(--font);
+  letter-spacing: normal;
+  border-radius: 32px;
+}
+.friends ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.friends li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 15px;
+  background: #122e4f;
+  border: 1px solid var(--hairline);
+}
+.friends li:has(.yes) {
+  background: linear-gradient(112deg, #1e4067, #132f52);
+  border-color: #5175a3;
+}
+.friends .initial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  background: linear-gradient(145deg, hsl(var(--h) 78% 65%), hsl(var(--h) 67% 34%));
+  color: white;
+  text-shadow: 0 1px 3px #021527a6;
+  box-shadow: inset 0 1px 1px #fff6;
+  border-radius: 50%;
+  font: 400 26px/1 var(--loud);
+  margin-right: 6px;
+}
+.friends .initial::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  border-radius: 50%;
+  background: #91a7c0;
+  border: 3px solid #112d4f;
+  width: 12px;
+  height: 12px;
+}
+.friends .online .initial::after {
+  background: #52eda4;
+}
+.friends li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.friends li strong {
+  display: block;
+  font: 400 21px/1.08 var(--loud);
+}
+.friends li small {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+}
+.friends li .quiet {
+  padding-inline: 14px;
+}
+.friends li .quiet:not(.yes) {
+  background: #254970;
+}
+.friends li .quiet:not(.yes):hover {
+  background: #35608d;
+}
+.friends li button[aria-label^='More for'] {
+  width: 42px;
+  padding: 0;
+}
+.friends .trouble {
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: #552434;
+  color: #ffd2cf;
+  font-weight: 600;
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.friends .trouble.good {
+  background: #113c42;
+  color: #82efbc;
+}
+.friends.busy button {
+  opacity: 0.65;
+  pointer-events: none;
+}
+.friends a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 590px) {
+  .together .find {
+    height: 44px;
+    padding: 0 12px;
+    flex-basis: 49%;
+  }
+  .together .find input {
+    font-size: 16px;
+  }
+  .together .invite {
+    gap: 9px;
+  }
+  .together .invite .glyph {
+    display: none;
+  }
+  .menu-pages .group-art {
+    padding: 18px 16px;
+  }
+  .group-art:before {
+    background:
+      linear-gradient(90deg, #14345afc, #0b2340db 42%, #09213f4d 85%),
+      url(../previews/hero-training-ground.webp) 63% center / cover;
+  }
+  .group-art p {
+    max-width: 78%;
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+  .menu-pages .group-art .yes {
+    font-size: 17px;
+    min-height: 44px;
+    padding-inline: 18px;
+  }
+  .together h2 {
+    font-size: 21px;
+  }
+  .together .your-name {
+    margin-top: 4px;
+    flex-wrap: nowrap;
+  }
+  .together .your-name small {
+    font-size: 15px;
+  }
+  .friends li {
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 13px;
+  }
+  .friends li > span {
+    flex: 1 0 calc(100% - 68px);
+    margin-bottom: 4px;
+  }
+  .friends li .quiet {
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 16px;
+  }
+  .friends li button[aria-label^='More for'] {
+    flex: none;
+  }
+  .friends li:not(:has(button:nth-of-type(2))) > span {
+    flex: 1;
+    min-width: 5.5em;
+  }
+  .friends .initial {
+    width: 41px;
+    height: 41px;
+    font-size: 22px;
+  }
+  .together .sharing .sure .quiet {
+    flex: auto;
+  }
+}
+@media (max-width: 370px) {
+  .together .invite {
+    gap: 7px;
+  }
+  .together .invite .quiet {
+    font-size: 15px;
+    padding-inline: 11px;
+  }
+  .friends .initial {
+    margin-right: 1px;
+  }
+  .friends li .quiet {
+    font-size: 15px;
+    min-height: 39px;
+  }
+  .friends li .quiet:not(:last-child) {
+    padding-inline: 7px;
+  }
+  .together .your-name {
+    gap: 5px;
+  }
+}

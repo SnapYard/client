@@ -1,0 +1,210 @@
+/* ---- the castle from above between waves, with a price on every place for a defense */
+.plan {
+  display: none;
+}
+.planning .plan {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  pointer-events: auto;
+}
+.planning #ui > :not(.plan, .toasts, .toast, .panel, .menu),
+.planning .battle,
+.planning .tools,
+.planning .names,
+.planning .pads,
+.planning .cross,
+.planning .prompts {
+  visibility: hidden !important;
+}
+.plan .head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.4vw, 20px);
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+  border-radius: 16px;
+  padding: 6px 14px 6px 9px;
+  color: #fff;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  font: 400 clamp(15px, 1.7vw, 23px)/1.1 var(--loud);
+}
+.plan .head strong {
+  font-weight: 400;
+}
+.plan .head .coins {
+  background: #493b27;
+  box-shadow: none;
+  font-weight: 400;
+}
+.plan .head .countdown {
+  font: 600 0.92em/1.1 var(--font);
+  color: var(--fog);
+  font-variant-numeric: tabular-nums;
+}
+.plan .head .late {
+  color: #ffbd86;
+}
+.plan > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 1px 1px var(--ink-blue));
+}
+.plan > svg circle {
+  fill: var(--gold);
+}
+.plan .spots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.spot {
+  --accent: var(--gold);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: var(--w);
+  height: calc(var(--w) + 6px);
+  border-radius: calc(var(--w) * 0.2);
+  pointer-events: auto;
+  touch-action: manipulation;
+  color: white;
+  background: linear-gradient(#214567, #0a2445);
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 4px 8px #01193566;
+  font: 400 calc(var(--w) * 0.265)/1 var(--loud);
+}
+.spot .icon {
+  display: flex;
+  color: var(--accent);
+}
+.spot b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-weight: 400;
+  color: var(--accent);
+}
+.spot:not(.full) b::before {
+  content: '';
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px #020f232e;
+}
+.spot small {
+  color: inherit;
+  margin: 1px 0 2px;
+  font: 600 calc(var(--w) * 0.225)/1 var(--font);
+}
+.spot i {
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--ink-blue);
+  background: var(--energy);
+  box-shadow: 0 0 0 2px var(--ink-blue);
+  font: 400 14px/18px var(--loud);
+}
+.spot.poor {
+  --accent: #abbfde;
+  background: var(--hud);
+  color: #c4dcf7;
+}
+.spot.full {
+  --accent: var(--energy);
+  background: #0f4048;
+}
+.spot:enabled:active {
+  filter: brightness(1.25);
+}
+@media (hover: hover) {
+  .spot:enabled:hover,
+  .plan .walk:hover {
+    filter: brightness(1.22);
+  }
+}
+.plan .foot {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 14px;
+}
+.plan .go-on {
+  --s: 27px;
+}
+.plan .walk {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 40px;
+  color: white;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  font: 400 18px/1 var(--loud);
+}
+@media (max-width: 480px) {
+  .plan .head {
+    padding-inline: 5px 10px;
+    gap: 9px;
+  }
+  .plan .head .coins {
+    font-size: 16px;
+    padding-inline: 5px 7px;
+    gap: 5px;
+  }
+  .plan .head .coins i {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .planning .plan {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .plan .foot {
+    position: absolute;
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .plan .foot button {
+    pointer-events: auto;
+  }
+}
+/* A message is under the heading, clear of the places. */
+.planning.planning.battling.live .toast {
+  z-index: 3;
+  top: 62px;
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .planning.planning.battling.live .toast {
+    left: max(14px, env(safe-area-inset-left));
+    transform: none;
+    max-width: 26vw;
+  }
+}

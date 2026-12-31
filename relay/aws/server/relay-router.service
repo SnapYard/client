@@ -1,0 +1,27 @@
+# Stands where relay.service stands, in front of the cells. Not in use yet: see "Cells: not live yet" in ../README.md.
+[Unit]
+Description=Snapyard relay router
+After=network-online.target
+[Service]
+EnvironmentFile=/etc/snapyard/env
+Environment=HOST=127.0.0.1 PORT=5190 NODE_ENV=production BEHIND=1 CELLS_FILE=/etc/snapyard/cells HISTORY=%S/snapyard/history.json WATCHERS=/etc/snapyard/watchers
+StateDirectory=snapyard
+StateDirectoryMode=0700
+# A link to the release that the router was started from: roll.sh makes it.
+WorkingDirectory=/opt/snapyard/router
+ExecStart=/usr/bin/node router.ts
+Restart=always
+RestartSec=2
+User=snapyard-relay
+DynamicUser=yes
+MemoryMax=300M
+NoNewPrivileges=yes
+# The address where the server's own keys to its cloud account are handed out. Nothing here has a use for them.
+IPAddressDeny=169.254.169.254
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target

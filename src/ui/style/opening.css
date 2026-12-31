@@ -1,0 +1,367 @@
+/* Opening and pause, independent of the canvas and the in-game HUD. */
+.sheet {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  --edge: max(clamp(30px, 4.5vw, 100px), env(safe-area-inset-right), env(safe-area-inset-left));
+  --gold: #ffd135;
+  --midnight: #081a35;
+  --soft: #d4e4f9;
+  --green: #59eca3;
+  --round: clamp(43px, 3.36vw, 69px);
+  --unit: clamp(16px, 1.31vw, 27px);
+  color: white;
+  background: var(--midnight);
+  font: 600 18px/1.3 var(--font);
+  scrollbar-width: thin;
+  scrollbar-color: #34517b #071b37;
+  -webkit-font-smoothing: antialiased;
+}
+.sheet :is(button, a, input) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.sheet a {
+  text-decoration: none;
+  color: inherit;
+}
+.sheet :where(h1, h2, h3, p) {
+  margin: 0;
+}
+.sheet :where(h1, h2, h3) {
+  font: 400 1em/1.06 var(--loud);
+  letter-spacing: -0.02em;
+}
+.sheet img {
+  display: block;
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+.sheet .glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.sheet .tools .round svg {
+  height: 1.3em;
+  width: 1.3em;
+}
+.sheet .glyph svg,
+.sheet .tools svg {
+  display: block;
+  width: 1.18em;
+  height: 1.18em;
+  stroke-width: 2.05;
+}
+.sheet :is(button, a) {
+  transition:
+    transform 0.18s,
+    background-color 0.18s,
+    color 0.18s,
+    box-shadow 0.18s;
+}
+.island-sr {
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.opening {
+  isolation: isolate;
+  position: relative;
+  height: max(645px, min(100svh, 70vw));
+  background: var(--midnight);
+  overflow: hidden;
+}
+.scenes,
+.shade,
+.scenes img,
+.scenes picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scenes {
+  z-index: -4;
+  overflow: hidden;
+}
+.scenes picture {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.24s ease-out;
+}
+.scenes picture.ready {
+  opacity: 1;
+}
+.scenes img {
+  object-fit: cover;
+  object-position: 61% 40%;
+}
+.scenes .ready img {
+  animation: arrive 0.78s cubic-bezier(0.22, 0.62, 0.25, 1) both;
+}
+@keyframes arrive {
+  from {
+    scale: 1.024;
+  }
+  to {
+    scale: 1;
+  }
+}
+.shade {
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #031633f7 0%, #041938db 20%, #0719365a 40%, transparent 57%),
+    linear-gradient(
+      0deg,
+      #081a35 0%,
+      #081934e8 13%,
+      #06162e9d 24%,
+      #06173222 38%,
+      transparent 45%,
+      transparent 77%,
+      #04153157 100%
+    );
+}
+.opening .title {
+  position: absolute;
+  left: calc(var(--edge) - 0.65vw);
+  top: max(4.7%, env(safe-area-inset-top));
+  height: auto;
+  width: min(35vw, 64vh);
+  filter: drop-shadow(0 0.56vw 0.34vw #000c1f84);
+}
+.utilities,
+.social,
+.actions,
+.rail-head,
+.nav-button,
+.control,
+.browse,
+.opening .go {
+  display: flex;
+  align-items: center;
+}
+.navigation {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  right: var(--edge);
+  top: max(5.6%, env(safe-area-inset-top));
+  --gap: clamp(7px, 0.7vw, 17px);
+  gap: var(--gap);
+  font: 400 var(--unit)/1 var(--loud);
+  z-index: 2;
+}
+.navigation .utilities,
+.navigation .social,
+.sheet .tools {
+  gap: var(--gap);
+}
+.sheet .tools {
+  position: static;
+  align-items: center;
+}
+.sheet .tools kbd {
+  display: none;
+}
+.sheet .tools .round,
+.nav-button {
+  color: #fff;
+  background: #061c3ded;
+  justify-content: center;
+  gap: 0.5em;
+  box-shadow:
+    0 2px 3px #0410243b,
+    inset 0 0 0 1px #b6dbff42,
+    0 2px 0 #03183775;
+  border-radius: 50px;
+  height: var(--round);
+  padding: 0 1em;
+  white-space: nowrap;
+}
+.social .nav-button {
+  padding-right: 0.57em;
+}
+.nav-button:hover {
+  background: #214878;
+  transform: translateY(-2px);
+}
+.nav-button:active,
+.control:active,
+.browse:active {
+  transform: translateY(2px);
+}
+.social b {
+  display: grid;
+  place-items: center;
+  color: #0a203c;
+  background: var(--gold);
+  font: 700 0.91em/1 var(--font);
+  min-width: 1.51em;
+  height: 1.51em;
+  border-radius: 20px;
+  margin-left: 0.12em;
+  padding: 0 0.32em;
+  font-variant-numeric: tabular-nums;
+}
+.pals b {
+  background: var(--green);
+}
+.contribute {
+  color: #fff;
+}
+.sheet .tools .round,
+.nav-button.circle {
+  width: var(--round);
+  padding: 0;
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+}
+.dress {
+  display: block;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #ffcf37,
+    0 2px 5px #0216349c;
+}
+.dress canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(2.14) translateY(20%);
+  pointer-events: none;
+}
+.dress:disabled {
+  opacity: 0.75;
+}
+.sheet .tools .round.off {
+  color: var(--soft);
+}
+.sheet .tools .round:hover {
+  background: #214878;
+}
+.nav-button.circle {
+  font-size: 1.02em;
+}
+.social .pals:not(:has(b:not([hidden]))) {
+  padding-right: 1em;
+}
+.feature {
+  position: absolute;
+  left: var(--edge);
+  top: 30%;
+  z-index: 1;
+  max-width: 42vw;
+  text-shadow: 0 2px 7px #02112d91;
+}
+.island-copy h1 {
+  font-size: clamp(65px, min(6.68vw, 12.55vh), 148px);
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  text-shadow:
+    0 0.05em 0 #0014309e,
+    0 0.07em 0.27em #0015317a;
+}
+.island-copy h1.long {
+  font-size: clamp(50px, min(5.52vw, 10.35vh), 117px);
+}
+.island-copy p {
+  margin-top: 0.59em;
+  font-size: clamp(20px, min(1.78vw, 3.3vh), 39px);
+  line-height: 1.22;
+  color: #f1f6ff;
+  text-wrap: balance;
+  max-width: 36vw;
+}
+.actions {
+  gap: 2.1vw;
+  margin-top: clamp(18px, 1.85vw, 42px);
+  align-items: flex-end;
+}
+/* Where the three do not fit side by side, the last goes under the first. */
+.actions:has(.stop:not([hidden])) {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.opening .go {
+  --s: clamp(35px, min(3.13vw, 5.75vh), 64px);
+  height: calc(2 * var(--s));
+  /* Width and height are a whole number of studs. This brick has no repeated middle slice. */
+  width: calc(5 * var(--s));
+  flex: none;
+  background: url(/assets/ui/brick-red-5.webp) center / 100% 100% no-repeat;
+  padding: calc(0.44 * var(--s)) calc(0.25 * var(--s)) 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.8em;
+  font: 400 calc(0.83 * var(--s))/1 var(--loud);
+  text-shadow: 0 0.07em 0.06em #69161e8c;
+  filter: drop-shadow(0 0.23em 0.19em #030f2457);
+  color: white;
+}
+.opening .go .glyph svg {
+  width: 0.97em;
+  height: 0.97em;
+  stroke-width: 3;
+}
+.opening .go:enabled:hover {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0.24em 0.22em #030f2466) brightness(1.1);
+}
+.opening .go:enabled:active {
+  transform: translateY(3px);
+  filter: brightness(0.95);
+}
+.control {
+  font: 400 clamp(17px, 1.49vw, 34px)/1.2 var(--loud);
+  gap: 0.56em;
+  text-shadow: 0 0.12em 0.2em #071835c9;
+  margin-bottom: 0.32em;
+  padding: 0.69em 0;
+  border-bottom: 1.5px solid #d2e3ff6b;
+}
+.control:hover,
+.browse:hover,
+.back-top:hover {
+  color: var(--gold);
+}
+/* As tall as its neighbor, which has a picture, so that the words are on one line. */
+.stop.control::before {
+  content: '';
+  height: 1.41em;
+  margin-right: -0.56em;
+}
+.control .glyph svg {
+  width: 1.41em;
+  height: 1.41em;
+}
+.island-copy h1.longer {
+  font-size: clamp(30px, 3.6vw, 78px);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.opening .go:disabled {
+  cursor: progress;
+  padding-top: 0;
+  height: calc(var(--s) * 1.65);
+  margin-top: calc(var(--s) * 0.35);
+  font-size: calc(0.67 * var(--s));
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2a77d5 calc(var(--done, 0) * 100%), #082451 0);
+  box-shadow: var(--sunk);
+}
+.go:disabled .glyph {
+  display: none;
+}
+.sheet .legal {
+  border-top: 1px solid #9db7d139;
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}

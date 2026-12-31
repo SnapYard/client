@@ -1,0 +1,80 @@
+/* Bay numbers read in the direction of travel, from the nearside abutment to the far side. */
+.rw .rw-bays {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.rw-measure .rw-bays {
+  width: min(300px, calc(100vw - 151px));
+}
+.rw-girder {
+  --signal: #66edcc;
+  position: relative;
+  isolation: isolate;
+  border-radius: 5px;
+  background: #253e5b;
+  overflow: hidden;
+  text-align: center;
+  display: grid;
+  gap: 2px;
+  padding: 2px 0;
+  line-height: 1.1;
+  font-size: 14px;
+  font-weight: 800;
+}
+.rw-girder[data-load='limit'] {
+  --signal: var(--gold);
+}
+.rw-girder[data-load='failure'] {
+  --signal: #ff8671;
+  box-shadow: inset 0 0 0 2px var(--signal);
+}
+.rw-girder::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--bend);
+  box-sizing: border-box;
+  border-inline: 2px solid var(--signal);
+  background: color-mix(in srgb, var(--signal) 20%, transparent);
+  z-index: -1;
+}
+.rw-girder[data-load='empty']::before {
+  display: none;
+}
+.rw-peak-card {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fog);
+}
+.rw-peak-card .rw-line {
+  margin-bottom: 6px;
+}
+.rw-peak-card .rw-girder {
+  padding: 4px 0;
+}
+.rw-peak-card .rw-girder span:last-child {
+  font-size: 16px;
+  color: var(--signal);
+}
+@media (max-height: 540px), (max-width: 420px) {
+  .rw-peak-card {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .rw-peak-card .rw-girder span:last-child {
+    font-size: 14px;
+  }
+  .rw-girder {
+    font-size: 13px;
+  }
+  .rw-peak-card .rw-girder {
+    padding: 2px 0;
+  }
+  .rw-measure .rw-girder {
+    padding: 0;
+  }
+}

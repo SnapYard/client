@@ -1,0 +1,104 @@
+{
+  "id": "island",
+  "name": "Green Isle",
+  "about": "Build a boat, fly or sail to Volcano Island",
+  "search": "volcano island boat sailing marina car plane eagle garage workshop roadster sky forest racing flight wings ring run",
+  "order": 0,
+  "pier": { "at": [170.8, 105], "out": 1, "name": "Lighthouse Pier", "deck": 11 },
+  "heights": {
+    "base": 3.1,
+    "noise": [{ "scale": 0.011, "seed": 3, "height": 5.2 }, { "scale": 0.045, "seed": 7, "octaves": 2, "height": 0.9 }],
+    "mountains": {
+      "seed": 21,
+      "list": [{ "x": 126, "z": -104, "rx": 62, "rz": 66, "height": 30, "ridge": 34 }, { "x": -196, "z": 8, "rx": 34, "rz": 74, "height": 6, "ridge": 15 }]
+    },
+    "basins": [{ "x": -40, "z": 92, "rx": 30, "rz": 24, "depth": 9.5 }],
+    "coast": { "radius": 212, "vary": 62, "seed": 11 }
+  },
+  "road": [
+    [0, 30], [48, 34], [96, 22], [132, 52], [150, 104], [112, 146], [52, 138], [6, 152], [-52, 166], [-112, 142], [-150, 88], [-128, 34],
+    [-150, -26], [-138, -92], [-86, -128], [-34, -96], [6, -112], [44, -78], [36, -36], [-6, -30], [-58, -44], [-84, 0], [-46, 28]
+  ],
+  "ground": [
+    { "ground": "sand", "height": { "below": 0.75, "wobble": 0.9 }, "wobble": { "scale": 0.06, "seed": 31, "octaves": 3 } },
+    { "ground": "snow", "height": { "above": 33, "wobble": 9 }, "slope": { "below": 1.5 }, "wobble": { "scale": 0.06, "seed": 31, "octaves": 3 } },
+    { "ground": "rock", "slope": { "above": 0.62, "wobble": 0.25 }, "wobble": { "scale": 0.06, "seed": 31, "octaves": 3 } },
+    { "ground": "rock", "height": { "above": 24, "wobble": 8 }, "wobble": { "scale": 0.06, "seed": 31, "octaves": 3 } },
+    { "ground": "dirt", "road": { "below": 5.8 } },
+    { "ground": "grass" }
+  ],
+  "stepped": { "height": { "above": 11 }, "road": { "above": 12.2 } },
+  "plants": [
+    {
+      "plant": { "pine": 0.02 },
+      "on": ["grass"],
+      "road": { "above": 7.4 },
+      "height": { "above": 9 },
+      "noise": [{ "scale": 0.02, "seed": 41, "octaves": 3, "above": 0.04 }]
+    },
+    {
+      "plant": { "pine": 0.02 },
+      "on": ["grass"],
+      "road": { "above": 7.4 },
+      "noise": [{ "scale": 0.02, "seed": 41, "octaves": 3, "above": 0.04 }, { "scale": 0.03, "seed": 47, "octaves": 2, "above": 0.05 }]
+    },
+    {
+      "plant": { "birch": 0.02 },
+      "on": ["grass"],
+      "road": { "above": 7.4 },
+      "luck": { "below": 0.3 },
+      "noise": [{ "scale": 0.02, "seed": 41, "octaves": 3, "above": 0.04 }]
+    },
+    { "plant": { "oak": 0.02 }, "on": ["grass"], "road": { "above": 7.4 }, "noise": [{ "scale": 0.02, "seed": 41, "octaves": 3, "above": 0.04 }] },
+    { "plant": { "pine": 0.0016 }, "on": ["grass"], "road": { "above": 7.4 }, "height": { "above": 9 } },
+    { "plant": { "pine": 0.0016 }, "on": ["grass"], "road": { "above": 7.4 }, "noise": [{ "scale": 0.03, "seed": 47, "octaves": 2, "above": 0.05 }] },
+    { "plant": { "birch": 0.0016 }, "on": ["grass"], "road": { "above": 7.4 }, "luck": { "below": 0.3 } },
+    { "plant": { "oak": 0.0016 }, "on": ["grass"], "road": { "above": 7.4 } },
+    { "plant": { "bush": 0.008 }, "from": 0.992, "on": ["grass"], "road": { "above": 7.4 } },
+    { "plant": { "rock": 0.001 }, "from": 0.991, "on": ["grass"], "road": { "above": 7.4 } },
+    { "plant": { "boulder": 0.004 }, "on": ["rock"] },
+    { "plant": { "pine": 0.006 }, "on": ["snow"] },
+    {
+      "plant": { "flower": 0.24 },
+      "from": 0.6,
+      "patches": { "scale": 0.05, "seed": 53, "octaves": 2, "over": 0.12 },
+      "on": ["grass"],
+      "road": { "above": 5.2 }
+    }
+  ],
+  "waterside": { "reed": 0.012 },
+  "buildings": [{ "kind": "lighthouse", "x": 154.7, "z": 91.7, "y": 0.84 }],
+  "colors": {
+    "grass": ["#4f9a34", "#57a439", "#479030", "#62ab3c"],
+    "sand": ["#dcc48f", "#d6bb82", "#e3cd9c"],
+    "rock": ["#7f8588", "#8d9396", "#72787c"],
+    "snow": ["#f0f2f3", "#e6eaed"],
+    "yard": ["#9aa0a4", "#a3a9ac"],
+    "road": ["#43474b"],
+    "dirt": ["#8a6a3c", "#7d5f35", "#957443"],
+    "floor": "#06212c"
+  },
+  "sky": { "map": "sky", "light": "#ffeed6", "haze": 0.0012 },
+  "sound": { "shore": true, "songs": ["first-light", "still-water", "sea-glass", "morning-mist", "low-tide"] },
+  "labels": [{ "text": "Lighthouse", "x": 154.7, "z": 82.7 }],
+  "vehicles": { "car": "roadster", "flyer": "plane", "pit": "rally" },
+  "courses": [
+    {
+      "name": "Ring Flight",
+      "ride": "eagle",
+      "gates": [
+        [-42, 22, -75], [-100, 30, -88], [-152, 44, -58], [-184, 52, 0], [-170, 44, 58], [-124, 30, 96], [-70, 20, 112], [-14, 26, 146], [48, 32, 158],
+        [100, 36, 124], [126, 48, 66], [132, 64, 6], [150, 84, -52], [124, 98, -108], [74, 74, -132], [28, 46, -106], [22, 28, -52], [38, 21, 2]
+      ],
+      "board": { "x": -12.25, "z": -21.7 }
+    }
+  ],
+  "eagles": [
+    {
+      "path": [
+        [14, 16, -58], [-22, 17, -72], [-62, 24, -78], [-124, 46, -70], [-172, 48, 6], [-150, 42, 82], [-92, 32, 122], [-38, 24, 96], [-24, 30, 48],
+        [6, 34, 6], [62, 42, -4], [130, 62, -34], [180, 80, -76], [182, 84, -126], [128, 86, -166], [78, 72, -132], [66, 44, -80]
+      ]
+    }
+  ]
+}

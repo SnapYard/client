@@ -1,0 +1,409 @@
+/* The real-time showroom uses the same canvas as the island. */
+body.showing-builds #ui {
+  visibility: hidden;
+}
+.showroom::backdrop {
+  background: transparent;
+}
+.showroom {
+  --edge: max(4.4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: max(4.35vh, env(safe-area-inset-top));
+  --base: max(4.8vh, env(safe-area-inset-bottom));
+  --tap: clamp(43px, 3.36vw, 64px);
+  --unit: clamp(17px, 1.3vw, 26px);
+  --pad: clamp(7px, 0.68vw, 14px);
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  color: white;
+  background: transparent;
+  font: 600 var(--unit)/1.2 var(--font);
+  user-select: none;
+  overscroll-behavior: none;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.showroom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #061936fb 0%, #071d3bec 11%, #071b38ce 20%, #071a3996 28%, #071a3925 43%, transparent 56%),
+    linear-gradient(0deg, #071832ef 0%, #081e40a8 10%, transparent 27%, transparent 78%, #06152766 95%, #04163388);
+}
+.showroom button,
+.pieces .open-garage,
+.showroom
+  :is(header, .organize, .film, .build-stats, .lenses, .shoot, .shelf-label, .room-name, .build-stats > span, .glyph) {
+  display: flex;
+  align-items: center;
+}
+.showroom button,
+.pieces .open-garage {
+  justify-content: center;
+  color: white;
+  gap: 0.46em;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+  white-space: nowrap;
+  touch-action: manipulation;
+  font: 400 1em/1 var(--loud);
+}
+.showroom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.showroom .glyph svg,
+.pieces .open-garage .glyph svg {
+  width: 1.21em;
+  height: 1.21em;
+  stroke-width: 2.15;
+  display: block;
+}
+.showroom :is(.turntable, header, .exhibit-info, .organize, .collection, .lenses, .shoot, .show-message) {
+  position: absolute;
+}
+.turntable {
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.turntable.dragging {
+  cursor: grabbing;
+}
+.showroom header,
+.showroom .shoot {
+  top: var(--top);
+  right: var(--edge);
+  left: var(--edge);
+  gap: var(--pad);
+  pointer-events: none;
+}
+.showroom header button,
+.showroom .shoot button {
+  pointer-events: auto;
+  min-height: var(--tap);
+  border-radius: 99px;
+  padding: 0 1em;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+}
+.showroom header .garage-back {
+  font-size: 1.24em;
+  margin-right: auto;
+  padding: 0 0.35em;
+  margin-left: -0.35em;
+  text-shadow: 0 2px 7px #041629;
+  background: none;
+  box-shadow: none;
+}
+.showroom .garage-back .glyph svg {
+  stroke-width: 2.65;
+}
+.showroom .garage-help,
+.showroom .film :is(.prev, .next) {
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  flex: none;
+}
+.showroom .exhibit-info {
+  left: var(--edge);
+  width: 29%;
+  top: 46%;
+  transform: translateY(-50%);
+  text-shadow: 0 0.14em 0.4em #0313288c;
+  pointer-events: none;
+}
+.showroom .room-name {
+  color: var(--gold);
+  font: 700 1.05em/1 var(--font);
+  gap: 0.66em;
+}
+.showroom .room-name:before {
+  content: '';
+  width: 1.62em;
+  height: 0.15em;
+  background: currentColor;
+  border-radius: 0.2em;
+}
+.room-name span + span {
+  border-left: 1px solid #8fa8ca95;
+  color: #c2d8f1;
+  padding-left: 0.66em;
+}
+.showroom h1 {
+  color: #fff;
+  margin: 0.2em 0 0.31em -0.025em;
+  font: 400 clamp(46px, min(5.35vw, 10.2vh), 116px)/0.97 var(--loud);
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.showroom h1.long {
+  font-size: clamp(36px, min(4.27vw, 7.35vh), 94px);
+}
+.build-stats {
+  gap: 1.2em;
+  font-size: 1.32em;
+  font-weight: 700;
+}
+.build-stats > span {
+  gap: 0.38em;
+}
+.showroom .build-stats svg {
+  color: var(--gold);
+  stroke-width: 1.95;
+  width: 1.12em;
+  height: 1.12em;
+}
+.showroom .bring-build {
+  --s: clamp(36px, min(3.84vw, 6.65vh), 78px);
+  background: url(/assets/ui/brick-red-5.webp) center/100% 100% no-repeat;
+  width: calc(5 * var(--s));
+  height: calc(2 * var(--s));
+  font-size: calc(var(--s) * 0.68);
+  padding: calc(var(--s) * 0.427) 0 0;
+  filter: drop-shadow(0 0.2em 0.18em #06112067);
+  text-shadow: 0 0.064em 0.08em #68151299;
+  margin-top: calc(0.76 * var(--s));
+  pointer-events: auto;
+}
+.showroom .bring-build .glyph svg {
+  width: 0.95em;
+  stroke-width: 3;
+}
+.showroom .exhibit-info p {
+  font: 600 1em/1.12 var(--font);
+  color: #cfdef2;
+  margin: 0.89em 0 0;
+}
+.showroom .organize {
+  left: var(--edge);
+  bottom: var(--base);
+  gap: 0.42em;
+  margin-left: -0.43em;
+}
+.showroom .organize button,
+.showroom .swap-shelf {
+  background: none;
+  padding: 0 0.48em;
+  min-height: 42px;
+  border-radius: 0.7em;
+  color: #e7f0ff;
+  font: 700 1em var(--font);
+}
+.showroom .organize svg {
+  width: 1.03em;
+  height: 1.03em;
+}
+.collection {
+  right: var(--edge);
+  bottom: var(--base);
+  max-width: 53%;
+}
+.showroom .shelf-label {
+  color: white;
+  font-size: 0.96em;
+  text-shadow: 0 0.07em 0.32em #04162b;
+  margin: 0 calc(var(--tap) + var(--pad)) 0.28em;
+  justify-content: space-between;
+  white-space: nowrap;
+  gap: 1em;
+}
+.showroom .swap-shelf {
+  color: var(--gold);
+  min-height: 1.98em;
+  padding: 0;
+}
+.showroom .film {
+  gap: var(--pad);
+  justify-content: flex-end;
+}
+.showroom .film :is(.prev, .next) {
+  border-radius: 50%;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  font-size: 1.13em;
+}
+.showroom .film :is(.prev, .next):disabled {
+  visibility: hidden;
+}
+.build-strip {
+  display: flex;
+  gap: var(--pad);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  border-radius: 1em;
+  padding: 0.24em;
+}
+.build-strip button {
+  position: relative;
+  flex: none;
+  height: clamp(64px, min(7vw, 10.6vh), 144px);
+  aspect-ratio: 1.43;
+  background: radial-gradient(ellipse at 47% 20%, #a9c3d6, #6383a0 68%, #415f80);
+  box-shadow:
+    inset 0 0 0 2px #d2e6fba3,
+    0 2px 4px #05172f75;
+  border-radius: 0.72em;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.build-strip button[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2px #102644,
+    0 0 0 3px var(--gold);
+}
+.build-strip canvas {
+  width: 84%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0.19em 0.13em #08142d55);
+}
+.showroom .lenses {
+  top: calc(var(--top) + 0.06em);
+  left: 48%;
+  transform: translateX(-50%);
+  gap: 0.22em;
+  padding: 4px;
+  background: var(--hud);
+  border-radius: 99px;
+  box-shadow: var(--hud-shadow);
+}
+.showroom .lenses button {
+  min-height: calc(var(--tap) - 8px);
+  border-radius: 99px;
+  padding: 0 0.75em;
+  font: 700 1em var(--font);
+  color: #dce9fb;
+}
+.showroom .lenses .zoom {
+  width: calc(var(--tap) - 8px);
+  padding: 0;
+}
+.showroom .lens .glyph svg {
+  width: 1.06em;
+}
+.showroom .lenses button[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink-blue);
+}
+.showroom:not(.taking) .shoot,
+.showroom.taking :is(header, .exhibit-info, .collection, .organize),
+.showroom.clean :is(.shoot, .lenses) {
+  display: none;
+}
+.showroom.taking::before {
+  background: none;
+}
+.showroom.taking .lenses {
+  top: auto;
+  bottom: var(--base);
+  left: 50%;
+}
+.showroom .shoot .save-photo {
+  background: var(--gold);
+  color: var(--ink-blue);
+}
+.showroom .shoot button:first-child {
+  margin-right: auto;
+}
+.show-message {
+  left: 50%;
+  top: 21%;
+  transform: translateX(-50%);
+  padding: 0.71em 1.12em;
+  border-radius: 18px;
+  max-width: 90%;
+  width: max-content;
+  text-align: center;
+  font-weight: 700;
+  background: #07182bf5;
+  box-shadow: var(--hud-shadow);
+}
+.garage-card {
+  width: min(94vw, 425px);
+  border: 1px solid #9cc1f678;
+  padding: 1.6em;
+  color: white;
+  background: linear-gradient(160deg, #173d6b, #091c37);
+  box-shadow:
+    0 18px 62px #020c2599,
+    inset 0 3px #7192bb32;
+  border-radius: 1.4em;
+  font: 600 clamp(17px, 1.35vw, 22px) var(--font);
+  overflow-wrap: anywhere;
+}
+.garage-card::backdrop {
+  background: #040e25a1;
+  backdrop-filter: blur(6px);
+}
+.garage-card h2 {
+  margin: 0 0 0.55em;
+  font: 400 1.82em/1.04 var(--loud);
+}
+.garage-card p {
+  color: #d9e8fb;
+}
+.garage-card input {
+  border: 2px solid #84b1ed73;
+  background: #061b34;
+  border-radius: 13px;
+  width: 100%;
+  font-size: 1.1em;
+  padding: 0.61em;
+}
+.garage-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7em;
+}
+.garage-card button,
+.pieces .open-garage {
+  border-radius: 99px;
+  padding: 0 1em;
+  min-height: 43px;
+  background: #24466f;
+}
+.garage-card .storage-error {
+  color: #ffd8c2;
+}
+.garage-card .confirm,
+.pieces .open-garage {
+  background: var(--gold);
+  color: var(--ink-blue);
+}
+.garage-card .remove {
+  background: #ca3222;
+}
+.pieces .top:has(.open-garage:not([hidden])) h2 {
+  display: none;
+}
+@media (hover: hover) {
+  .showroom button:enabled:hover {
+    background-color: #2d5785;
+    color: white;
+  }
+  .showroom .bring-build:enabled:hover {
+    background-color: transparent;
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+  }
+  .showroom .film button[aria-pressed='true']:hover,
+  .showroom .lenses button[aria-pressed='true']:hover {
+    color: var(--ink-blue);
+    background-color: var(--gold);
+  }
+}

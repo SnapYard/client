@@ -1,0 +1,127 @@
+{
+  "id": "heron-light",
+  "name": "Heron Light",
+  "world": "island",
+  "at": [700, 0],
+  "land": {
+    "base": 2.4,
+    "rough": { "scale": 0.06, "seed": 11, "octaves": 3, "height": 1.4 },
+    "fine": { "scale": 0.11, "seed": 5, "octaves": 2, "height": 0.4 },
+    "coast": { "radius": 46, "beach": 14 },
+    "forms": [
+      { "shape": "hill", "name": "knoll", "x": 14, "z": 6, "rx": 16, "rz": 14, "height": 8 },
+      { "shape": "flat", "name": "green", "x": -24.5, "z": 0, "rx": 14, "rz": 12, "blend": 4, "plates": 10 },
+      { "shape": "flat", "name": "ledge", "x": 14, "z": 6, "rx": 3, "rz": 3, "blend": 2, "plates": 60 }
+    ]
+  },
+  "surfaces": { "shelf": "#2a8f9a", "sand": "#e6d49a", "grass": "#6fae4a", "rock": "#7d7f8c", "lawn": "#8fc75a" },
+  "ground": [
+    { "ground": "lawn", "in": "green" },
+    { "ground": "rock", "in": "ledge", "over": 0.6 },
+    { "ground": "shelf", "height": { "below": -0.1 } },
+    { "ground": "sand", "height": { "below": 1.2 } },
+    { "ground": "rock", "height": { "above": 6 } },
+    { "ground": "grass" }
+  ],
+  "pier": { "at": [-51.8, 0], "out": -1, "name": "Heron Pier", "deck": 10 },
+  "sites": [{ "kind": "windsock", "x": -16, "z": -7 }],
+  "scatter": {
+    "tries": 200,
+    "height": { "above": 0.6, "below": 6 },
+    "clear": [[-24.5, 0, 16, 14]],
+    "plants": [{ "on": ["grass"], "plant": { "coconut": 0.3, "ginger": 0.3 } }]
+  },
+  "builds": [
+    {
+      "x": -21,
+      "z": 5.6,
+      "plates": 10,
+      "pieces": [
+        ["brick-4x4", "White", 0, 0, 0],
+        ["brick-4x4", "Red", 0, 3, 0],
+        ["brick-4x4", "White", 0, 6, 0],
+        ["brick-4x4", "Red", 0, 9, 0],
+        ["brick-4x4", "White", 0, 12, 0],
+        ["plate-6x6", "Dark Gray", 0, 15, 0],
+        ["lantern-room", "Red", 0, 16, 0]
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "id": "oilCan",
+      "at": [14, 8.8, 6],
+      "model": "cinderPrize",
+      "glow": "#ffd27a",
+      "take": "Take the keeper's cap",
+      "guide": "Knoll",
+      "outfit": {
+        "name": "Heron Keeper",
+        "look": {
+          "skin": "plain honey",
+          "head": "skipper navy white",
+          "shirt": "sailor navy white",
+          "trousers": "plain midnight navy",
+          "boots": "plain black"
+        }
+      }
+    },
+    {
+      "id": "plans",
+      "at": [-28, 1.8, 5.6],
+      "model": "boatPlans",
+      "glow": "#ffc128",
+      "faces": true,
+      "take": "Take Heron Dory plans",
+      "guide": "Lamp house",
+      "build": {
+        "name": "Heron Dory",
+        "pieces": [
+          ["jack", "Yellow", 0, 0, 0],
+          ["boat-deck", "White", 0, 9, 0],
+          ["pontoon-2x14", "Navy", -3, 4, 0],
+          ["pontoon-2x14", "Navy", 3, 4, 0],
+          ["seat", "Red", 0, 10, 0],
+          ["outboard", "Navy", 0, 10, 6],
+          ["boat-bow", "Red", 0, 10, -5.5],
+          ["lamp-head", "White", -3.5, 10, -1.5],
+          ["lamp-head", "White", 3.5, 10, -1.5]
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "tamsin",
+      "name": "Tamsin Reed",
+      "short": "Tamsin",
+      "look": {
+        "skin": "plain amber",
+        "shirt": "sailor navy white",
+        "trousers": "plain midnight navy",
+        "boots": "plain black"
+      },
+      "walk": [[-30.1, -2.1], [-25.9, 2.1], [-22.4, -1.4]],
+      "greeting": "Welcome to Heron Light. Mind the wet steps.",
+      "quest": {
+        "title": "Clear water",
+        "offer": "Fog took my marks. Would you sail through the two rings off the pier?",
+        "helping": "Rings still to pass: {left}.",
+        "finished": "All clear!",
+        "ready": "The boats can find their way again. Thank you.",
+        "rings": [[-84, -24, 0, 1], [-84, -64, 0, 1]],
+        "reward": {
+          "name": "Lamplighter",
+          "look": {
+            "skin": "plain amber",
+            "head": "skipper yellow midnight",
+            "shirt": "sailor midnight white",
+            "trousers": "plain midnight navy",
+            "boots": "plain black"
+          }
+        }
+      }
+    }
+  ],
+  "labels": [{ "text": "Knoll", "x": 14, "z": 20 }]
+}

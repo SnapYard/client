@@ -1,0 +1,260 @@
+/* Search, paint, pick, and return to building with the selected piece. */
+.panel.pieces {
+  z-index: 4;
+  --size: min(696px, calc(100vw - var(--side) - max(var(--edge), env(safe-area-inset-right))));
+  --swatch: var(--colors);
+  --columns: 4;
+  --stage: #5077a2;
+  --preview: 134px;
+  --gap: 16px;
+  animation: slide 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes slide {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+.pieces .top {
+  gap: 16px;
+  padding: 17px 18px 10px 22px;
+  border: 0;
+}
+.find {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border-radius: 14px;
+  border: 1px solid #37567c;
+  background: #06152c;
+  color: #b3d2ef;
+}
+.find:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.find input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  background: none;
+  font: 600 18px/1 var(--font);
+  outline: 0 !important;
+  color: #fff;
+}
+.find input::placeholder {
+  color: #a8bdda;
+  opacity: 1;
+}
+.count {
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.clear-search {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.clear-search:hover {
+  background: var(--control);
+  color: #fff;
+}
+input:placeholder-shown + .clear-search {
+  display: none;
+}
+.pieces .paint {
+  flex: none;
+  padding: 5px 22px 15px;
+  gap: 7px;
+  align-items: center;
+  justify-items: center;
+  border-bottom: 1px solid var(--hairline);
+}
+.pieces .paint button {
+  width: 100%;
+  max-width: 30px;
+  box-shadow:
+    inset 0 2px 2px #ffffff5c,
+    inset 0 -2px 2px #0002,
+    0 0 0 1px #98c4f25e;
+}
+.pieces .paint button::before {
+  position: absolute;
+  inset: -4px -3px;
+  content: '';
+}
+.pieces .tabs {
+  padding: var(--gap) 10px;
+  width: 148px;
+  gap: clamp(2px, 0.49dvh, 6px);
+}
+.pieces .tabs button {
+  min-height: 30px;
+  max-height: 46px;
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.parts {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  align-content: start;
+  gap: 11px;
+  padding: var(--gap);
+  scrollbar-width: thin;
+  scrollbar-color: #4a6f95 transparent;
+  background: #071931;
+}
+.pieces .part {
+  background: radial-gradient(ellipse 86% 75% at 50% 17%, var(--stage), #1d3a5d 78%, #142c4b);
+}
+.pieces .part canvas,
+.pieces .part i {
+  max-width: clamp(64px, calc(20dvh - 90px), 93px);
+}
+/* A brighter stage separates dark tires, windshields and blue pieces from the shelf. */
+.pieces[data-stage='bright'] {
+  --stage: #91a4be;
+}
+.parts .none {
+  grid-column: 1 / -1;
+  padding: 18px 4px;
+  font-weight: 600;
+  color: var(--fog);
+  font-size: 18px;
+}
+.parts .none strong {
+  display: block;
+  color: #fff;
+  font: 400 23px/1.15 var(--loud);
+  margin-bottom: 9px;
+}
+.chosen {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: var(--preview);
+  padding: 0 21px 0 10px;
+  overflow: hidden;
+  border-top: 1px solid var(--hairline);
+  background: linear-gradient(110deg, #173759, #0d2543 60%);
+}
+.empty .chosen {
+  display: none;
+}
+.face {
+  flex: none;
+  display: block;
+  width: var(--preview);
+  height: var(--preview);
+  background:
+    radial-gradient(ellipse 38% 8% at 50% 84%, #06142691, transparent),
+    radial-gradient(circle at 50% 44%, var(--stage), transparent 69%);
+}
+.about {
+  min-width: 0;
+  flex: 1;
+  padding-block: 9px;
+}
+.about strong {
+  display: block;
+  font: 400 26px/1.06 var(--loud);
+  overflow-wrap: anywhere;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 13px;
+  margin: 6px 0;
+  color: var(--fog);
+  font-weight: 600;
+}
+.hue {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.hue::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow:
+    inset 0 1px 1px #fff8,
+    0 0 0 1px #b1c7e2;
+}
+.take {
+  --s: 34px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.take kbd {
+  font-size: 14px;
+  text-shadow: none;
+}
+.go:hover,
+.take:hover {
+  filter: brightness(1.09) drop-shadow(0 5px 4px #041a3d8c);
+}
+.go:active,
+.take:active,
+.quiet:active,
+.danger:active {
+  transform: translateY(4px);
+  filter: none;
+}
+
+:is(.pieces, .saver) .take {
+  min-height: 48px;
+  justify-content: center;
+  border-radius: 30px;
+  padding: 10px 20px;
+  background: var(--gold);
+  color: var(--ink-blue);
+  font: 400 20px/1 var(--loud);
+}
+:is(.pieces, .saver) .take:hover {
+  background: #ffe47b;
+  filter: none;
+}
+:is(.pieces, .saver) .take:active {
+  transform: scale(0.97);
+}
+.pieces .take kbd {
+  border-radius: 6px;
+  padding: 0 7px;
+  box-shadow: none;
+  background: #091a3524;
+}
+.finding .prompts,
+.finding .cross,
+.finding .why {
+  display: none;
+}
+.finding .bar {
+  left: calc(50% + 360px);
+}
+@media (max-width: 1480px) {
+  .finding .bar {
+    display: none;
+  }
+}

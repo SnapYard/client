@@ -1,0 +1,15 @@
+{
+  "pack": "foundry",
+  "sites": {
+    "foundry": { "draw": [105, 540], "size": 22, "blocks": [], "box": [-16, 16, 0, 19, -8, 11] }
+  },
+  "light": {
+    "at": "rivet-works",
+    "of": [
+      { "site": "foundry", "map": ["foundry-map", "foundry-map-half"], "points": "foundry-points" }
+    ],
+    "air": "foundry-air",
+    "dust": 0.4,
+    "beams": [[3.04, 5.42, 11.19, 2.72, 4.6, 14], [3.04, 5.42, 11.19, -2.1, -0.2, 14]]
+  }
+}

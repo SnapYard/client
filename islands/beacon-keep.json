@@ -1,0 +1,588 @@
+{
+  "id": "beacon-keep",
+  "name": "Beacon Keep",
+  "about": "Defend the castle against a horde of giants",
+  "search": "defense survival castle team co-op defend magic tower monsters",
+  "order": 5,
+  "heights": {
+    "base": 2.52,
+    "noise": [
+      {
+        "scale": 0.02,
+        "seed": 4,
+        "octaves": 3,
+        "height": 0.35
+      }
+    ],
+    "mountains": {
+      "seed": 12,
+      "list": [
+        {
+          "x": 0,
+          "z": 122,
+          "rx": 62,
+          "rz": 44,
+          "height": 72,
+          "ridge": 48
+        },
+        {
+          "x": -96,
+          "z": 50,
+          "rx": 42,
+          "rz": 52,
+          "height": 52,
+          "ridge": 34
+        },
+        {
+          "x": 96,
+          "z": 48,
+          "rx": 42,
+          "rz": 52,
+          "height": 56,
+          "ridge": 34
+        },
+        {
+          "x": -104,
+          "z": -62,
+          "rx": 40,
+          "rz": 58,
+          "height": 44,
+          "ridge": 28
+        },
+        {
+          "x": 106,
+          "z": -58,
+          "rx": 40,
+          "rz": 58,
+          "height": 40,
+          "ridge": 30
+        },
+        {
+          "x": -60,
+          "z": -190,
+          "rx": 50,
+          "rz": 36,
+          "height": 46,
+          "ridge": 34
+        },
+        {
+          "x": 74,
+          "z": -196,
+          "rx": 54,
+          "rz": 36,
+          "height": 52,
+          "ridge": 30
+        }
+      ]
+    },
+    "mesas": {
+      "seed": 5,
+      "list": [
+        {
+          "x": -60,
+          "z": -24,
+          "rx": 16,
+          "rz": 15,
+          "height": 17
+        },
+        {
+          "x": 60,
+          "z": -24,
+          "rx": 16,
+          "rz": 15,
+          "height": 18
+        },
+        {
+          "x": -50,
+          "z": 22,
+          "rx": 15,
+          "rz": 22,
+          "height": 15
+        },
+        {
+          "x": 50,
+          "z": 22,
+          "rx": 15,
+          "rz": 22,
+          "height": 16
+        },
+        {
+          "x": -34,
+          "z": -96,
+          "rx": 7,
+          "rz": 6,
+          "height": 5
+        },
+        {
+          "x": 37,
+          "z": -78,
+          "rx": 6,
+          "rz": 7,
+          "height": 4
+        }
+      ]
+    }
+  },
+  "road": [],
+  "ground": [
+    {
+      "ground": "snow",
+      "height": {
+        "above": 46,
+        "wobble": 16
+      },
+      "slope": {
+        "below": 1.6
+      },
+      "wobble": {
+        "scale": 0.05,
+        "seed": 3
+      }
+    },
+    {
+      "ground": "rock",
+      "slope": {
+        "above": 0.75
+      }
+    },
+    {
+      "ground": "rock",
+      "mesa": {
+        "above": 1
+      }
+    },
+    {
+      "ground": "rock",
+      "height": {
+        "above": 30
+      }
+    },
+    {
+      "ground": "dirt",
+      "near": {
+        "x": 0,
+        "z": -68,
+        "below": 9,
+        "stretch": 0.8,
+        "wobble": 5
+      },
+      "wobble": {
+        "scale": 0.1,
+        "seed": 4
+      }
+    },
+    {
+      "ground": "dirt",
+      "near": {
+        "x": 0,
+        "z": -60,
+        "stretch": 0.16,
+        "below": 36,
+        "wobble": 9
+      },
+      "wobble": {
+        "scale": 0.09,
+        "seed": 4
+      }
+    },
+    {
+      "ground": "grass"
+    }
+  ],
+  "stepped": {
+    "mesa": {
+      "above": 1
+    }
+  },
+  "plants": [
+    {
+      "plant": {
+        "boulder": 0.007
+      },
+      "on": [
+        "rock"
+      ],
+      "height": {
+        "below": 34
+      }
+    },
+    {
+      "plant": {
+        "rock": 0.004,
+        "bush": 0.006,
+        "flower": 0.012
+      },
+      "on": [
+        "grass"
+      ],
+      "near": {
+        "x": 0,
+        "z": 0,
+        "above": 30
+      }
+    },
+    {
+      "plant": {
+        "pine": 0.05,
+        "birch": 0.004
+      },
+      "from": 0.3,
+      "on": [
+        "grass"
+      ],
+      "noise": [
+        {
+          "scale": 0.03,
+          "seed": 9,
+          "octaves": 2,
+          "above": -0.05
+        }
+      ],
+      "near": {
+        "x": 0,
+        "z": -66,
+        "stretch": 0.8,
+        "above": 46
+      }
+    }
+  ],
+  "buildings": [
+    {
+      "kind": "gatehouse",
+      "x": 0,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "rampart",
+      "x": -12.25,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "rampart",
+      "x": -22.75,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "rampart",
+      "x": -33.25,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "bastion",
+      "x": -40.9,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "stair",
+      "x": -18.55,
+      "z": -21.7,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "rampart",
+      "x": 12.25,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "rampart",
+      "x": 22.75,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "rampart",
+      "x": 33.25,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "bastion",
+      "x": 40.9,
+      "z": -24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "stair",
+      "x": 18.55,
+      "z": -21.7,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "terrace",
+      "x": 0,
+      "z": 24.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "keep",
+      "x": 0,
+      "z": 38.5,
+      "turn": 0,
+      "y": 6.720000000000001
+    },
+    {
+      "kind": "cottage",
+      "x": -24,
+      "z": -6,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "cottage",
+      "x": -25,
+      "z": 4,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "cottage",
+      "x": 24,
+      "z": -8,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "cottage",
+      "x": 25.5,
+      "z": 2,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "cottage",
+      "x": -22,
+      "z": 13,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "cottage",
+      "x": 23,
+      "z": 12,
+      "turn": 0,
+      "y": 2.52
+    }
+  ],
+  "colors": {
+    "grass": [
+      "#7d9440",
+      "#889f47",
+      "#71883a",
+      "#94a650"
+    ],
+    "sand": [
+      "#d8c08c",
+      "#cfb580",
+      "#e0ca9a"
+    ],
+    "rock": [
+      "#8b8986",
+      "#999590",
+      "#7c7a7a"
+    ],
+    "snow": [
+      "#f4f3ef",
+      "#eceef2"
+    ],
+    "yard": [
+      "#c4beb0",
+      "#cdc8bb",
+      "#b9b3a6"
+    ],
+    "road": [
+      "#43474b"
+    ],
+    "dirt": [
+      "#856840",
+      "#7a5e39",
+      "#917349"
+    ],
+    "floor": "#4a5230",
+    "beyond": "#6d7f3c"
+  },
+  "sky": {
+    "map": "sky-dusk",
+    "light": "#ffc890",
+    "haze": 0.0019,
+    "horizon": [1.62, 1.14, 0.8]
+  },
+  "sound": { "songs": ["the-last-beacon", "hold-the-wall"] },
+  "labels": [
+    {
+      "text": "Beacon Keep",
+      "x": 0,
+      "z": 30
+    },
+    {
+      "text": "The gate",
+      "x": 0,
+      "z": -26
+    },
+    {
+      "text": "The valley",
+      "x": 0,
+      "z": -90
+    }
+  ],
+  "vehicles": {
+    "car": "roadster",
+    "flyer": "plane"
+  },
+  "battle": {
+    "start": [
+      0,
+      2
+    ],
+    "gates": [
+      [
+        0,
+        -112
+      ],
+      [
+        -16,
+        -108
+      ],
+      [
+        18,
+        -110
+      ]
+    ],
+    "waves": 7, "first": 4.5, "climb": 1.4, "more": [0, 0, 0, 0.6, 0.5, 0.6],
+    "rest": 45,
+    "beacon": [
+      0,
+      23.4
+    ],
+    "gate": [
+      0,
+      -24.5
+    ],
+    "field": [
+      -46,
+      -118,
+      46,
+      34
+    ],
+    "ladders": [
+      [
+        -14,
+        -26.9,
+        -14,
+        -23.9
+      ],
+      [
+        14.5,
+        -26.9,
+        14.5,
+        -23.9
+      ],
+      [
+        -30,
+        -26.9,
+        -30,
+        -23.9
+      ],
+      [
+        31,
+        -26.9,
+        31,
+        -23.9
+      ]
+    ],
+    "sites": [
+      {
+        "kind": "ballista",
+        "x": -20,
+        "z": -24.7
+      },
+      {
+        "kind": "ballista",
+        "x": 20,
+        "z": -24.7
+      },
+      {
+        "kind": "ballista",
+        "x": -36,
+        "z": -24.7
+      },
+      {
+        "kind": "ballista",
+        "x": 36,
+        "z": -24.7
+      },
+      {
+        "kind": "ballista",
+        "x": -9.5,
+        "z": 19.6
+      },
+      {
+        "kind": "ballista",
+        "x": 9.5,
+        "z": 19.6
+      },
+      {
+        "kind": "cauldron",
+        "x": 0,
+        "z": -29.4
+      },
+      {
+        "kind": "stakes",
+        "x": -2.8,
+        "z": -36
+      },
+      {
+        "kind": "stakes",
+        "x": 2.8,
+        "z": -36
+      },
+      {
+        "kind": "stakes",
+        "x": 0,
+        "z": -14
+      },
+      {
+        "kind": "stakes",
+        "x": 0,
+        "z": 4.5
+      },
+      {
+        "kind": "font",
+        "x": -9,
+        "z": -9
+      },
+      {
+        "kind": "font",
+        "x": 9,
+        "z": 27
+      },
+      {
+        "kind": "gate",
+        "x": 5.6,
+        "z": -19.4
+      },
+      {
+        "kind": "beacon",
+        "x": 4.2,
+        "z": 23.4
+      }
+    ]
+  }
+}

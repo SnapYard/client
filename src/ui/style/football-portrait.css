@@ -1,0 +1,226 @@
+/* Blitz Bay on a screen that is taller than it is wide. */
+@media (max-width: 630px) and (min-height: 491px), (max-aspect-ratio: 4/5) {
+  .gridiron {
+    --floor: max(14px, env(safe-area-inset-bottom));
+  }
+  .gridiron .bay-tour span:not(.glyph) {
+    display: none;
+  }
+  .gridiron .bay-tour {
+    width: 44px;
+  }
+  .bay-duo {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 5px;
+  }
+  .bay-roster header {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 3px;
+    padding: 4px;
+  }
+  .bay-roster .mine {
+    min-height: 26px;
+  }
+  .bay-roster header .pick-side {
+    min-height: 28px;
+    font-size: 14px;
+    padding: 0.25em 0.73em;
+  }
+  .bay-seats {
+    bottom: calc(var(--floor) + 62px);
+    gap: 9px;
+  }
+  .gridiron .bay-place {
+    min-height: 46px;
+    gap: 0.39em;
+    padding: 0.37em 0.45em;
+  }
+  .gridiron .bay-room footer,
+  .gridiron .bay-final footer {
+    gap: 7px;
+    justify-content: space-between;
+  }
+  .gridiron .bay-arrow {
+    min-width: 32px;
+  }
+  .gridiron .bay-level {
+    gap: 0;
+  }
+  .bay-level > span {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+  }
+  .bay-invites:empty {
+    display: none;
+  }
+  .gridiron .bay-invites {
+    gap: 6px;
+  }
+  .bay-room .bay-btn .glyph,
+  .bay-final .bay-btn .glyph {
+    font-size: 17px;
+  }
+  .gridiron .bay-primary {
+    font-size: 20px;
+    padding: 0 0.63em;
+    min-height: 44px;
+    gap: 0.21em;
+  }
+  .gridiron .bay-primary .glyph {
+    display: none;
+  }
+  .bay-room .wait-host {
+    font-size: 0.97em;
+  }
+  .bay-roster {
+    border-radius: 14px;
+  }
+  .bay-down b {
+    font-size: 1em;
+  }
+  .bay-down {
+    min-width: 109px;
+    padding: 0.45em 0.44em;
+  }
+  .bay-down span {
+    font-size: 12px;
+  }
+  .bay-job {
+    position: absolute;
+    top: 56px;
+    left: 0;
+    gap: 0.41em;
+    padding: 6px 11px;
+  }
+  .bay-job :is(b, small) {
+    font-size: 14px;
+    display: inline;
+  }
+  .bay-job small {
+    margin-left: 7px;
+  }
+  .bay-job svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+  .bay-score {
+    left: 0;
+    transform: none;
+  }
+  .bay-score-team {
+    padding: 0.46em 0.39em;
+  }
+  .bay-score-team svg {
+    width: 1.31em;
+    height: 1.31em;
+  }
+  .bay-score-team b {
+    font-size: 1.29em;
+  }
+  .gridiron .bay-tools {
+    gap: 0.28em;
+  }
+  .bay-clock {
+    top: calc(var(--roof) + 56px);
+    right: var(--edge);
+    font-size: 17px;
+    min-height: 31px;
+  }
+  .bay-coach,
+  .touch .bay-coach {
+    bottom: calc(100% + 9px);
+    min-height: 36px;
+    padding: 6px 14px;
+    width: max-content;
+    max-width: 96%;
+    font-size: 15px;
+  }
+  .gridiron .bay-huddle {
+    gap: 8px;
+    font-size: 16px;
+    padding: 0.76em 0.63em;
+    max-height: 62%;
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+  .bay-huddle header {
+    gap: 5px;
+  }
+  .bay-huddle h2 {
+    font-size: 1.22em;
+  }
+  .bay-huddle h2 span::before {
+    content: none;
+  }
+  .bay-huddle h2 span {
+    display: block;
+    font: 600 0.85em var(--font);
+  }
+  .call-together {
+    gap: 0.2em;
+    font-size: 0.87em;
+  }
+  .bay-book {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .chalk {
+    height: clamp(43px, 7.6vh, 89px);
+  }
+  .gridiron .call-card {
+    padding: 0.26em 0.3em 0.45em;
+    gap: 1px;
+  }
+  .call-card strong {
+    font-size: 1.04em;
+  }
+  .bay-huddle footer {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bay-huddle .bay-help {
+    order: -1;
+    width: 100%;
+    flex-basis: 100%;
+    font-size: 15px;
+    color: #fff;
+    min-height: 17px;
+  }
+  .bay-huddle footer .bay-btn {
+    padding: 0 0.53em;
+    font-size: 14px;
+    min-height: 41px;
+  }
+  .bay-huddle footer .bay-primary {
+    margin-left: auto;
+  }
+  .gridiron .bay-result {
+    bottom: 8vh;
+    padding: 0.85em 1.13em 1em;
+  }
+  .bay-totals {
+    bottom: calc(var(--floor) + 66px);
+    gap: 7px;
+  }
+  .bay-totals > div {
+    width: 45vw;
+    gap: 4px;
+  }
+  .bay-totals .badge-name {
+    font-size: 20px;
+  }
+  .bay-totals b {
+    font-size: 1.51em;
+  }
+  .bay-final .bay-win {
+    top: calc(var(--roof) + 56px);
+  }
+  .gridiron .bay-final footer .bay-btn {
+    font-size: 14px;
+  }
+}

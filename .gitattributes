@@ -1,0 +1,12 @@
+# The same line endings on every computer: the formatting check wants them, and a whole file would differ without.
+* text=auto eol=lf
+# Never touched, and never merged as text.
+*.glb binary
+*.light binary
+*.hdr binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.ico binary
+*.mp3 binary
+*.m4a binary

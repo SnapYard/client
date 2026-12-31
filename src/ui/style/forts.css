@@ -1,0 +1,174 @@
+/* ---- the forts that are kept from one siege to another: three beside each other, or below each other on a narrow screen */
+.saver.kept-forts {
+  width: min(730px, calc(100vw - 24px));
+  padding: 20px;
+  outline: 0;
+}
+.kept-forts .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.saver.kept-forts h2 {
+  margin: 0;
+}
+.kept-forts ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kept-forts li {
+  --picture: 150px;
+  display: grid;
+  grid-template: 'face' var(--picture) 'about' auto 'acts' 1fr / minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #11294a;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.kept-forts .face {
+  grid-area: face;
+  display: grid;
+  width: 100%;
+  height: var(--picture);
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(130deg, #41638f, #1c3a60);
+}
+.kept-forts .empty .face {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--hairline);
+}
+.kept-forts .face canvas {
+  width: var(--picture);
+  height: var(--picture);
+}
+.kept-forts .about {
+  grid-area: about;
+  margin: 0;
+  display: grid;
+  align-content: center;
+  color: var(--fog);
+  font: 600 16px/1.3 var(--font);
+}
+.kept-forts .about strong {
+  color: #fff;
+  font: 400 22px/1.15 var(--loud);
+}
+.kept-forts .acts {
+  grid-area: acts;
+  display: grid;
+  align-content: end;
+  gap: 7px;
+}
+.saver.kept-forts .acts p {
+  margin: 0;
+  color: #fff;
+  font: 600 16px/1.2 var(--font);
+  text-align: center;
+}
+.saver.kept-forts .acts button {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.kept-forts kbd {
+  padding: 1px 7px 2px;
+  border-radius: 6px;
+  box-shadow: none;
+  background: #091a3540;
+  color: inherit;
+  font: 600 14px/1.2 var(--font);
+}
+.touch .kept-forts kbd {
+  display: none;
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .kept-forts ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .saver.kept-forts {
+    padding: 14px;
+  }
+  .kept-forts li {
+    --picture: 92px;
+    grid-template: 'face about' auto 'face acts' auto / var(--picture) minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .kept-forts .acts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .saver.kept-forts .acts p {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .saver.kept-forts .acts button {
+    padding-inline: 6px;
+    font-size: 17px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .saver.kept-forts {
+    padding: 10px 14px 12px;
+  }
+  .kept-forts .top {
+    margin-bottom: 8px;
+  }
+  .kept-forts li {
+    --picture: 84px;
+    gap: 6px;
+    padding: 8px;
+  }
+  .kept-forts .about {
+    font-size: 15px;
+  }
+  .saver.kept-forts .acts button {
+    min-height: 40px;
+  }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .kept-forts li {
+    --picture: 56px;
+  }
+  .saver.kept-forts .acts button {
+    min-height: 36px;
+    font-size: 16px;
+  }
+  .kept-forts .acts:has(button + button) {
+    grid-template-columns: auto auto;
+    gap: 5px;
+  }
+  .saver.kept-forts .acts:has(button + button) button {
+    padding-inline: 4px;
+  }
+  .saver.kept-forts .acts p {
+    grid-column: 1 / -1;
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .saver.kept-forts {
+    padding: 10px;
+  }
+  .kept-forts .top {
+    margin-bottom: 8px;
+  }
+  .kept-forts li {
+    --picture: 72px;
+    padding: 8px;
+  }
+  .saver.kept-forts .acts button {
+    font-size: 16px;
+  }
+}

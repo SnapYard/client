@@ -1,0 +1,111 @@
+.bay-scores {
+  display: grid;
+  gap: 0.47em;
+}
+.bay-scores p {
+  text-align: center;
+  padding: 1.8em 0;
+}
+.bay-event {
+  display: flex;
+  gap: 0.77em;
+  align-items: center;
+  background: linear-gradient(99deg, var(--low), #041934 47%);
+  border-radius: 14px;
+  padding: 0.6em 0.82em;
+  box-shadow: var(--seam);
+  border-left: 4px solid var(--edge-team);
+}
+.bay-event > svg {
+  width: 2em;
+  height: 2em;
+  flex: none;
+}
+.bay-event small {
+  display: block;
+  color: var(--edge-team);
+  font-weight: 800;
+  margin-bottom: 0.19em;
+}
+.bay-event > div > b {
+  font: 400 1.34em/1 var(--loud);
+}
+.bay-scores:has(button) .bay-event:not(:has(button))::after {
+  content: '';
+  width: 44px;
+  flex: none;
+}
+.bay-running {
+  margin-left: auto;
+  font: 400 1.58em/1 var(--loud);
+  white-space: nowrap;
+}
+.bay-running strong {
+  color: var(--edge-team);
+  font: inherit;
+}
+.gridiron .bay-scoring-film {
+  background: var(--lit);
+  box-shadow: var(--seam);
+  color: #071c39;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex: none;
+  padding: 0;
+}
+.bay-scoring-film svg {
+  height: 23px;
+  width: 23px;
+}
+@media (max-width: 560px) {
+  .gridiron .bay-box nav svg {
+    display: none;
+  }
+  .gridiron .bay-box nav button {
+    padding: 0;
+    font-size: clamp(13px, 3.75vw, 15px);
+  }
+  .gridiron .bay-box nav button:first-child {
+    flex-grow: 1.24;
+  }
+  .bay-event {
+    padding: 0.59em 0.63em;
+    gap: 0.54em;
+  }
+  .bay-event > svg {
+    width: 1.74em;
+    height: 1.74em;
+  }
+  .bay-running {
+    font-size: 1.43em;
+  }
+  .bay-event > div > b {
+    font-size: 1.19em;
+  }
+  .bay-event small {
+    font-size: 13px;
+  }
+}
+@media (max-width: 410px) {
+  .bay-event > svg {
+    display: none;
+  }
+  .bay-event {
+    gap: 0.4em;
+  }
+  .bay-event small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .bay-event {
+    padding: 0.47em 0.43em;
+  }
+  .bay-event > div > b {
+    font-size: 1.13em;
+  }
+  .bay-running {
+    font-size: 1.24em;
+  }
+}

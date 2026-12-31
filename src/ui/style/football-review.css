@@ -1,0 +1,236 @@
+.bay-replay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#061a39a8, transparent 14%, transparent 75%, #001227ab);
+}
+.bay-replay-tag,
+.bay-highlight {
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  position: absolute;
+  left: var(--edge);
+  box-shadow: var(--seam);
+}
+.bay-replay-tag {
+  top: var(--roof);
+  border-radius: 11px;
+  background: #ffdc42;
+  color: #041c38;
+  padding: 0.29em 0.72em 0.29em 0.49em;
+  font: 400 clamp(17px, 1.8vw, 28px)/1 var(--loud);
+  text-transform: uppercase;
+  gap: 0.29em;
+  letter-spacing: 0.04em;
+}
+.bay-highlight {
+  bottom: calc(var(--floor) + 12px);
+  padding: 0.69em 1.56em 0.66em 0.93em;
+  background: linear-gradient(115deg, var(--house), var(--low) 34%, #06172ef5 100%);
+  border-radius: 15px;
+  border-left: 5px solid var(--edge-team);
+}
+.bay-highlight small {
+  font: 700 0.86em/1 var(--font);
+  color: #dbf5ff;
+}
+.bay-highlight h2 {
+  font: 400 clamp(24px, 2.26vw, 46px)/1.1 var(--loud);
+}
+.bay-highlight svg {
+  width: 2.8em;
+  height: 2.8em;
+}
+.bay-replay .bay-btn {
+  position: absolute;
+  bottom: calc(var(--floor) + 12px);
+  right: var(--edge);
+  pointer-events: auto;
+  min-height: 44px;
+  background: #061b39ed;
+}
+.bay-timeline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #021429a6;
+}
+.bay-timeline i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--edge-team) 80%, #fff);
+  transform-origin: 0 0;
+}
+@media (max-width: 590px), (max-height: 480px) {
+  .bay-replay .bay-btn kbd {
+    display: none;
+  }
+  .bay-replay .bay-btn {
+    font-size: 15px;
+    padding: 0 0.59em;
+  }
+  .bay-highlight {
+    padding: 0.55em 0.73em;
+    gap: 0.45em;
+  }
+  .bay-highlight small {
+    font-size: 12px;
+  }
+  .bay-highlight svg {
+    width: 1.98em;
+    height: 1.98em;
+  }
+  .bay-highlight h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 385px) {
+  .bay-highlight svg {
+    display: none;
+  }
+  .bay-highlight h2 {
+    font-size: 19px;
+  }
+}
+.gridiron .bay-switch {
+  color: #c6f2ff;
+  min-height: clamp(51px, 4.1vw, 70px);
+  gap: 0.48em;
+  font: 400 1.16em var(--loud);
+  padding: 0.53em 0.85em;
+  background: #0b3053ee;
+  box-shadow: var(--seam);
+  border-radius: 16px;
+  touch-action: none;
+}
+.bay-pad:has(.bay-switch:not([hidden])) .bay-coach {
+  left: 44%;
+  max-width: 23%;
+}
+.touch .gridiron .bay-pad .bay-switch {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  min-height: 44px;
+  font: 700 15px var(--font);
+}
+@media (max-width: 1140px) {
+  .gridiron .bay-switch kbd {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .gridiron .bay-pad:has(.bay-switch:not([hidden])) .bay-coach {
+    left: 43%;
+    max-width: 27%;
+  }
+  .gridiron .bay-pad .bay-switch {
+    min-height: 42px;
+    font-size: 16px;
+    padding: 0.53em;
+  }
+}
+@media (max-width: 590px) {
+  .gridiron .bay-pad:has(.bay-switch:not([hidden])) .bay-coach {
+    left: 61%;
+    max-width: 68%;
+  }
+}
+@media (max-width: 760px) {
+  .gridiron:not(.touch) .bay-pad .bay-switch {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+  }
+}
+/* Until the first touch a phone has the keyboard layout. The keys to move with make way for the buttons. */
+@media (max-width: 430px) {
+  body:not(.touch) .gridiron .bay-walk {
+    display: none;
+  }
+}
+.gridiron .bay-watch {
+  position: absolute;
+  z-index: 4;
+  right: calc(var(--edge) + clamp(115px, 9.68vw, 166px));
+  top: var(--roof);
+  min-height: 45px;
+  background: var(--bay);
+  color: #fff;
+  box-shadow: var(--seam);
+}
+.bay-watch svg {
+  color: var(--lit);
+}
+@media (max-width: 1150px) {
+  .gridiron .bay-watch {
+    top: calc(var(--roof) + 58px);
+    right: var(--edge);
+    font-size: 15px;
+    min-height: 41px;
+  }
+  .gridiron .bay-watch kbd {
+    display: none;
+  }
+}
+@media (max-width: 570px), (max-height: 490px) {
+  .gridiron .bay-watch {
+    top: calc(var(--roof) + 50px);
+    min-height: 38px;
+    padding: 0 0.65em;
+    gap: 0.38em;
+    font-size: 14px;
+  }
+  .gridiron .bay-watch svg {
+    width: 18px;
+  }
+}
+@media (max-height: 400px) {
+  .gridiron .bay-watch {
+    top: calc(var(--roof) + 42px);
+  }
+}
+
+/* Each segment is a touch target, including the current play to start it over. */
+.bay-timeline.bay-chapters {
+  display: flex;
+  gap: 5px;
+  pointer-events: auto;
+  padding: 0 var(--edge) max(8px, env(safe-area-inset-bottom));
+  background: transparent;
+  height: calc(36px + max(8px, env(safe-area-inset-bottom)));
+}
+.bay-replay:has(.bay-chapters) :is(.bay-highlight, .bay-btn) {
+  bottom: calc(var(--floor) + 32px);
+}
+.gridiron .bay-chapters button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  background: none;
+}
+.bay-chapters button span {
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  height: 7px;
+  background: #021429af;
+  box-shadow: 0 0 0 1px #d9f7ff66;
+}
+.bay-chapters button span i {
+  display: block;
+  background: var(--lit);
+}
+.bay-chapters .bay-watched span {
+  background: #ffe25fbc;
+}
+.bay-chapters button:is(:hover, :focus-visible) span {
+  box-shadow: 0 0 0 2px white;
+}

@@ -1,0 +1,348 @@
+/* ---- a battle seen from above, with fingers: the skills lie in a ring around the attack */
+.over {
+  display: none;
+  pointer-events: none;
+}
+.above .over {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+}
+.over canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.above .cross {
+  display: none;
+}
+.touch.above .battle .me {
+  left: calc(max(16px, env(safe-area-inset-left)) + 144px);
+  right: calc(max(16px, env(safe-area-inset-right)) + 268px);
+}
+.touch.above .vitals {
+  width: min(100%, 340px);
+}
+.touch.above .skills {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 96px;
+  height: 96px;
+}
+.touch.above .skill {
+  --far: 176px;
+  position: absolute;
+  left: calc(50% - 30px + cos(var(--a)) * var(--far));
+  top: calc(50% - 30px - sin(var(--a)) * var(--far));
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.above .skill:nth-child(1) {
+  --a: 174deg;
+}
+.above .skill:nth-child(2) {
+  --a: 148deg;
+}
+.above .skill:nth-child(3) {
+  --a: 122deg;
+}
+.above .skill:nth-child(4) {
+  --a: 96deg;
+}
+.touch.above .skill small {
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  bottom: 11px;
+}
+.touch.above .skill .icon {
+  margin-bottom: 17px;
+}
+.touch.above .skill .icon svg {
+  width: 21px;
+  height: 21px;
+}
+.touch.above .pads.war .chips {
+  right: calc(var(--r) + 262px);
+}
+@media (max-aspect-ratio: 1/1) {
+  .above .skill:nth-child(1) {
+    --a: 152deg;
+  }
+  .above .skill:nth-child(2) {
+    --a: 131deg;
+  }
+  .above .skill:nth-child(3) {
+    --a: 110deg;
+  }
+  .above .skill:nth-child(4) {
+    --a: 89deg;
+  }
+  .touch.above .pads.war .chips {
+    right: 10px;
+    justify-content: center;
+  }
+}
+/* Your hero is in the middle, so words keep off it. */
+.above .pads.war .tip:nth-child(2) {
+  top: auto;
+  left: calc(50% - 60px);
+  max-width: calc(100% - var(--r) - var(--l) - 410px);
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+  bottom: calc(var(--b) + 74px);
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 699px) {
+  .touch.above .battle .me {
+    left: 0;
+    right: 0;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .touch.above:has(.hold:not([hidden])).live .toast {
+    top: 100px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 350px) {
+  .touch.above .skill {
+    --far: 158px;
+    width: 52px;
+    height: 52px;
+  }
+  .above .skill:nth-child(4) {
+    --a: 100deg;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .touch.above .pads.war .chips {
+    left: auto;
+    right: calc(var(--r) + 290px);
+    flex-flow: column;
+    align-items: flex-end;
+  }
+}
+
+/* The aiming hint shares the spot for optional actions. Don't draw it over a real button. */
+.above .war:has(.chips:not(:empty)) .tip:nth-child(2) {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 699px) {
+  .above .pads.war .tip:nth-child(2) {
+    bottom: calc(var(--b) + 340px);
+    left: 50%;
+    max-width: 92%;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 760px) and (max-width: 699px) {
+  .above .pads.war .tip:nth-child(2) {
+    top: calc(max(12px, env(safe-area-inset-top)) + 112px);
+    bottom: auto;
+    left: auto;
+    right: 14px;
+    transform: none;
+    font-size: 15px;
+    max-width: calc(100vw - 144px);
+  }
+}
+/* A flag marker may sit just under the clock. Keep messages between the two. */
+.touch.live.above:has(.mark:not([hidden]), .team strong:not(:empty)) .toast {
+  top: 65px;
+  min-height: 26px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+@media (max-height: 440px) and (min-aspect-ratio: 1/1), (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  .touch.above .battle .mark i {
+    height: 34px;
+    width: 34px;
+    box-shadow:
+      inset 0 0 0 3px var(--c),
+      0 3px 8px #0008;
+  }
+  .touch.above .battle .mark b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) and (min-aspect-ratio: 1/1) {
+  .touch.live.above:has(.mark:not([hidden]), .team strong:not(:empty)) .toast {
+    top: 53px;
+    min-height: 22px;
+    padding-block: 3px;
+  }
+}
+/* Against a horde there is room beside the list of players, over the hero and the fight. */
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .touch.touch.above.above.battling.live:not(:has(.team strong:not(:empty))) .toast {
+    top: 119px;
+    left: auto;
+    right: 10px;
+    transform: none;
+    max-width: calc(100vw - 175px);
+    padding: 6px 12px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) and (max-height: 700px) {
+  .touch.touch.above.above.battling.live:not(:has(.team strong:not(:empty))) .toast {
+    max-width: calc(100vw - 138px);
+  }
+}
+/* At the castle the bar of a big foe goes under those of the gate and the beacon, or beside the list where that is just below them. */
+.touch.above .hold:not([hidden]) ~ .boss {
+  top: 160px;
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  .touch.above .hold:not([hidden]) ~ .boss {
+    top: 132px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .touch.above .hold:not([hidden]) ~ .boss {
+    top: 166px;
+    left: auto;
+    right: 14px;
+    transform: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) and (max-height: 760px) {
+  .above:has(.hold:not([hidden]) ~ .boss:not([hidden])) .pads.war .tip:nth-child(2) {
+    display: none;
+  }
+}
+/* Held on its side the room is under the clock. A message finds its own way under the bars that are there. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .touch.touch.above.above.battling.live:not(:has(.team strong:not(:empty))) .toast {
+    top: 78px;
+    max-width: 47vw;
+  }
+  /* With a third bar over it, it would come down to the skills, so it keeps to the left of them. */
+  .touch.touch.above.above.battling.live:has(.hold:not([hidden]) ~ .boss:not([hidden])) .toast {
+    left: auto;
+    right: calc(max(16px, env(safe-area-inset-right)) + 237px);
+    transform: none;
+    max-width: 42vw;
+  }
+}
+/* Keep the space straight ahead of the player open, even with two rows of actions. */
+@media (max-height: 420px) and (min-aspect-ratio: 1/1) {
+  .touch.above .pads.war .chips,
+  .above .pads.war .tip:nth-child(2) {
+    left: calc(var(--l) + 132px);
+    right: max(calc(50% + 24px), calc(var(--r) + 252px));
+    max-width: none;
+    font-size: 14px;
+    transform: none;
+  }
+  .above .pads.war .tip:nth-child(2) {
+    max-width: 208px;
+  }
+  .touch.above .pads.war .pad.chip {
+    max-width: 100%;
+    justify-content: center;
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+}
+
+/* On narrow phones, keep the fourth ability inside the right edge. */
+@media (max-width: 379px) and (max-aspect-ratio: 1/1) {
+  .above .skill:nth-child(1) {
+    --a: 142deg;
+  }
+  .above .skill:nth-child(2) {
+    --a: 121.5deg;
+  }
+  .above .skill:nth-child(3) {
+    --a: 101deg;
+  }
+  .above .skill:nth-child(4) {
+    --a: 80.5deg;
+  }
+  .touch.above .vitals {
+    width: min(94%, 340px);
+  }
+}
+
+/* At this height a full-width health bar would run through the hero. Put it over the stick instead. */
+@media (max-height: 760px) and (max-aspect-ratio: 1/1) and (max-width: 699px) {
+  .touch.above .battle .me {
+    left: 10px;
+    right: auto;
+    width: clamp(104px, calc(100vw - 220px), 156px);
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 197px);
+    gap: 4px;
+  }
+  .touch.above .vitals {
+    width: 100%;
+  }
+  .touch.above .vitals b {
+    padding-inline: 6px;
+    font-size: 16px;
+  }
+  .touch.above .pads.war .chips {
+    left: clamp(130px, 44%, 180px);
+    right: 12px;
+    top: calc(max(12px, env(safe-area-inset-top)) + 109px);
+    bottom: auto;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .touch.above .pads.war .pad.chip {
+    justify-content: center;
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+}
+
+/* Show the revive countdown just above the thumb, in place of the first Move tip. */
+.touch.above:has(.lift:not([hidden])) .war .tip:first-child {
+  display: none;
+}
+.touch.above .battle .lift {
+  top: auto;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 134px);
+  transform: none;
+  grid-template-columns: auto 1fr;
+  gap: 7px;
+  align-items: center;
+  width: clamp(105px, calc(100vw - 220px), 139px);
+  padding: 5px 6px;
+  border-radius: 13px;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  font: 400 13px/1.1 var(--loud);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.touch.above .lift span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.touch.above .lift i {
+  width: 34px;
+  height: 34px;
+}
+.touch.above .lift i::before {
+  inset: 4px;
+}
+.touch.above .lift b {
+  font-size: 13px;
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch.above .battle .lift {
+    zoom: 1.3;
+  }
+}
+/* A skill that waits to be told where. */
+[data-placing='0'] .skills .skill:nth-child(2),
+[data-placing='1'] .skills .skill:nth-child(3),
+[data-placing='2'] .skills .skill:nth-child(4) {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+}

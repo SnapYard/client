@@ -1,0 +1,200 @@
+/* Regulation. Keep the center of the pitch clear between the score and the play call. */
+.gridiron .bay-format {
+  flex: none;
+  color: #ffed98;
+  min-width: 8em;
+}
+.gridiron .bay-room footer .bay-format {
+  width: auto;
+  white-space: nowrap;
+}
+.gridiron .bay-format span:not(.glyph) {
+  display: inline;
+}
+.gridiron .bay-modes .bay-tab.bay-kicks {
+  min-width: max-content;
+  flex: none;
+  padding-inline: 0.64em;
+  font-variant-numeric: tabular-nums;
+}
+.bay-format .glyph:last-child {
+  width: 0.76em;
+}
+.bay-score-team {
+  position: relative;
+}
+.bay-timed .bay-score-team {
+  padding-bottom: 0.72em;
+}
+.bay-stops {
+  position: absolute;
+  display: flex;
+  gap: 3px;
+  bottom: 0.22em;
+  left: 12%;
+  right: 12%;
+}
+.bay-stops i {
+  height: 3px;
+  border-radius: 2px;
+  flex: 1;
+  background: #070d2488;
+}
+.bay-stops .ready {
+  background: white;
+}
+.bay-timed .bay-down {
+  min-width: 6.2em;
+  padding-inline: 0.62em;
+}
+.bay-period {
+  display: grid;
+  justify-items: center;
+  gap: 0.12em;
+  font-size: 0.87em;
+  min-width: 4.52em;
+  border-left: 1px solid #a8cee543;
+  color: #a8cee5;
+}
+.bay-period time {
+  color: white;
+  font-size: 1.13em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+.bay-period time.urgent {
+  color: #ffada2;
+}
+.bay-period time.stopped {
+  color: var(--lit);
+}
+.bay-manage {
+  position: absolute;
+  top: calc(100% + 0.52em);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.bay-manage:empty {
+  display: none;
+}
+.bay-manage .bay-btn,
+.bay-notice {
+  font-size: 0.91em;
+  gap: 0.42em;
+  min-height: 42px;
+}
+.bay-manage .bay-btn {
+  background: #061b35eb;
+}
+.bay-manage .hurry {
+  color: var(--lit);
+}
+.bay-manage .timeout b {
+  color: #78f9ff;
+}
+.bay-notice {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(115deg, #06315c, #071b36f5);
+  color: #fff;
+  border-left: 5px solid var(--lit);
+  border-radius: 6px 12px 12px 6px;
+  box-shadow: var(--seam);
+  padding: 0.46em 0.99em;
+  white-space: nowrap;
+}
+.bay-kicks svg {
+  width: 1.13em;
+  height: 1.13em;
+}
+.gridiron .bay-kicks {
+  color: #ffdf64;
+  background: #1c405e;
+}
+.gridiron .bay-unit {
+  width: min(850px, 100% - 2 * var(--edge));
+  gap: 0.92em;
+}
+.bay-unit header h2 {
+  flex: 1;
+}
+.bay-breeze {
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #ceeeff;
+}
+.bay-strategies,
+.bay-task {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6em;
+}
+.bay-task {
+  align-items: center;
+  background: #193958;
+  border-radius: 12px;
+  min-height: 3.4em;
+  padding: 0.5em 1em;
+}
+.bay-task > svg,
+.bay-task > .glyph {
+  width: 1.9em;
+  height: 1.9em;
+  color: var(--lit);
+}
+.gridiron :is(.bay-strategy, .bay-lane) {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 4.2em;
+  background: linear-gradient(162deg, #214364, #122f4b);
+  color: white;
+  box-shadow: var(--seam);
+  border-radius: 13px;
+  padding: 0.5em;
+  text-align: left;
+  gap: 0.63em;
+}
+.gridiron :is(.bay-strategy, .bay-lane)[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2.5px var(--lit),
+    0 0 15px #ffe93124;
+  color: var(--lit);
+  background: linear-gradient(146deg, #39514e, #1e3845);
+}
+.gridiron .bay-strategy {
+  position: relative;
+}
+.gridiron .bay-strategy kbd {
+  position: absolute;
+  top: -0.39em;
+  right: 0.34em;
+  font-size: 0.77em;
+}
+@media (max-width: 920px), (pointer: coarse) {
+  .gridiron .bay-strategy kbd {
+    display: none;
+  }
+}
+.bay-strategy > span:not(.glyph) {
+  display: grid;
+  gap: 0.23em;
+}
+.bay-strategy > span > small {
+  color: #c8e1f4;
+  font-size: 0.75em;
+}
+.bay-strategy > svg,
+.bay-strategy > .glyph,
+.bay-lane > svg {
+  color: var(--edge-team);
+  height: 1.46em;
+  width: 1.46em;
+}
+.bay-lane[data-code='Lane0'] svg {
+  transform: rotate(45deg);
+}
+.bay-lane[data-code='Lane2'] svg {
+  transform: rotate(-45deg);
+}

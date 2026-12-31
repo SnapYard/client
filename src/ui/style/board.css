@@ -1,0 +1,500 @@
+/* ---- building for a match with fingers: the plot has the screen, with the pieces under a thumb */
+.board {
+  display: none;
+}
+.boarding .board {
+  --edge: 10px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 'head' auto 'plot' minmax(0, 1fr) 'under' 40px 'does' auto / minmax(0, 1fr);
+  gap: 8px;
+  padding: calc(max(10px, env(safe-area-inset-top)) + 58px) max(var(--edge), env(safe-area-inset-right))
+    calc(max(10px, env(safe-area-inset-bottom)) + 92px) max(var(--edge), env(safe-area-inset-left));
+}
+.board > * {
+  pointer-events: none;
+}
+.board button {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.board .plot {
+  grid-area: plot;
+  pointer-events: auto;
+  touch-action: none;
+}
+.board .head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.board .sides {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+}
+.board .sides button {
+  min-width: 66px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: #fff;
+  font: 400 17px/1 var(--loud);
+}
+.board .sides [aria-pressed='true'] {
+  color: var(--ink-blue);
+  background: var(--gold);
+}
+.board .ready {
+  --s: 25px;
+  min-width: 92px;
+}
+.board .does {
+  grid-area: does;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.board .tool {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  height: 54px;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+  font: 400 13px/1 var(--loud);
+  white-space: nowrap;
+}
+.board .tool:active {
+  transform: translateY(2px);
+  background: var(--control);
+}
+.board .remove[aria-pressed='true'] {
+  background: #932a39;
+  box-shadow:
+    inset 0 0 0 2px #ffb0a3,
+    0 3px 8px #04132850;
+}
+.board .tool svg {
+  color: #acd9ff;
+}
+.board .remove svg {
+  color: #ffa794;
+}
+.board .remove[aria-pressed='true'] svg {
+  color: white;
+}
+.board .under {
+  grid-area: under;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.board .tell {
+  margin: 0;
+  padding: 6px 13px 7px;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--gold);
+  box-shadow: 0 3px 7px #04132840;
+  font: 400 16px/1.15 var(--loud);
+}
+/* Why a piece cannot go there takes the place of the hint, so that it lies over nothing. */
+.board .tell.refused {
+  color: #fff;
+  background: #751e32f5;
+  box-shadow:
+    inset 0 0 0 1px #ff9d9c9c,
+    0 3px 7px #04132840;
+}
+.board .all {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 10px;
+  color: #fff;
+  background: #932a39;
+  box-shadow: inset 0 0 0 1px #ffa794;
+  font: 400 15px/1 var(--loud);
+}
+.board [hidden] {
+  display: none;
+}
+.board.busy > :not(.plot) {
+  visibility: hidden;
+}
+/* What else is on the screen makes way. */
+.boarding .cross,
+.boarding .build,
+.boarding .chart {
+  display: none !important;
+}
+.touch.live.boarding.boarding .bar {
+  z-index: 1;
+  top: auto;
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: auto;
+  max-width: none;
+}
+.touch.boarding .slot {
+  width: 60px;
+  height: 60px;
+}
+.touch.boarding.ready .bar {
+  visibility: hidden !important;
+}
+.touch.live.boarding.boarding .toast {
+  top: calc(max(10px, env(safe-area-inset-top)) + 124px);
+}
+.boarding .why {
+  z-index: 1;
+}
+/* Choosing among all the pieces takes the screen in turn. */
+.boarding.finding .board,
+.boarding.finding .bar,
+.boarding.finding .clock,
+.boarding.finding .purse {
+  visibility: hidden !important;
+}
+/* On its side: pieces down the left, the rest down the right, and the plot as tall as the screen. */
+@media (min-aspect-ratio: 1/1) {
+  .boarding .board {
+    grid-template: 'plot head' auto 'plot does' minmax(0, 1fr) / minmax(0, 1fr) 190px;
+    padding: 10px max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+      calc(max(12px, env(safe-area-inset-left)) + 206px);
+  }
+  .board .head {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 58px;
+  }
+  .board .sides button {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+  .board .does {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: 1fr 1fr;
+    align-content: end;
+  }
+  .board .does .remove {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .board .does:has(.forts:not([hidden])) .remove {
+    grid-column: auto;
+  }
+  .touch.live.boarding.boarding .toast {
+    top: max(10px, env(safe-area-inset-top));
+  }
+  .board .under {
+    position: absolute;
+    left: calc(max(12px, env(safe-area-inset-left)) + 206px);
+    right: calc(max(16px, env(safe-area-inset-right)) + 198px);
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .touch.live.boarding.boarding .bar {
+    top: max(10px, env(safe-area-inset-top));
+    right: auto;
+    display: grid;
+    align-content: start;
+    grid-template-columns: 60px;
+    overflow: hidden auto;
+    touch-action: pan-y;
+  }
+  .touch.boarding .more {
+    top: 0;
+    left: auto;
+    width: 60px;
+  }
+  .touch.boarding .purse {
+    left: calc(max(12px, env(safe-area-inset-left)) + 92px);
+    top: 74px;
+  }
+  .touch.boarding .clock {
+    left: calc((max(12px, env(safe-area-inset-left)) + 90px) / var(--z, 1));
+    right: auto;
+    min-width: 0;
+    transform: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .board .sides button {
+    min-width: 54px;
+    padding-inline: 8px;
+  }
+  .touch.boarding .clock {
+    right: calc((max(16px, env(safe-area-inset-right)) + 58px) / var(--z));
+    min-width: 0;
+    max-width: calc((100vw - 202px) / var(--z));
+  }
+  .touch.boarding .purse {
+    --z: 0.85;
+    zoom: 0.85;
+    padding: 6px 10px;
+    column-gap: 6px;
+  }
+}
+/* The smallest phones on their side */
+@media (min-aspect-ratio: 1/1) and (max-height: 385px) {
+  .board .head {
+    margin-top: 52px;
+    gap: 6px;
+  }
+  .board .sides button {
+    height: 32px;
+  }
+  .board .ready {
+    --s: 20px;
+  }
+  .board .tool {
+    height: 42px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  .boarding .board {
+    grid-template-columns: minmax(0, 1fr) 148px;
+    padding-left: calc(max(12px, env(safe-area-inset-left)) + 156px);
+  }
+  .board .under {
+    left: calc(max(12px, env(safe-area-inset-left)) + 90px);
+    right: calc(max(16px, env(safe-area-inset-right)) + 156px);
+  }
+  .board .sides button {
+    font-size: 14px;
+  }
+  .board .tool {
+    font-size: 12px;
+  }
+}
+/* Tablets */
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch.live.boarding.boarding .bar {
+    zoom: 1;
+  }
+  .touch.boarding .slot {
+    width: 84px;
+    height: 84px;
+  }
+  .board .tool {
+    height: 72px;
+    font-size: 17px;
+  }
+  .board .sides button {
+    height: 52px;
+    font-size: 21px;
+  }
+  .board .ready {
+    --s: 32px;
+  }
+  .board .tell,
+  .board .all {
+    font-size: 20px;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) and (max-aspect-ratio: 1/1) {
+  .boarding .board {
+    padding-top: calc(max(10px, env(safe-area-inset-top)) + 84px);
+    padding-bottom: calc(max(10px, env(safe-area-inset-bottom)) + 122px);
+  }
+  .touch.live.boarding.boarding .toast {
+    top: 170px;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
+  .boarding .board {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    padding-left: calc(max(12px, env(safe-area-inset-left)) + 124px);
+    padding-top: 100px;
+  }
+  .board .head {
+    margin-top: 0;
+  }
+  .touch.live.boarding.boarding .bar {
+    grid-template-columns: 84px;
+  }
+  .touch.boarding .more {
+    width: 84px;
+  }
+  .touch.boarding .clock {
+    left: calc(max(12px, env(safe-area-inset-left)) + 124px);
+  }
+  .touch.boarding .purse {
+    left: calc(max(12px, env(safe-area-inset-left)) + 340px);
+    top: 14px;
+  }
+  .touch.live.boarding.boarding .toast {
+    top: 108px;
+  }
+  .board .under {
+    left: 136px;
+    right: 254px;
+  }
+}
+
+/* ---- the workbench on an island of your own: five sides to look from, and Done */
+.board .copy[aria-pressed='true'],
+.board .channel[aria-pressed='true'] {
+  color: var(--ink-blue);
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #fff;
+}
+.board .jacked {
+  display: flex;
+  gap: 10px;
+}
+.board .do {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 24px;
+  color: var(--ink-blue);
+  background: var(--gold);
+  box-shadow: 0 3px 8px #04132850;
+  font: 400 16px/1 var(--loud);
+  white-space: nowrap;
+}
+.board .do.quiet {
+  color: #fff;
+  background: var(--hud);
+  box-shadow: var(--hud-shadow);
+}
+.benching .board .sides {
+  flex: 1;
+}
+.benching .board .ready {
+  background: var(--gold);
+  color: var(--ink-blue);
+  height: max(48px, calc(2 * var(--s)));
+  border-radius: 36px;
+  box-shadow:
+    0 3px 8px #04132850,
+    inset 0 1px #ffffff52;
+  font: 400 calc(0.8 * var(--s))/1 var(--loud);
+}
+.benching .board .ready:active {
+  transform: scale(0.96);
+}
+.benching .out {
+  color: #fff;
+  background: #0a1d38;
+  box-shadow: var(--hud-shadow);
+}
+.benching .board .sides button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 4px;
+}
+/* On its side, keep Done beside the menu and put the four side views in pairs. */
+@media (min-aspect-ratio: 1/1) {
+  .benching .board .head {
+    margin-top: 0;
+  }
+  .benching .board .ready {
+    order: -1;
+    margin-right: 60px;
+  }
+  .benching .board .sides {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr 1fr;
+    gap: 2px;
+    padding: 4px;
+    flex: none;
+  }
+  .benching .board .sides button:first-child {
+    grid-row: span 2;
+    height: auto;
+  }
+  .benching .board .sides button {
+    height: clamp(30px, 9dvh, 44px);
+    padding: 0;
+    font-size: 15px;
+  }
+  .benching .board .tool {
+    height: 46px;
+  }
+  .benching .board .does .remove {
+    grid-column: auto;
+    order: 0;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 350px) {
+  .benching .board .tool {
+    height: 42px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  .benching .board .sides button {
+    font-size: 14px;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
+  .benching .board .head {
+    margin-top: 0;
+  }
+  .benching .boarding .board,
+  .boarding.benching .board {
+    padding-top: 14px;
+  }
+  .benching .board .ready {
+    margin-right: 76px;
+  }
+  .benching .board .sides button {
+    font-size: 15px;
+  }
+  .benching .board .tool {
+    height: 66px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .benching .board .sides button {
+    font-size: 15px;
+  }
+  .benching .board .tool {
+    font-size: 11.5px;
+  }
+}
+/* On foot there is nothing to hold a piece for. */
+.touch.live:not(.boarding) .bar {
+  display: none;
+}
+
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  .touch.live.boarding.boarding .toast {
+    left: calc(50% - 40px);
+    max-width: 46vw;
+  }
+}
+/* The hint above, what to do with the car below. */
+.benching .board .under {
+  align-self: end;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  .benching .board .jacked {
+    gap: 6px;
+  }
+  .benching .board .do {
+    height: 36px;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+  .benching .board .tell {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "gull-rock",
+  "name": "Gull Rock",
+  "world": "island",
+  "at": [-560, -420],
+  "land": {
+    "base": 2.4,
+    "rough": { "scale": 0.06, "seed": 11, "octaves": 3, "height": 1.4 },
+    "fine": { "scale": 0.11, "seed": 5, "octaves": 2, "height": 0.4 },
+    "coast": { "radius": 46, "beach": 14 },
+    "forms": [
+      { "shape": "hill", "name": "knoll", "x": -10, "z": 6, "rx": 16, "rz": 14, "height": 8 },
+      { "shape": "flat", "name": "green", "x": 26, "z": 0, "rx": 10, "rz": 8, "blend": 4, "plates": 10 },
+      { "shape": "flat", "name": "ledge", "x": -10, "z": 6, "rx": 3, "rz": 3, "blend": 2, "plates": 60 }
+    ]
+  },
+  "surfaces": { "shelf": "#2a8f9a", "sand": "#e6d49a", "grass": "#6fae4a", "rock": "#7d7f8c", "lawn": "#8fc75a" },
+  "ground": [
+    { "ground": "lawn", "in": "green" },
+    { "ground": "rock", "in": "ledge", "over": 0.6 },
+    { "ground": "shelf", "height": { "below": -0.1 } },
+    { "ground": "sand", "height": { "below": 1.2 } },
+    { "ground": "rock", "height": { "above": 6 } },
+    { "ground": "grass" }
+  ],
+  "pier": { "at": [51.8, 0], "out": 1, "name": "Gull Pier", "deck": 10 },
+  "sites": [{ "kind": "windsock", "x": 21, "z": -5.6 }],
+  "scatter": {
+    "tries": 200,
+    "height": { "above": 0.6, "below": 6 },
+    "clear": [[26, 0, 12, 10]],
+    "plants": [{ "on": ["grass"], "plant": { "coconut": 0.3, "ginger": 0.3 } }]
+  },
+  "builds": [
+    {
+      "x": 21,
+      "z": 4.2,
+      "plates": 10,
+      "pieces": [
+        ["plate-4x6", "Brown", 0, 0, 0],
+        ["brick-4x4", "Teal", 0, 1, 0]
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "id": "feather",
+      "at": [-10, 8.8, 6],
+      "model": "cinderPrize",
+      "glow": "#ffffff",
+      "take": "Take the gull feather",
+      "guide": "Knoll",
+      "outfit": { "name": "Gull Keeper", "look": { "skin": "plain honey", "shirt": "sailor navy white" } }
+    },
+    {
+      "id": "skiff",
+      "at": [30, 1.8, 3.5],
+      "model": "boatPlans",
+      "glow": "#ffc128",
+      "faces": true,
+      "take": "Take skiff plans",
+      "guide": "Green",
+      "build": {
+        "name": "Gull Skiff",
+        "pieces": [
+          ["jack", "Yellow", 0, 0, 0],
+          ["boat-deck", "White", 0, 9, 0],
+          ["pontoon-2x14", "Teal", -3, 4, 0],
+          ["pontoon-2x14", "Teal", 3, 4, 0],
+          ["seat", "Navy", 0, 10, 0],
+          ["outboard", "Navy", 0, 10, 6]
+        ]
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "marlo",
+      "name": "Marlo",
+      "look": { "skin": "plain honey", "shirt": "sailor navy white", "trousers": "plain midnight navy" },
+      "walk": [
+        [30.1, -2.1],
+        [25.9, 2.1],
+        [22.4, -1.4]
+      ],
+      "greeting": "Mind the gulls."
+    },
+    {
+      "id": "wren",
+      "name": "Wren",
+      "look": { "skin": "plain amber", "shirt": "plain midnight black" },
+      "walk": [[24.5, -4.9]],
+      "greeting": "Fair winds!",
+      "quest": {
+        "title": "Round the rock",
+        "offer": "Sail once through the ring off the pier?",
+        "helping": "The ring is just past the pier.",
+        "finished": "Round you went!",
+        "ready": "That was neatly done.",
+        "rings": [[84, 0, 0, 1]],
+        "reward": { "name": "Rock Runner", "look": { "skin": "plain amber", "shirt": "sailor midnight white" } }
+      }
+    }
+  ],
+  "labels": [{ "text": "Knoll", "x": -10, "z": 20 }]
+}

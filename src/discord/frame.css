@@ -1,0 +1,31 @@
+/* Everybody in the voice channel is in the game already, so nothing here hands out links or lists other people's games. Discord sizes the frame. */
+.in-discord
+  :is(
+    .opens,
+    .act:is([data-press='KeyP'], [data-press='KeyC'], [data-press='KeyF']),
+    .tools [title^='Full screen'],
+    .tools [title^='Leave full screen']
+  ) {
+  display: none !important;
+}
+.aiming #view {
+  cursor: none;
+}
+.outside {
+  padding: 18px 22px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink-blue);
+  color: var(--white);
+  font: 500 17px/1.4 var(--font);
+}
+.outside::backdrop {
+  background: #02132daa;
+}
+.outside input {
+  display: block;
+  width: min(420px, 74vw);
+  margin: 10px 0 14px;
+  padding: 7px 10px;
+  user-select: all;
+}

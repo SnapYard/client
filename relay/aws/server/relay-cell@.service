@@ -1,0 +1,30 @@
+# One relay of several, behind relay-router.service, on the port in its name. Not in use yet: see "Cells: not live yet" in ../README.md.
+[Unit]
+Description=Snapyard relay cell on port %i
+After=network-online.target
+[Service]
+EnvironmentFile=/etc/snapyard/env
+EnvironmentFile=-/etc/snapyard/activity
+Environment=HOST=127.0.0.1 PORT=%i CELL=1 NODE_ENV=production REPORTS=%S/snapyard/reports
+StateDirectory=snapyard
+StateDirectoryMode=0700
+# A link to the release that this cell was started from: roll.sh makes it.
+WorkingDirectory=/opt/snapyard/cells/%i
+ExecStart=/usr/bin/node server.ts
+# A cell that has drained stops by itself, and stays stopped. One that fell over comes back.
+Restart=on-failure
+RestartSec=2
+# The same name as the router and the other cells have, so that they are one user and can share the folder of bug reports.
+User=snapyard-relay
+DynamicUser=yes
+MemoryMax=400M
+NoNewPrivileges=yes
+# The address where the server's own keys to its cloud account are handed out. Nothing here has a use for them.
+IPAddressDeny=169.254.169.254
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target

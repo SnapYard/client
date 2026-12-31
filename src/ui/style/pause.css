@@ -1,0 +1,158 @@
+/* The same three pages as the opening, over the last frame of this island. */
+.sheet.pausing {
+  overflow: hidden;
+}
+.pausing > :not(.menu-pages, .still),
+.sheet:not(.pausing) :is(.still, .pause-actions, .pause-heading) {
+  display: none;
+}
+.still,
+.still canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pausing .menu-pages {
+  max-width: calc(100vw - 2 * max(9px, env(safe-area-inset-left), env(safe-area-inset-right)));
+  max-height: min(
+    862px,
+    calc(100dvh - 2 * max(clamp(9px, 2.5vh, 20px), env(safe-area-inset-top), env(safe-area-inset-bottom)))
+  );
+}
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 540px) {
+  .pausing .menu-pages .how.for-touch {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .pausing .how .tell {
+    font-size: 16px;
+  }
+}
+.pausing .menu-pages::backdrop {
+  background: #04132c80;
+  backdrop-filter: blur(4px);
+}
+.pause-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 17px var(--inset) 0;
+}
+.pause-heading img {
+  width: 71px;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.sheet .pause-heading h2 {
+  font-size: 30px;
+}
+.pause-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  color: var(--fog);
+  margin-left: auto;
+}
+.pause-heading > span::before {
+  content: '';
+  height: 12px;
+  width: 4px;
+  border-inline: 4px solid var(--gold);
+}
+.pause-heading .online::before {
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--green);
+  border: none;
+}
+.pause-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 15px var(--inset);
+  border-top: 1px solid var(--hairline);
+  background: #0619379c;
+}
+.pause-actions .resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 40px;
+  padding: 0 24px;
+  min-height: 48px;
+  margin-left: auto;
+  font: 400 22px/1 var(--loud);
+  color: var(--ink-blue);
+  background: var(--gold);
+}
+.pause-actions .resume:hover {
+  background: #ffe276;
+}
+.menu-pages .pause-actions .stop {
+  margin: 0;
+  background: #592b40;
+  color: #ffdddf;
+}
+.menu-pages .pause-actions .stop:hover {
+  background: #85354a;
+}
+@media (max-height: 800px) {
+  .pause-actions {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 600px), (max-height: 540px) {
+  .pause-heading {
+    padding-top: 11px;
+    gap: 8px;
+  }
+  .sheet .pause-heading h2 {
+    font-size: 22px;
+  }
+  .pause-heading img {
+    width: 48px;
+  }
+  .pause-heading > span {
+    font-size: 14px;
+  }
+  .pause-actions {
+    padding: 10px;
+    gap: 6px;
+  }
+  .menu-pages .pause-actions button {
+    min-height: 42px;
+    font-size: 16px;
+    padding: 0 12px;
+    gap: 5px;
+  }
+  .pause-actions .wear span:not(.glyph) {
+    display: none;
+  }
+}
+@media (max-width: 415px) {
+  .menu-pages .pause-actions button {
+    font-size: 15px;
+    padding-inline: 10px;
+  }
+  .pause-actions:has(.stop:not([hidden])) .glyph,
+  .pause-heading img {
+    display: none;
+  }
+  .menu-pages .pause-actions .wear {
+    width: 42px;
+  }
+}
+@media (max-height: 460px) {
+  .pausing .pause-heading {
+    display: none;
+  }
+  .pausing .menu-pages header,
+  .pause-actions {
+    padding-block: 6px;
+  }
+}

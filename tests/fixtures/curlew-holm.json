@@ -1,0 +1,48 @@
+{
+  "id": "curlew-holm",
+  "name": "Curlew Holm",
+  "about": "A windy heath with an old watchtower on the hill and a jetty for your boats",
+  "search": "heath moor tower jetty boat pine small quiet",
+  "pier": { "at": [160, 40], "out": 1, "name": "Curlew Jetty", "deck": 11 },
+  "heights": {
+    "base": 3.4,
+    "noise": [{ "scale": 0.012, "seed": 905, "height": 4.5 }],
+    "mountains": { "seed": 911, "list": [{ "x": -86, "z": -84, "rx": 48, "rz": 44, "height": 20, "ridge": 14 }] },
+    "basins": [{ "x": 62, "z": 74, "rx": 22, "rz": 18, "depth": 9 }],
+    "coast": { "radius": 170, "vary": 36, "seed": 923 }
+  },
+  "road": [[0, 34], [40, 30], [78, 0], [66, -52], [16, -78], [-36, -48], [-72, 0], [-44, 40]],
+  "ground": [
+    { "ground": "sand", "height": { "below": 0.9 } },
+    { "ground": "rock", "slope": { "above": 0.6 } },
+    { "ground": "dirt", "road": { "below": 5.8 } },
+    { "ground": "grass" }
+  ],
+  "stepped": { "on": ["rock"] },
+  "plants": [
+    { "plant": { "pine": 0.006, "birch": 0.004 }, "on": ["grass"], "road": { "above": 7.4 } },
+    { "plant": { "bush": 0.01, "flower": 0.03 }, "from": 0.5, "on": ["grass"], "road": { "above": 7.4 } },
+    { "plant": { "boulder": 0.004 }, "on": ["rock"] }
+  ],
+  "waterside": { "reed": 0.012 },
+  "buildings": [
+    { "kind": "tower", "x": -86, "z": -84 },
+    { "kind": "cottage", "x": 40, "z": 62, "turn": 2 },
+    { "kind": "cottage", "x": 100, "z": 48, "turn": 1 }
+  ],
+  "landmarks": [{ "kind": "brazier", "x": 48, "y": 3.08, "z": 52 }],
+  "colors": {
+    "grass": ["#7c8a4a", "#86924f", "#8b7f5c"],
+    "sand": ["#d9caa2", "#cfbf95"],
+    "rock": ["#6f7478", "#7c8286"],
+    "snow": ["#f0f2f3", "#e6eaed"],
+    "yard": ["#9aa0a4", "#a3a9ac"],
+    "road": ["#43474b"],
+    "dirt": ["#83694a", "#775e40"],
+    "floor": "#0a2733"
+  },
+  "sky": { "map": "sky-dusk", "light": "#ffdcb0", "haze": 0.0016 },
+  "sound": { "wind": true },
+  "labels": [{ "text": "Old Watch", "x": -86, "z": -96 }],
+  "vehicles": { "car": "buggy", "flyer": "plane" }
+}

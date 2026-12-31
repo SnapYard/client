@@ -1,0 +1,197 @@
+@media (min-width: 1810px) {
+  .welcome::before {
+    left: calc(50% - 730px);
+    right: calc(50% - 1100px);
+  }
+  .welcome::after {
+    background:
+      linear-gradient(
+        to right,
+        #081a35 calc(50% - 676px),
+        #081a35ed calc(50% - 335px),
+        transparent calc(50% + 290px),
+        #081a35 calc(50% + 1080px)
+      ),
+      linear-gradient(0deg, #081a35, transparent 32%);
+  }
+}
+@media (max-width: 980px) {
+  .bound {
+    width: 91%;
+  }
+  #guide {
+    grid-template-columns: 228px minmax(0, 1fr);
+    gap: 34px;
+  }
+  .welcome p {
+    max-width: 43vw;
+  }
+  aside h2 {
+    font-size: 26px;
+  }
+  #steps button {
+    font-size: 18px;
+    gap: 10px;
+  }
+  .welcome::after {
+    background:
+      linear-gradient(0deg, #081a35 0%, transparent 40%),
+      linear-gradient(90deg, #081a35 10%, #081a35db 38%, transparent 80%);
+  }
+  .welcome::before {
+    left: 16%;
+    background-position: 48% center;
+  }
+  .selectors {
+    gap: 10px;
+  }
+  .brick {
+    font-size: 21px;
+  }
+}
+@media (max-width: 760px) {
+  #guide {
+    display: block;
+    min-height: 0;
+    padding: 18px 0 48px;
+  }
+  aside {
+    position: static;
+    margin-bottom: 24px;
+  }
+  aside h2,
+  #steps span {
+    display: none;
+  }
+  #steps {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  #steps button {
+    padding: 4px 0;
+    justify-content: center;
+  }
+  #steps button[aria-current='step'] {
+    background: transparent;
+  }
+  #steps b {
+    font-size: 20px;
+    width: 42px;
+    height: 42px;
+  }
+  .welcome::before {
+    left: 0;
+    top: 0;
+    bottom: auto;
+    height: clamp(215px, 59vw, 320px);
+    background-position: 68% 45%;
+  }
+  .welcome::after {
+    background: linear-gradient(
+      0deg,
+      #081a35 calc(100% - clamp(215px, 59vw, 320px)),
+      transparent calc(100% - min(34vw, 180px)),
+      #04173880 100%
+    );
+  }
+  .welcome nav {
+    padding-top: 15px;
+    margin-bottom: clamp(115px, 29vw, 170px);
+  }
+  .welcome {
+    padding-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(35px, 9.6vw, 54px);
+  }
+  .welcome p {
+    max-width: 540px;
+    font-size: 19px;
+  }
+  .return {
+    font-size: 15px;
+    padding: 10px 12px;
+    gap: 5px;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .actions .link {
+    font-size: 17px;
+  }
+  .brick {
+    --s: 28px;
+    font-size: 20px;
+    gap: 9px;
+  }
+  dialog {
+    padding: 20px;
+  }
+}
+@media (max-width: 520px) {
+  :root {
+    font-size: 18px;
+  }
+  #steps {
+    gap: 2px;
+  }
+  .selectors {
+    grid-template-columns: 1fr;
+  }
+  .example {
+    padding: 17px;
+    background-position: 61% 50%;
+  }
+  .example p {
+    max-width: 62%;
+    font-size: 17px;
+    min-height: 3.75em;
+  }
+  .prompt {
+    padding: 12px 15px 17px;
+  }
+  .prompt strong {
+    font-size: 18px;
+  }
+  .prompt button {
+    padding: 8px;
+    font-size: 16px;
+  }
+  .next-row {
+    gap: 6px;
+  }
+  #next {
+    font-size: 19px;
+    padding: 12px 16px;
+  }
+  .switcher button {
+    font-size: 17px;
+    padding: 10px 12px;
+  }
+  .actions {
+    gap: 13px;
+  }
+  .actions .link {
+    font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  .logo {
+    width: 145px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .brick {
+    --s: 24px;
+    padding-inline: 8px;
+    font-size: 18px;
+    gap: 6px;
+  }
+  .actions .link {
+    font-size: 15px;
+  }
+  .return {
+    font-size: 14px;
+  }
+}

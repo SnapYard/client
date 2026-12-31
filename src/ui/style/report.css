@@ -1,0 +1,105 @@
+/* ---- which build this is, and reporting what is wrong with it */
+.build {
+  position: absolute;
+  left: 8px;
+  bottom: 3px;
+  display: none;
+  color: #ffffffd0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 1px 3px #000c;
+  pointer-events: none;
+}
+.live .build {
+  display: block;
+}
+.legal .quiet {
+  min-height: 0;
+  margin: 0 0 6px 10px;
+  padding: 6px 12px;
+  font-size: 16px;
+}
+.report {
+  width: min(560px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 16px 20px 20px;
+  overflow: hidden auto;
+  color: #fff;
+  pointer-events: auto;
+}
+.report::backdrop {
+  background: #06204a99;
+}
+.report h2 {
+  margin: 0 0 12px;
+  font: 400 31px/1 var(--loud);
+}
+.report textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: var(--sunk);
+  font: 500 19px/1.35 var(--font);
+  resize: none;
+}
+.report .setting {
+  gap: 14px;
+}
+.report .setting[hidden] {
+  display: none;
+}
+.report img {
+  height: 78px;
+  max-width: 45%;
+  margin: 8px 0 8px auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.report p {
+  margin: 6px 2px 14px;
+  color: var(--pale);
+  font-size: 16px;
+  line-height: 1.3;
+}
+/* Above a phone's keyboard. */
+.typing .report {
+  margin-top: calc(var(--up) + 6px);
+  max-height: calc(var(--seen) - 12px);
+}
+@media (max-height: 500px) {
+  /* All on one line, to leave the menu its height. */
+  .legal br {
+    display: none;
+  }
+  .legal .quiet {
+    margin: 0 10px;
+    padding: 3px 10px;
+    font-size: 14px;
+  }
+  .report {
+    padding: 8px 14px 12px;
+  }
+  .report h2 {
+    margin-bottom: 6px;
+    font-size: 24px;
+  }
+  .report textarea {
+    height: 62px;
+  }
+  .report img {
+    height: 48px;
+    margin-block: 4px;
+  }
+  .report p {
+    margin: 2px 2px 8px;
+    font-size: 14px;
+  }
+}

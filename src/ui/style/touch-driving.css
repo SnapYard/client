@@ -1,0 +1,172 @@
+.touch .dash {
+  left: max(16px, env(safe-area-inset-left));
+  right: auto;
+  top: max(12px, env(safe-area-inset-top));
+  bottom: auto;
+  text-align: left;
+  pointer-events: none;
+}
+.touch .dash strong {
+  font-size: 32px;
+}
+.touch .rev {
+  width: 120px;
+  height: 8px;
+  margin: 5px 0 0;
+}
+.touch .flykeys {
+  padding: 13px 15px;
+  max-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)));
+  overflow: auto;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(380px, calc(100vw - 24px));
+  z-index: 3;
+  pointer-events: auto;
+}
+.touch .flykeys p {
+  min-height: 0;
+}
+.touch .flykeys .line {
+  grid-template-columns: 74px minmax(26px, auto) 1fr;
+  min-height: 38px;
+}
+.touch .flykeys .line::before {
+  content: attr(data-way);
+  font: 400 17px/1 var(--loud);
+}
+.touch .flykeys .close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  display: grid !important;
+  border-radius: 50%;
+  background: #234367;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  font: 600 26px/1 var(--font);
+}
+.touch .flykeys.choosing .digits {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.touch .flykeys h2 {
+  margin: 1px 0 11px;
+  font-size: 24px;
+}
+@media (max-height: 430px) {
+  .touch .flykeys .line {
+    min-height: 30px;
+    padding: 3px 8px;
+    font-size: 14px;
+  }
+  .touch .flykeys p {
+    font-size: 14px;
+  }
+  .touch .flykeys.choosing .digits {
+    gap: 4px;
+  }
+}
+.digits button {
+  height: 40px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--ink-blue);
+  font: 400 19px/1 var(--loud);
+}
+
+/* The paints in a garage, above the button that steps through them. */
+.touch .prompts.servicing {
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px);
+  padding: 7px 12px 9px;
+}
+.touch .prompts.servicing .bench {
+  padding: 0;
+  border: 0;
+}
+.touch .dash.flying {
+  padding: 6px 10px 4px;
+}
+.touch .dash.flying strong {
+  font-size: 30px;
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch .prompts.servicing {
+    bottom: 100px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .touch .prompts.servicing {
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 252px);
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch .flykeys {
+    --z: 1.25;
+    zoom: 1.25;
+  }
+}
+/* Driving, flying and riding: what you rarely want hangs under the round buttons, and the view is clear. */
+.touch .pads.aboard .chips {
+  left: auto;
+  right: var(--r);
+  top: calc(max(12px, env(safe-area-inset-top)) + 60px);
+  bottom: auto;
+  flex-flow: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch .pads.aboard .chips {
+    top: calc(max(12px, env(safe-area-inset-top)) + 66px);
+  }
+}
+/* On the lowest screens the third round button reaches up to where the second of them would hang, so they are side by side. */
+@media (max-height: 350px) {
+  .touch .pads.aboard:has(.around .pad:nth-child(3)) .chips {
+    flex-direction: row-reverse;
+  }
+}
+@media (max-width: 380px), (max-height: 350px) {
+  .pad.wheel {
+    width: 78px;
+    height: 78px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .wheels {
+    gap: 8px;
+  }
+  .pad.wheel {
+    width: 82px;
+    height: 88px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 380px) {
+  .pad.wheel {
+    width: 70px;
+  }
+}
+
+/* Riders keep a clear view of the first gate, its pointer and the course message. */
+.riding.aboard .tip:nth-child(2) {
+  top: auto;
+  bottom: calc(var(--b) + 136px);
+  max-width: calc(100% - var(--l) - var(--r));
+  width: max-content;
+  white-space: normal;
+  text-align: center;
+}
+@media (min-aspect-ratio: 1/1) {
+  .riding.aboard .tip:nth-child(2) {
+    left: var(--l);
+    bottom: var(--b);
+    transform: none;
+    max-width: calc(100% - var(--l) - var(--r) - 195px);
+  }
+}

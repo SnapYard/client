@@ -1,0 +1,4 @@
+interface:
+  display_name: "Snapyard Contributor"
+  short_description: "From a Snapyard idea to a tested pull request"
+  default_prompt: "Use $snapyard-contributor to guide me through my first Snapyard change, from setup to a pull request draft."

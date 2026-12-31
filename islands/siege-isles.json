@@ -1,0 +1,43 @@
+{
+  "id": "siege-isles",
+  "name": "Siege Isles",
+  "about": "Protect your golden frog and fire the catapult",
+  "search": "aim fortress smash boulder build defend",
+  "order": 3,
+  "heights": {
+    "base": 2,
+    "coast": { "radius": 80, "vary": 0, "seed": 1 },
+    "isles": [
+      { "x": 0, "z": 27.3, "r": 13, "height": 2.52 }, { "x": 27.3, "z": 0, "r": 13, "height": 2.52 }, { "x": 0, "z": -27.3, "r": 13, "height": 2.52 }, { "x": -27.3, "z": 0, "r": 13, "height": 2.52 },
+      { "x": 62, "z": 58, "r": 17, "height": 5.6 }, { "x": -70, "z": 52, "r": 13, "height": 7 }, { "x": -58, "z": -64, "r": 20, "height": 4.2 }, { "x": 66, "z": -60, "r": 12, "height": 8.4 },
+      { "x": 104, "z": 4, "r": 15, "height": 9.8 }, { "x": -112, "z": -8, "r": 16, "height": 7 }, { "x": 6, "z": -110, "r": 18, "height": 11.2 }, { "x": -8, "z": 114, "r": 16, "height": 5.6 }
+    ]
+  },
+  "road": [],
+  "ground": [
+    { "ground": "sand", "height": { "below": 1.1 } },
+    { "ground": "rock", "slope": { "above": 0.7 } },
+    { "ground": "grass" }
+  ],
+  "plants": [
+    { "plant": { "flower": 0.05, "bush": 0.004 }, "on": ["grass"], "height": { "below": 2.7 } },
+    { "plant": { "pine": 0.012, "oak": 0.008, "birch": 0.008 }, "on": ["grass"], "height": { "above": 2.8 } },
+    { "plant": { "bush": 0.02, "flower": 0.08 }, "from": 0.5, "on": ["grass"], "height": { "above": 2.8 } },
+    { "plant": { "boulder": 0.006 }, "on": ["rock"] }
+  ],
+  "colors": {
+    "grass": ["#69b03c", "#74ba45", "#5ea436", "#7fc24e"],
+    "sand": ["#eed79c", "#e8cd8c", "#f2dfae"],
+    "rock": ["#8f8a86", "#9c9691", "#827c78"],
+    "snow": ["#f0f2f3", "#e6eaed"],
+    "yard": ["#a9aeb2", "#b5babd"],
+    "road": ["#43474b"],
+    "dirt": ["#8a6a3c", "#7d5f35", "#957443"],
+    "floor": "#06303c"
+  },
+  "sky": { "map": "sky", "light": "#ffeed6", "haze": 0.0014 },
+  "sound": {},
+  "labels": [],
+  "vehicles": { "car": "roadster", "flyer": "plane" },
+  "match": { "game": "siege", "plots": [[0, 27.3], [27.3, 0], [0, -27.3], [-27.3, 0]], "half": 12, "tall": 8.4, "money": 480, "build": 180, "play": 240 }
+}

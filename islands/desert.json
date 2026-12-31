@@ -1,0 +1,111 @@
+{
+  "id": "desert",
+  "name": "Amber Reach",
+  "about": "Ride a giant hoopworm across the dunes",
+  "search": "desert sand oasis outpost race buggy skiff worms",
+  "order": 1,
+  "heights": {
+    "base": 3,
+    "noise": [{ "scale": 0.014, "seed": 91, "octaves": 3, "height": 1.6 }],
+    "dunes": { "seed": 71, "height": 5.2, "vary": 7, "length": 58, "bend": 74, "wind": [0.8, 0.6], "calm": 0.12 },
+    "loose": { "x": -33, "z": -27, "rx": 112, "rz": 82, "from": 1.02, "to": 1.5, "lift": 1.2 },
+    "mesas": {
+      "seed": 61,
+      "list": [
+        { "x": -196, "z": -150, "rx": 58, "rz": 48, "height": 40 },
+        { "x": -226, "z": 34, "rx": 26, "rz": 58, "height": 27 },
+        { "x": 26, "z": -196, "rx": 58, "rz": 30, "height": 31 },
+        { "x": 214, "z": -212, "rx": 44, "rz": 40, "height": 44 },
+        { "x": 152, "z": 126, "rx": 13, "rz": 11, "height": 25 },
+        { "x": -86, "z": 206, "rx": 20, "rz": 15, "height": 19 },
+        { "x": 236, "z": 24, "rx": 15, "rz": 26, "height": 28 },
+        { "x": -214, "z": 214, "rx": 34, "rz": 30, "height": 33 }
+      ]
+    },
+    "basins": [{ "x": -72, "z": -14, "rx": 13, "rz": 10, "depth": 6.4 }]
+  },
+  "road": [[0, 31], [44, 30], [72, 0], [58, -48], [16, -84], [-40, -104], [-98, -92], [-132, -44], [-138, 12], [-100, 52], [-52, 50], [-26, 36]],
+  "ground": [
+    { "ground": "rock", "mesa": { "above": 3.2 } },
+    {
+      "ground": "grass",
+      "near": { "x": -72, "z": -14, "stretch": 1.25, "below": 17, "wobble": 10 },
+      "height": { "above": 0.35 },
+      "wobble": { "scale": 0.12, "seed": 33, "octaves": 1 }
+    },
+    { "ground": "dirt", "road": { "below": 5.8 } },
+    { "ground": "dirt", "loose": { "below": 0.04 }, "noise": [{ "scale": 0.05, "seed": 37, "octaves": 3, "above": 0.1 }] },
+    { "ground": "sand" }
+  ],
+  "stepped": { "on": ["rock"] },
+  "soft": { "mesa": { "below": 0.05 }, "road": { "above": 22 }, "loose": { "above": 0.35 }, "edge": { "above": 22 } },
+  "plants": [
+    { "plant": { "palm": 0.075, "scrub": 0.105 }, "on": ["grass"] },
+    { "plant": { "crag": 0.0022 }, "on": ["rock"], "road": { "above": 7.2 } },
+    { "plant": { "crag": 0.012, "stone": 0.018 }, "on": ["sand", "dirt"], "road": { "above": 7.2 }, "mesa": { "above": 0.4 } },
+    {
+      "plant": { "cactus": 0.0022, "scrub": 0.0058, "stone": 0.0025, "crag": 0.0006 },
+      "near": { "x": 10, "z": 54, "above": 14.8 },
+      "on": ["sand", "dirt"],
+      "road": { "above": 7.2 },
+      "mesa": { "below": 0.4 },
+      "loose": { "below": 0.3 }
+    },
+    { "plant": { "bones": 0.00005, "stone": 0.00015 }, "on": ["sand", "dirt"], "road": { "above": 7.2 }, "mesa": { "below": 0.4 }, "loose": { "above": 0.3 } }
+  ],
+  "buildings": [
+    { "kind": "hall", "x": -31, "z": -17, "turn": 1 },
+    { "kind": "hall", "x": -20, "z": -33 },
+    { "kind": "hall", "x": -34, "z": 3, "turn": 1 },
+    { "kind": "hall", "x": 24, "z": -30 },
+    { "kind": "tower", "x": -30, "z": -29 },
+    { "kind": "tower", "x": 34, "z": -20, "turn": 1 },
+    { "kind": "tower", "x": -26, "z": 17 },
+    { "kind": "dew", "x": -9, "z": -34 },
+    { "kind": "dew", "x": 32, "z": -5 },
+    { "kind": "dew", "x": 12, "z": -40, "turn": 1 },
+    { "kind": "shade", "x": -24, "z": -5 },
+    { "kind": "shade", "x": -23, "z": 7 },
+    { "kind": "shade", "x": 14, "z": -29 }
+  ],
+  "landmarks": [
+    { "kind": "hoopLookout", "x": 8.75, "y": 2.66, "z": 56 },
+    { "kind": "hoopPennant", "x": 2.14, "y": 22.82, "z": 53.67, "turn": 3.14159, "scale": 1.27 },
+    { "kind": "hoopPennant", "x": 15.36, "y": 22.82, "z": 53.67, "scale": 1.27 },
+    { "kind": "hoopSign", "x": 1.03, "y": 2.52, "z": 18.3, "turn": 3.34 },
+    { "kind": "hoopPennant", "x": 7, "y": 2.52, "z": 18.9, "turn": -0.66, "scale": 0.68 },
+    { "kind": "hoopPennant", "x": 12, "y": 2.52, "z": 24.1, "turn": -0.37, "scale": 0.6 },
+    { "kind": "hoopPennant", "x": 10.24, "y": 2.52, "z": 39.91, "turn": 3.14, "scale": 0.74 },
+    { "kind": "hoopPennant", "x": 17.76, "y": 2.66, "z": 39.91, "scale": 0.74 }
+  ],
+  "gates": [0.09, 0.62],
+  "colors": {
+    "grass": ["#6f9a3a", "#7ea645", "#5f8a34"],
+    "sand": ["#d9a766", "#d3a05e", "#dfaf6f"],
+    "rock": ["#a8593a", "#b96a45", "#94492e", "#b06240"],
+    "snow": ["#f0f2f3", "#e6eaed"],
+    "yard": ["#c9b491", "#d2be9c"],
+    "road": ["#43474b"],
+    "dirt": ["#b98650", "#ad7a45", "#c29059"],
+    "floor": "#b98a55",
+    "beyond": "#d3a260",
+    "tarmac": "#7d5a3c"
+  },
+  "sky": { "map": "sky-desert", "light": "#ffdcae", "haze": 0.0021, "horizon": [1.55, 1.3, 1.02] },
+  "sound": { "songs": ["amber-dawn", "long-shadows", "riding-the-hoop", "blue-hour", "chant-of-the-sands"], "wind": true, "water": { "x": -72, "z": -14 } },
+  "labels": [{ "text": "Oasis", "x": -72, "z": 6 }, { "text": "Hoopworm Lookout", "x": 8.75, "z": 56 }],
+  "vehicles": { "car": "buggy", "flyer": "skiff", "pit": "outpost" },
+  "outfits": "desert",
+  "courses": [
+    {
+      "name": "Hoopworm Run",
+      "ride": "worm",
+      "gates": [
+        [130, 0, 102], [168, 0, 70], [144, 0, -8], [156, 0, -86], [204, 0, -80], [208, 0, -20], [188, 0, 40], [196, 0, 104],
+        [160, 0, 160], [104, 0, 172], [52, 0, 144], [2, 0, 168], [-52, 0, 146], [-54, 0, 105], [-10, 0, 100], [52, 0, 106]
+      ],
+      "board": { "x": -7.7, "z": -21.7 }
+    }
+  ],
+  "worms": [[-60, 118, -1.5707963267948966, 4], [180, 60, 3.141592653589793, 12], [170, -120, 0.2, 21]]
+}

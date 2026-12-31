@@ -1,0 +1,255 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "error"
+  },
+  "rules": {
+    "import/no-cycle": "error",
+    "eqeqeq": [
+      "error",
+      "always",
+      {
+        "null": "ignore"
+      }
+    ],
+    "no-var": "error",
+    "prefer-const": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        "disallowTypeAnnotations": false
+      }
+    ],
+    "unicorn/no-useless-spread": "off",
+    "unicorn/no-unnecessary-await": "off",
+    "unicorn/prefer-string-starts-ends-with": "off",
+    "max-lines": [
+      "error",
+      {
+        "max": 600
+      }
+    ]
+  },
+  "ignorePatterns": ["dist", "test-results", "shots", "public"],
+  "overrides": [
+    {
+      "files": ["src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^#places$",
+                "message": "Only src/core reads the files of islands. Ask src/core/island.ts, models.ts or destination-list.ts for them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(asset|audio|connect|contribute|discord|game|kept|kept-store|main|net|places|render|songs|ui)(\\.ts|/|$)",
+                "message": "The simulation runs without a page: src/core may only import from src/core."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/net/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(asset|audio|connect|contribute|discord|game|kept|kept-store|main|places|render|songs|ui)(\\.ts|/|$)",
+                "message": "src/net may only import from src/core and src/net."
+              },
+              {
+                "regex": "^#places$",
+                "message": "Only src/core reads the files of islands. Ask src/core/island.ts, models.ts or destination-list.ts for them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/render/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(audio|connect|contribute|discord|game|main|net|places|songs|ui)(\\.ts|/|$)",
+                "message": "src/render draws the simulation: it may only import from src/core and src/render, and load files with src/asset.ts and src/kept-store.ts."
+              },
+              {
+                "regex": "^#places$",
+                "message": "Only src/core reads the files of islands. Ask src/core/island.ts, models.ts or destination-list.ts for them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/ui/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(connect|contribute|game|main|places)(\\.ts|/|$)",
+                "message": "src/ui is handed what it needs by src/game. It may not import it, nor what starts a page or finds the files of islands."
+              },
+              {
+                "regex": "^#places$",
+                "message": "Only src/core reads the files of islands. Ask src/core/island.ts, models.ts or destination-list.ts for them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/audio/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(connect|contribute|discord|game|main|net|places|ui)(\\.ts|/|$)",
+                "message": "src/audio plays what it is told to: it may not import the game, its windows or the line between players."
+              },
+              {
+                "regex": "^#places$",
+                "message": "Only src/core reads the files of islands. Ask src/core/island.ts, models.ts or destination-list.ts for them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/game/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(connect|contribute|main|places)(\\.ts|/|$)",
+                "message": "src/game is started by src/main.ts, and may not import it, another page or what finds the files of islands."
+              },
+              {
+                "regex": "^#places$",
+                "message": "Only src/core reads the files of islands. Ask src/core/island.ts, models.ts or destination-list.ts for them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["relay/*.ts", "relay/dashboard/**", "relay/rooms/**", "relay/router/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(src|islands)\\b",
+                "message": "The relay never needs to understand the game."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["discord/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(\\.\\./)+(src|relay)\\b",
+                "message": "The bot is installed by itself: it may only read the names in islands/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/**", "relay/*.ts", "relay/dashboard/**", "relay/rooms/**", "relay/router/**", "discord/**"],
+      "rules": {
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 140
+          }
+        ]
+      }
+    },
+    {
+      "files": ["tests/**/*.mjs", "relay/**/*.mjs"],
+      "env": {
+        "browser": true,
+        "node": true,
+        "es2024": true
+      },
+      "globals": {
+        "game": "readonly",
+        "original": "readonly",
+        "bangs": "writable",
+        "car": "readonly",
+        "flightMix": "readonly",
+        "floor": "readonly",
+        "foe": "readonly",
+        "foes": "readonly",
+        "fx": "readonly",
+        "gains": "readonly",
+        "played": "readonly",
+        "players": "readonly",
+        "pods": "readonly",
+        "seat": "readonly",
+        "seen": "readonly",
+        "sway": "writable",
+        "w": "readonly",
+        "why": "readonly"
+      },
+      "rules": {
+        "no-undef": "error"
+      }
+    }
+  ]
+}

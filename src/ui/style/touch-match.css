@@ -1,0 +1,304 @@
+/* Battles: health at the bottom in the middle, the three skills in a row above the thumb. */
+.touch .battle .me {
+  left: 0;
+  right: 0;
+  width: auto;
+  transform: none;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  gap: 6px;
+}
+.touch .vitals {
+  width: clamp(150px, calc(100vw - 440px), 340px);
+}
+.touch .skills {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 188px);
+  gap: 9px;
+}
+.touch .skill {
+  width: 58px;
+  height: 58px;
+  touch-action: none;
+}
+.touch .skill:active {
+  transform: translateY(2px);
+}
+.touch .skill svg {
+  width: 26px;
+  height: 26px;
+}
+.touch .skill small {
+  font-size: 11px;
+  bottom: 4px;
+}
+.touch .battle .team,
+.touch .match .rivals {
+  --z: 0.66;
+  zoom: 0.66;
+}
+.touch .clock {
+  --z: 0.72;
+  zoom: 0.72;
+  top: 10px;
+}
+.touch .hold {
+  --z: 0.72;
+  zoom: 0.72;
+  top: 106px;
+}
+.touch .boss {
+  --z: 0.72;
+  zoom: 0.72;
+}
+.touch .coins {
+  font-size: 19px;
+}
+.touch .downed b {
+  font-size: 34px;
+}
+/* Under your hero, clear of the list of players and of any message. */
+.touch .downed {
+  top: 52%;
+  transform: translateX(-50%);
+  max-width: 80vw;
+  font-size: 17px;
+  text-wrap: balance;
+}
+.touch .pull {
+  bottom: 24px;
+  width: min(300px, 40vw);
+}
+.touch.live.matching .bar {
+  top: 76px;
+}
+.touch.matching.live .toast {
+  top: 134px;
+}
+.touch .match .rivals:has(~ .purse:not([hidden])) {
+  display: none;
+}
+.touch .purse {
+  left: 14px;
+  right: auto;
+  top: 10px;
+  bottom: auto;
+  text-align: left;
+}
+.touch .purse .glyph {
+  width: 36px;
+  height: 36px;
+}
+.touch .purse strong {
+  font-size: 30px;
+}
+.touch .purse span:not(.glyph) {
+  font-size: 14px;
+}
+
+.war .chips {
+  bottom: calc(var(--b) + 78px);
+}
+.touch:has(.downed:not([hidden])) .battle .me {
+  display: none;
+}
+@media (min-aspect-ratio: 1/1) {
+  .touch .downed {
+    top: 74%;
+    max-width: calc(100vw - 380px);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .touch .downed {
+    gap: 4px;
+    padding: 8px 20px 10px;
+    font-size: 16px;
+  }
+  .touch .downed b {
+    font-size: 28px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  /* Beside the stick, where the buttons for fighting are not needed now. */
+  .touch .downed {
+    left: calc(50% + 88px);
+    max-width: calc(100vw - 206px);
+  }
+  .touch .battle .team,
+  .touch .match .rivals {
+    --z: 0.52;
+    zoom: 0.52;
+  }
+  .touch .clock {
+    --z: 0.6;
+    zoom: 0.6;
+  }
+  .touch .hold {
+    --z: 0.46;
+    zoom: 0.46;
+    top: 146px;
+  }
+  .touch .skill {
+    width: 52px;
+    height: 52px;
+  }
+  .touch .skills {
+    gap: 6px;
+  }
+  .touch .battle .skill:not(.mouse) svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .touch .match .rivals {
+    top: 128px;
+  }
+  /* Beside the round buttons, however long the words are. */
+  .touch .clock {
+    left: auto;
+    right: 174px;
+    transform: none;
+  }
+  /* The map, emotes and pause buttons keep their tap sizes in portrait. */
+  .touch.live.battling .clock {
+    --rail: calc(166px + max(16px, env(safe-area-inset-right)));
+    right: calc(var(--rail) / var(--z));
+    max-width: min(260px, calc((100vw - var(--rail) - 8px) / var(--z)));
+  }
+  .touch:has(.war).live .toast {
+    top: 256px;
+  }
+  .touch .vitals {
+    width: min(300px, 74vw);
+  }
+  .touch .battle .me {
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 258px);
+  }
+  .touch.live.matching .bar {
+    top: 78px;
+  }
+  .touch .pads.war .chips {
+    justify-content: flex-end;
+    bottom: calc(var(--b) + 352px);
+  }
+  /* Below the gate and the beacon. */
+  .touch .battle .team {
+    top: 180px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .touch .battle .team {
+    --z: 0.5;
+    zoom: 0.5;
+    top: 236px;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .touch .vitals {
+    width: 250px;
+  }
+  .touch .battle .team,
+  .touch .match .rivals,
+  .touch .hold,
+  .touch .boss {
+    --z: 0.95;
+    zoom: 0.95;
+  }
+  .touch .clock {
+    --z: 1;
+    zoom: 1;
+  }
+  .touch:has(.pads.war).live .toast {
+    top: 156px;
+  }
+  .touch .pull {
+    bottom: 34px;
+    height: 34px;
+  }
+  .touch .purse strong {
+    font-size: 40px;
+  }
+  .touch .purse span:not(.glyph) {
+    font-size: 17px;
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) and (max-width: 900px) {
+  .touch .battle .team,
+  .touch .match .rivals {
+    --z: 0.76;
+    zoom: 0.76;
+  }
+  .touch .vitals {
+    width: 176px;
+  }
+}
+
+/* The small roster keeps its footprint. Spare padding goes to the names and scores. */
+@media (max-width: 699px), (max-height: 699px) {
+  .touch :is(.team, .rivals) li {
+    font-size: 18px;
+    line-height: 1.06;
+  }
+  .touch .team li {
+    padding: 6px 10px 8px;
+  }
+  .touch .team li > div:first-child,
+  .touch .rivals li {
+    gap: 7px;
+  }
+  .touch .team b,
+  .touch .rivals b {
+    font-size: 20px;
+  }
+  .touch .team span {
+    font-size: 17px;
+  }
+  .touch .team .gauge {
+    height: 7px;
+  }
+  .touch .hold > div {
+    font-size: 18px;
+  }
+  .touch .skill em {
+    font-size: 21px;
+  }
+}
+@media (max-width: 700px) and (min-aspect-ratio: 1/1), (max-width: 640px) and (max-height: 700px) {
+  .touch .team li {
+    padding-block: 5px;
+  }
+  .touch .team li > div:first-child {
+    margin-bottom: 4px;
+  }
+  .touch .team b,
+  .touch .rivals b {
+    font-size: 22px;
+  }
+  .touch .team span {
+    font-size: 19px;
+  }
+  .touch .team strong {
+    font-size: 25px;
+  }
+  .touch .hold > div {
+    font-size: 22px;
+  }
+  .touch .clock > span:not(.glyph) {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 355px) {
+  .touch .clock {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 10px;
+    justify-items: center;
+  }
+  .touch .clock .glyph {
+    display: none;
+  }
+  .touch .clock > :not(.glyph) {
+    grid-column: 1;
+  }
+}

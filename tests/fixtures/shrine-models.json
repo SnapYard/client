@@ -1,0 +1,8 @@
+{
+  "pack": "shrine",
+  "sites": {
+    "spire": { "draw": [60, 400], "size": 6, "blocks": [[0, 4, 0, 0.9, 4, 0.9]] }
+  },
+  "finds": ["idol"],
+  "doors": { "shrineDoor": { "size": [3.5, 5, 0.5], "sinks": 4.9 } }
+}

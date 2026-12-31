@@ -1,0 +1,25 @@
+[Unit]
+Description=Snapyard relay
+After=network-online.target
+[Service]
+EnvironmentFile=/etc/snapyard/env
+EnvironmentFile=-/etc/snapyard/activity
+Environment=HOST=127.0.0.1 PORT=5190 NODE_ENV=production REPORTS=%S/snapyard/reports HISTORY=%S/snapyard/history.json WATCHERS=/etc/snapyard/watchers
+StateDirectory=snapyard
+StateDirectoryMode=0700
+WorkingDirectory=/opt/snapyard/current
+ExecStart=/usr/bin/node server.ts
+Restart=always
+RestartSec=2
+DynamicUser=yes
+MemoryMax=600M
+NoNewPrivileges=yes
+# The address where the server's own keys to its cloud account are handed out. Nothing here has a use for them.
+IPAddressDeny=169.254.169.254
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target

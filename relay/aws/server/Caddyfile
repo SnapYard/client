@@ -1,0 +1,17 @@
+{
+	admin off
+}
+{$RELAY_NAME} {
+	# Connecting Discord to a Snapyard account. The Discord bot answers, and knows callers by the address that Caddy puts last.
+	handle /discord/* {
+		reverse_proxy 127.0.0.1:5197
+	}
+	handle {
+		# Caddy replaces what a caller says about their own address, so the relay can believe it.
+		reverse_proxy 127.0.0.1:5190 {
+			header_up X-Snapyard-Origin {$ORIGIN_SECRET}
+			# When this file is read again, games that are open keep their lines.
+			stream_close_delay 12h
+		}
+	}
+}

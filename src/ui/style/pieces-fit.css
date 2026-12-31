@@ -1,0 +1,306 @@
+/* Keep every shelf at hand with a mouse, with no scrolling. Fingers get larger targets. */
+@media (max-height: 760px) {
+  .pieces .tabs button {
+    font-size: 17px;
+    min-height: 28px;
+  }
+  .panel.pieces {
+    --edge: 12px;
+    --gap: 12px;
+    --preview: 110px;
+  }
+  .pieces .top {
+    padding: 12px 14px 8px 18px;
+  }
+  .pieces .paint {
+    padding: 5px 20px 12px;
+  }
+}
+@media (max-height: 690px) {
+  .panel.pieces {
+    --gap: 10px;
+    --preview: 94px;
+  }
+  .pieces .tabs {
+    gap: 2px;
+    padding-block: 6px;
+  }
+  .pieces .tabs button {
+    min-height: 25px;
+    font-size: 16px;
+  }
+  .pieces .about strong {
+    font-size: 23px;
+  }
+  .chosen .facts {
+    margin: 3px 0;
+  }
+}
+@media (max-width: 735px) {
+  .panel.pieces {
+    --edge: 9px;
+    --gap: 11px;
+    --preview: 110px;
+  }
+  .pieces .top {
+    padding: 12px 14px 9px;
+    gap: 11px;
+  }
+  .pieces h2 {
+    font-size: 30px;
+  }
+  .pieces .find {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+  .pieces .count {
+    display: none;
+  }
+  .pieces .tabs {
+    width: 126px;
+    padding-inline: 7px;
+  }
+  .pieces .tabs button {
+    font-size: 16px;
+    gap: 7px;
+    padding-inline: 9px;
+  }
+  .parts {
+    gap: 8px;
+  }
+  .chosen {
+    padding-right: 14px;
+    gap: 8px;
+  }
+  .about strong {
+    font-size: 22px;
+  }
+  .chosen .facts {
+    margin: 4px 0;
+    font-size: 15px;
+  }
+  .pieces .take kbd {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .panel.pieces {
+    --columns: 3;
+    --swatch: var(--colors-half);
+  }
+  .pieces .paint {
+    padding: 4px 17px 13px;
+    gap: 8px;
+  }
+  .pieces .top {
+    gap: 9px;
+  }
+  .pieces .find input {
+    height: 40px;
+    font-size: 16px;
+  }
+  .pieces .part {
+    font-size: 15px;
+  }
+  .pieces .tabs {
+    width: 115px;
+    padding-inline: 5px;
+  }
+  .pieces .tabs button {
+    font-size: 16px;
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  .pieces .tabs .glyph {
+    font-size: 14px;
+  }
+  .chosen .facts {
+    display: none;
+  }
+  .pieces .chosen {
+    padding: 0 11px 0 4px;
+  }
+  .pieces .take {
+    font-size: 18px;
+    padding-inline: 15px;
+    min-height: 42px;
+  }
+  .pieces .about strong {
+    font-size: 20px;
+  }
+}
+@media (max-width: 475px) {
+  .panel.pieces {
+    --columns: 2;
+    --gap: 9px;
+    --preview: 86px;
+    --edge: 7px;
+    border-radius: 18px;
+  }
+  .pieces .top {
+    padding: 10px 10px 10px 13px;
+  }
+  .pieces h2 {
+    font-size: 24px;
+  }
+  .pieces .paint {
+    gap: 8px 6px;
+  }
+  .pieces .top .close {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .pieces .part canvas,
+  .pieces .part i {
+    max-width: 74px;
+  }
+  .parts .none {
+    font-size: 16px;
+  }
+  .parts .none strong {
+    font-size: 19px;
+  }
+  .pieces .about strong {
+    font-size: 18px;
+  }
+  .pieces .hue {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  .pieces.asking .face {
+    display: none;
+  }
+  .pieces .ask {
+    padding: 12px;
+  }
+  .pieces .ask strong {
+    font-size: 22px;
+  }
+  .stagelet .facts {
+    font-size: 18px;
+  }
+  .saver {
+    padding: 16px;
+    --preview: 116px;
+    width: calc(100vw - 20px);
+  }
+}
+@media (max-width: 359px) {
+  .pieces .tabs {
+    width: 87px;
+  }
+  .pieces .tabs .glyph {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .pieces h2 {
+    display: none;
+  }
+  .panel.pieces {
+    --preview: 72px;
+  }
+  .pieces .paint {
+    padding-inline: 13px;
+  }
+  .pieces .chosen {
+    gap: 4px;
+  }
+  .pieces .take {
+    font-size: 17px;
+    padding-inline: 12px;
+  }
+  .pieces .part {
+    font-size: 14px;
+  }
+  .saver .stagelet .face {
+    width: 110px;
+    height: 110px;
+  }
+}
+.touch .pieces .tabs button {
+  min-height: 40px;
+}
+/* A color is as large as a finger needs, in as many rows as that takes. */
+.touch .pieces .paint {
+  grid-template-columns: repeat(auto-fill, 36px);
+  justify-content: space-between;
+  gap: 7px 6px;
+}
+.touch .pieces .paint button {
+  max-width: none;
+}
+.touch .pieces .paint button::before {
+  inset: -3px;
+}
+@media (max-height: 540px) {
+  .panel.pieces {
+    --edge: 6px;
+    --gap: 9px;
+    border-radius: 16px;
+  }
+  .pieces .top {
+    padding: 6px 9px 6px 13px;
+  }
+  .pieces h2 {
+    font-size: 26px;
+  }
+  .pieces .paint {
+    padding: 4px 15px 10px;
+  }
+  .pieces .part canvas,
+  .pieces .part i {
+    max-width: 58px;
+  }
+  .pieces:not(.asking) .chosen {
+    display: none;
+  }
+  .pieces .tabs button {
+    padding-inline: 7px;
+    font-size: 16px;
+  }
+  .pieces .part {
+    font-size: 15px;
+  }
+  .saver {
+    padding: 12px 16px;
+  }
+  .saver h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+  }
+  .saver .stagelet {
+    height: 114px;
+    margin-bottom: 10px;
+  }
+  .saver .stagelet .face {
+    width: 116px;
+    height: 116px;
+  }
+  .saver p {
+    font-size: 15px;
+    margin: 8px 0;
+  }
+}
+.typing .pieces {
+  --notch: max(0px, env(safe-area-inset-top) - 8px);
+  margin: var(--notch) 0 0;
+  height: calc(var(--seen) - 12px - var(--notch));
+  border-radius: 14px;
+}
+.typing .pieces .paint,
+.typing .pieces:not(.asking) .chosen {
+  display: none;
+}
+.typing .pieces.asking .shelves,
+.typing .pieces.asking .top,
+.typing .pieces.asking .face {
+  display: none;
+}
+.typing .pieces.asking .chosen {
+  flex: 1;
+  padding-inline: 16px;
+  overflow: auto;
+}

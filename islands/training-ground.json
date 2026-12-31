@@ -1,0 +1,230 @@
+{
+  "id": "training-ground",
+  "name": "Training Ground",
+  "about": "Team up with three heroes to fight the horde",
+  "search": "hero practice waves co-op training team monsters battle arena",
+  "order": 6,
+  "heights": {
+    "base": 4,
+    "noise": [
+      {
+        "scale": 0.03,
+        "seed": 9,
+        "octaves": 2,
+        "height": 0.5
+      }
+    ],
+    "coast": {
+      "radius": 92,
+      "vary": 26,
+      "seed": 12
+    },
+    "mesas": {
+      "seed": 5,
+      "list": [
+        {
+          "x": -19,
+          "z": -9,
+          "rx": 4.5,
+          "rz": 4,
+          "height": 4.2
+        },
+        {
+          "x": 18,
+          "z": -13,
+          "rx": 4,
+          "rz": 5,
+          "height": 3.4
+        },
+        {
+          "x": 23,
+          "z": 14,
+          "rx": 4,
+          "rz": 3.6,
+          "height": 5.4
+        },
+        {
+          "x": -22,
+          "z": 17,
+          "rx": 5,
+          "rz": 4,
+          "height": 2.8
+        },
+        {
+          "x": -52,
+          "z": -34,
+          "rx": 13,
+          "rz": 12,
+          "height": 13
+        },
+        {
+          "x": 50,
+          "z": -44,
+          "rx": 15,
+          "rz": 11,
+          "height": 17
+        },
+        {
+          "x": 58,
+          "z": 30,
+          "rx": 12,
+          "rz": 14,
+          "height": 11
+        },
+        {
+          "x": -56,
+          "z": 36,
+          "rx": 14,
+          "rz": 12,
+          "height": 15
+        }
+      ]
+    }
+  },
+  "road": [],
+  "ground": [
+    {
+      "ground": "sand",
+      "height": {
+        "below": 1.3
+      }
+    },
+    {
+      "ground": "rock",
+      "slope": {
+        "above": 0.8
+      }
+    },
+    {
+      "ground": "rock",
+      "mesa": {
+        "above": 1
+      }
+    },
+    {
+      "ground": "dirt",
+      "near": {
+        "x": 0,
+        "z": 0,
+        "below": 27,
+        "wobble": 4
+      },
+      "wobble": {
+        "scale": 0.12,
+        "seed": 4
+      }
+    },
+    {
+      "ground": "grass"
+    }
+  ],
+  "plants": [
+    {
+      "plant": {
+        "boulder": 0.01
+      },
+      "on": [
+        "rock"
+      ]
+    },
+    {
+      "plant": {
+        "flower": 0.05,
+        "bush": 0.02
+      },
+      "on": [
+        "grass"
+      ]
+    },
+    {
+      "plant": {
+        "pine": 0.03,
+        "birch": 0.014,
+        "oak": 0.012
+      },
+      "from": 0.3,
+      "on": [
+        "grass"
+      ],
+      "near": {
+        "x": 0,
+        "z": 0,
+        "above": 40
+      }
+    }
+  ],
+  "colors": {
+    "grass": [
+      "#69b03c",
+      "#74ba45",
+      "#5ea436",
+      "#7fc24e"
+    ],
+    "sand": [
+      "#eed79c",
+      "#e8cd8c",
+      "#f2dfae"
+    ],
+    "rock": [
+      "#8f8a86",
+      "#9c9691",
+      "#827c78"
+    ],
+    "snow": [
+      "#f0f2f3",
+      "#e6eaed"
+    ],
+    "yard": [
+      "#a9aeb2",
+      "#b5babd"
+    ],
+    "road": [
+      "#43474b"
+    ],
+    "dirt": [
+      "#8a6a3c",
+      "#7d5f35",
+      "#957443"
+    ],
+    "floor": "#06303c"
+  },
+  "sky": {
+    "map": "sky",
+    "light": "#ffe6c4",
+    "haze": 0.002
+  },
+  "sound": { "songs": ["the-last-beacon", "hold-the-wall"] },
+  "labels": [],
+  "vehicles": {
+    "car": "roadster",
+    "flyer": "plane"
+  },
+  "battle": {
+    "start": [
+      0,
+      6
+    ],
+    "gatehouses": true,
+    "field": [-75, -75, 75, 75],
+    "gates": [
+      [
+        0,
+        -46
+      ],
+      [
+        -44,
+        2
+      ],
+      [
+        44,
+        -6
+      ],
+      [
+        6,
+        50
+      ]
+    ],
+    "waves": 5, "first": 5.5, "climb": 1,
+    "rest": 14
+  }
+}

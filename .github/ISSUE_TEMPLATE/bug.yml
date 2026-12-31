@@ -1,0 +1,66 @@
+name: Something is broken
+description: A piece, vehicle, island or window does the wrong thing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Step by step, so that we can do the same. Say whether it happens every time.
+      placeholder: |
+        1. I put two small wheels on a 2×4 plate
+        2. I sat down in the seat and pressed W
+        3. The wheels turned the wrong way, every time
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: On which island?
+      placeholder: Green Isle, or "in the menu"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Which build?
+      description: The number in a corner of the screen while you play. If you run your own copy, the commit.
+      placeholder: 115 (d2ce78c)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Which browser, and which computer or phone?
+      description: On a phone, say how you held it.
+      placeholder: Firefox on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: together
+    attributes:
+      label: Were you playing with others?
+      options:
+        - 'No'
+        - Yes, in my own world
+        - Yes, as a guest in somebody else's
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: A picture, or what the browser's console says
+      description: Only if it helps. For a build that misbehaves, a picture helps a lot.
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send it
+      options:
+        - label: It cannot be used against other players or the relay. If it can, close this and report it privately, as SECURITY.md says.
+          required: true

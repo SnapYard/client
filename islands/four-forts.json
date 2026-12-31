@@ -1,0 +1,607 @@
+{
+  "id": "four-forts",
+  "name": "Four Forts",
+  "about": "Grab the flag and race back to your fort",
+  "search": "capture the flag swords knights fight bridge pvp",
+  "order": 4,
+  "heights": {
+    "base": 2.52,
+    "noise": [
+      {
+        "scale": 0.02,
+        "seed": 14,
+        "octaves": 3,
+        "height": 0.25
+      }
+    ],
+    "mesas": {
+      "seed": 9,
+      "list": [
+        {
+          "x": 72,
+          "z": 72,
+          "rx": 21,
+          "rz": 21,
+          "height": 20
+        },
+        {
+          "x": 34,
+          "z": 34,
+          "rx": 4.2,
+          "rz": 4.2,
+          "height": 4
+        },
+        {
+          "x": -72,
+          "z": 72,
+          "rx": 21,
+          "rz": 21,
+          "height": 20
+        },
+        {
+          "x": -34,
+          "z": 34,
+          "rx": 4.2,
+          "rz": 4.2,
+          "height": 4
+        },
+        {
+          "x": 72,
+          "z": -72,
+          "rx": 21,
+          "rz": 21,
+          "height": 20
+        },
+        {
+          "x": 34,
+          "z": -34,
+          "rx": 4.2,
+          "rz": 4.2,
+          "height": 4
+        },
+        {
+          "x": -72,
+          "z": -72,
+          "rx": 21,
+          "rz": 21,
+          "height": 20
+        },
+        {
+          "x": -34,
+          "z": -34,
+          "rx": 4.2,
+          "rz": 4.2,
+          "height": 4
+        }
+      ]
+    },
+    "moat": {
+      "r": 17,
+      "width": 9,
+      "bank": 3.5,
+      "depth": 2.4
+    },
+    "coast": {
+      "radius": 132,
+      "vary": 20,
+      "seed": 8
+    }
+  },
+  "road": [],
+  "ground": [
+    {
+      "ground": "sand",
+      "height": {
+        "below": 1.7
+      }
+    },
+    {
+      "ground": "rock",
+      "slope": {
+        "above": 0.9
+      }
+    },
+    {
+      "ground": "rock",
+      "mesa": {
+        "above": 1
+      }
+    },
+    {
+      "ground": "dirt",
+      "near": {
+        "x": 0,
+        "z": 0,
+        "below": 9,
+        "wobble": 3
+      },
+      "wobble": {
+        "scale": 0.12,
+        "seed": 4
+      }
+    },
+    {
+      "ground": "dirt",
+      "near": {
+        "x": 0,
+        "z": 0,
+        "stretch": 0.1,
+        "below": 30,
+        "wobble": 5
+      },
+      "wobble": {
+        "scale": 0.12,
+        "seed": 4
+      }
+    },
+    {
+      "ground": "dirt",
+      "near": {
+        "x": 0,
+        "z": 0,
+        "stretch": 10,
+        "below": 3,
+        "wobble": 0.5
+      },
+      "wobble": {
+        "scale": 0.12,
+        "seed": 4
+      }
+    },
+    {
+      "ground": "grass"
+    }
+  ],
+  "stepped": {
+    "mesa": {
+      "above": 1
+    }
+  },
+  "plants": [
+    {
+      "plant": {
+        "boulder": 0.008
+      },
+      "on": [
+        "rock"
+      ]
+    },
+    {
+      "plant": {
+        "flower": 0.05,
+        "bush": 0.004
+      },
+      "on": [
+        "grass"
+      ]
+    },
+    {
+      "plant": {
+        "birch": 0.02,
+        "oak": 0.024,
+        "pine": 0.014
+      },
+      "from": 0.3,
+      "on": [
+        "grass"
+      ],
+      "near": {
+        "x": 0,
+        "z": 0,
+        "above": 76
+      }
+    }
+  ],
+  "waterside": {
+    "reed": 0.12
+  },
+  "buildings": [
+    {
+      "kind": "fort-blue",
+      "x": 0,
+      "z": 46,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "fort-red",
+      "x": 46,
+      "z": 0,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "fort-green",
+      "x": 0,
+      "z": -46,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "fort-yellow",
+      "x": -46,
+      "z": 0,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "bridge",
+      "x": 0,
+      "z": 17,
+      "turn": 0,
+      "y": 2.38
+    },
+    {
+      "kind": "bridge",
+      "x": 17,
+      "z": 0,
+      "turn": 1,
+      "y": 2.38
+    },
+    {
+      "kind": "bridge",
+      "x": 0,
+      "z": -17,
+      "turn": 2,
+      "y": 2.38
+    },
+    {
+      "kind": "bridge",
+      "x": -17,
+      "z": 0,
+      "turn": 3,
+      "y": 2.38
+    },
+    {
+      "kind": "cover",
+      "x": 6.3,
+      "z": 28.7,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 28.7,
+      "z": -6.3,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -6.3,
+      "z": -28.7,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -28.7,
+      "z": 6.3,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -6.3,
+      "z": 30.1,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 30.1,
+      "z": 6.3,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 6.3,
+      "z": -30.1,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -30.1,
+      "z": -6.3,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 17.5,
+      "z": 28,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 28,
+      "z": -17.5,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -17.5,
+      "z": -28,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -28,
+      "z": 17.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 22.4,
+      "z": 45.5,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 45.5,
+      "z": -22.4,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -22.4,
+      "z": -45.5,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -45.5,
+      "z": 22.4,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -21,
+      "z": 46.2,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 46.2,
+      "z": 21,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": 21,
+      "z": -46.2,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "cover",
+      "x": -46.2,
+      "z": -21,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": 5.58,
+      "z": 5.58,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": 5.58,
+      "z": -5.58,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": -5.58,
+      "z": -5.58,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": -5.58,
+      "z": 5.58,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": -10.5,
+      "z": 33.6,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": 33.6,
+      "z": 10.5,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": 10.5,
+      "z": -33.6,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": -33.6,
+      "z": -10.5,
+      "turn": 3,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": 13.3,
+      "z": 37.8,
+      "turn": 0,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": 37.8,
+      "z": -13.3,
+      "turn": 1,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": -13.3,
+      "z": -37.8,
+      "turn": 2,
+      "y": 2.52
+    },
+    {
+      "kind": "pillar",
+      "x": -37.8,
+      "z": 13.3,
+      "turn": 3,
+      "y": 2.52
+    }
+  ],
+  "colors": {
+    "grass": [
+      "#69b03c",
+      "#74ba45",
+      "#5ea436",
+      "#7fc24e"
+    ],
+    "sand": [
+      "#eed79c",
+      "#e8cd8c",
+      "#f2dfae"
+    ],
+    "rock": [
+      "#8f8a86",
+      "#9c9691",
+      "#827c78"
+    ],
+    "snow": [
+      "#f0f2f3",
+      "#e6eaed"
+    ],
+    "yard": [
+      "#a9aeb2",
+      "#b5babd"
+    ],
+    "road": [
+      "#43474b"
+    ],
+    "dirt": [
+      "#8a6a3c",
+      "#7d5f35",
+      "#957443"
+    ],
+    "floor": "#06303c"
+  },
+  "sky": {
+    "map": "sky",
+    "light": "#ffe9cc",
+    "haze": 0.0017
+  },
+  "sound": {
+    "songs": [
+      "hold-the-wall",
+      "the-last-beacon"
+    ]
+  },
+  "labels": [
+    {
+      "text": "Blue fort",
+      "x": 0,
+      "z": 61
+    },
+    {
+      "text": "Red fort",
+      "x": 56,
+      "z": 13
+    },
+    {
+      "text": "Green fort",
+      "x": 0,
+      "z": -54
+    },
+    {
+      "text": "Yellow fort",
+      "x": -56,
+      "z": 13
+    }
+  ],
+  "vehicles": {
+    "car": "roadster",
+    "flyer": "plane"
+  },
+  "battle": {
+    "start": [
+      0,
+      29.5
+    ],
+    "field": [
+      -72,
+      -72,
+      72,
+      72
+    ],
+    "contest": {
+      "flag": [
+        0,
+        0
+      ],
+      "homes": [
+        [
+          0,
+          46
+        ],
+        [
+          46,
+          0
+        ],
+        [
+          0,
+          -46
+        ],
+        [
+          -46,
+          0
+        ]
+      ],
+      "camps": [
+        [
+          0,
+          30.5
+        ],
+        [
+          30.5,
+          0
+        ],
+        [
+          0,
+          -30.5
+        ],
+        [
+          -30.5,
+          0
+        ]
+      ],
+      "time": 300
+    }
+  }
+}

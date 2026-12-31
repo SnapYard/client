@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081a35" />
+    <title>Contribute to Snapyard</title>
+    <meta
+      name="description"
+      content="Learn how to play a local copy of Snapyard, make a change with your AI coding assistant and send your first pull request."
+    />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+  </head>
+  <body>
+    <header class="welcome">
+      <div class="bound">
+        <nav>
+          <a href="./" aria-label="Snapyard home"
+            ><img class="logo" src="/assets/title.webp" width="1800" height="480" alt="Snapyard"
+          /></a>
+          <a href="./" class="return"
+            ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg> Back to game</a
+          >
+        </nav>
+        <h1>Help build Snapyard</h1>
+        <p>
+          Make a change with your AI coding assistant, try it in the game and send it to the team. First time coding?
+          Start here.
+        </p>
+        <div class="actions">
+          <a class="brick" id="download" download="snapyard-contributor.zip" href="#skill"
+            ><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg> Download AI skill</a
+          >
+          <button class="link" data-skill>What’s a skill?</button>
+        </div>
+      </div>
+    </header>
+    <main class="bound" id="guide">
+      <aside>
+        <h2>Your first change</h2>
+        <nav id="steps" aria-label="Guide steps"></nav>
+      </aside>
+      <article id="lesson">
+        <section id="tools">
+          <h2>Get the tools</h2>
+          <p>Use a computer for this. Pick the system and AI helper you’ll use.</p>
+          <div class="selectors">
+            <label
+              >My computer<select id="os">
+                <option>Windows</option>
+                <option>Mac</option>
+                <option>Linux</option>
+              </select></label
+            >
+            <label
+              >My AI helper<select id="helper">
+                <option>Codex</option>
+                <option>Claude Code</option>
+                <option>Cursor</option>
+                <option>VS Code with Copilot</option>
+                <option>Another coding tool</option>
+              </select></label
+            >
+          </div>
+          <ol>
+            <li>
+              <a href="https://github.com/signup">Create a free GitHub account</a> or sign in. GitHub is where the team
+              shares the game’s files. Your username there is public. You have to be at least 13, and older in some
+              countries. If you’re younger, ask a parent or guardian to use an account of their own.
+            </li>
+            <li id="desktop">
+              <a href="https://desktop.github.com/download/">Install GitHub Desktop</a> and sign in with that account.
+              You’ll use it to copy the game and review your changes.
+            </li>
+            <li>
+              Install <a href="https://git-scm.com/downloads">Git</a> to track your edits and
+              <a href="https://nodejs.org/en/download">Node.js 24</a> to run Snapyard. The default options are fine.
+            </li>
+            <li id="get-tool"></li>
+          </ol>
+          <p>
+            Not sure what you have? With the <button class="link" data-skill>AI skill</button> your helper checks for Git,
+            a GitHub account, Node.js and Blender, and asks before it installs anything.
+          </p>
+          <details>
+            <summary>How do I keep my email address private?</summary>
+            <p>
+              Every change you send carries an email address that anyone can read. GitHub can give you one to use in its
+              place. Do this before your first commit:
+              <a data-doc="CONTRIBUTING.md#git-and-a-github-account">keep your address out of it</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need Blender?</summary>
+            <p>
+              Not for an island, a destination, a shirt or cape, a sound, a fix or a change to the engine. Only for making or
+              changing 3D models, and every new piece has one. The existing models are ready to play. For a new model, use
+              <a data-doc="CONTRIBUTING.md#setting-up-blender">Blender 5.3.1 and the project’s setup instructions</a>.
+            </p>
+          </details>
+        </section>
+        <section id="copy" hidden>
+          <h2>Get your own copy</h2>
+          <p>
+            You’ll have a copy on GitHub and a second one on your computer. You can experiment without changing anyone
+            else’s game.
+          </p>
+          <ol>
+            <li>
+              Open <a data-repo="/fork">Fork Snapyard</a>, choose your account as the owner, keep the name
+              <strong>client</strong> and click <strong>Create fork</strong>. A fork is your own GitHub copy. Already
+              have one? Open it instead.
+            </li>
+            <li class="desktop">
+              In GitHub Desktop choose <strong>File → Clone Repository</strong>. On the GitHub.com tab choose
+              <strong>your-name/client</strong>. Cloning downloads the files. Remember the folder under
+              <strong>Local path</strong>, then click <strong>Clone</strong>.
+            </li>
+            <li class="desktop">
+              If asked how to use your fork, select <strong>To contribute to the parent project</strong>. Choose
+              <strong>Current Branch → New Branch</strong>, name it <code>my-first-change</code> and click
+              <strong>Create Branch</strong>. A branch keeps these edits together.
+            </li>
+            <li class="linux" hidden>
+              On your GitHub copy, click <strong>Code → Local → HTTPS</strong> and copy the link. Open your AI helper in
+              an empty project folder and send the message below. Give it the link when it asks.
+            </li>
+            <li id="open-tool"></li>
+          </ol>
+          <div class="prompt linux" hidden data-message="clone"></div>
+          <details>
+            <summary>I can’t find the right folder</summary>
+            <p>
+              Look for <code>package.json</code>, <code>AGENTS.md</code> and the <code>islands</code> folder together.
+              You can also see
+              <a
+                href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop"
+                >GitHub’s guide to cloning</a
+              >. If your fork isn’t listed, choose the URL tab and paste its HTTPS link.
+            </p>
+          </details>
+        </section>
+        <section id="play" hidden>
+          <h2>Run the game</h2>
+          <p>
+            Open the chat in <strong data-tool></strong> with your <strong>client</strong> folder open. Copy the message
+            below, paste it into the chat and press Send.
+          </p>
+          <p>
+            If you downloaded the skill, unzip it and ask your helper to read <code>SKILL.md</code> first.
+            <button class="link" data-skill>Show me how</button>
+          </p>
+          <div class="prompt" data-message="start"></div>
+          <p>
+            Open the link your helper gives you. You should see Snapyard’s island menu. Look for
+            <strong>Green Isle</strong>. This copy runs only on your computer.
+          </p>
+          <details>
+            <summary>It didn’t start</summary>
+            <p>
+              Tell your helper what happened and paste the error, leaving out passwords and personal details. Ask it to
+              fix the first error and try again. If music is missing, that’s expected in a fresh copy.
+            </p>
+          </details>
+        </section>
+        <section id="edit" hidden>
+          <h2>Make one change</h2>
+          <div class="switcher" role="group" aria-label="What to try">
+            <button data-mode="practice" aria-pressed="true">Practice first</button
+            ><button data-mode="own" aria-pressed="false">Use my idea</button>
+          </div>
+          <div class="practice">
+            <p>Try changing one line of text. Here’s how it will look on your copy of Green Isle.</p>
+            <div class="example">
+              <h3>Green Isle</h3>
+              <p id="caption" aria-live="polite"></p>
+              <div class="switcher" role="group" aria-label="Preview the practice edit">
+                <button data-view="before" aria-pressed="true">Before</button
+                ><button data-view="after" aria-pressed="false">After</button>
+              </div>
+            </div>
+          </div>
+          <div class="own" hidden>
+            <label for="idea">What should a player see or be able to do?</label>
+            <textarea
+              id="idea"
+              rows="3"
+              maxlength="700"
+              placeholder="For example, let me search for hoopworms by typing desert."
+            ></textarea>
+            <p>
+              Big or small, build it and send it. You don’t need to ask first. To hear from us early, open a draft pull
+              request as soon as there’s something to see. If you’d rather leave the idea to someone else,
+              <a data-repo="/issues/new/choose">tell us about it</a>.
+            </p>
+          </div>
+          <div class="prompt" data-message="edit"></div>
+          <p>
+            Go back to your game tab. Test what changed. If it looks wrong, tell your helper what you expected and what
+            happened instead.
+          </p>
+        </section>
+        <section id="check" hidden>
+          <h2>Check your work</h2>
+          <p>
+            Play the change yourself. Then ask your helper to run Snapyard’s automatic checks. They catch mistakes you
+            might miss while playing.
+          </p>
+          <div class="prompt" data-message="test"></div>
+          <ol>
+            <li>Read the summary and check the files your helper changed. Ask it to explain anything unfamiliar.</li>
+            <li>For a visible edit, keep a screenshot that shows the difference. Crop out personal details.</li>
+            <li>Wait for the checks to pass. If one fails, ask your helper to explain why and try again.</li>
+          </ol>
+          <p class="practice notice">
+            That’s a complete practice run. Keep the sample edit on your computer. The final step shows how you’ll share
+            a real idea.
+          </p>
+        </section>
+        <section id="share" hidden>
+          <h2>Send a pull request</h2>
+          <p>A pull request asks the Snapyard team to review your changes and consider adding them to the game.</p>
+          <p class="practice notice">
+            Practicing? Stop here. <button class="link" id="new-idea">Try your own idea</button> when you’re ready.
+          </p>
+          <div class="prompt" data-message="review"></div>
+          <ol>
+            <li class="desktop">
+              In GitHub Desktop, open <strong>Changes</strong>. Click each file to review it. Check only the files for
+              your idea.
+            </li>
+            <li class="desktop">
+              Write a short summary and click <strong>Commit to your branch</strong>. This saves the change on your
+              computer. Click <strong>Publish branch</strong> or <strong>Push origin</strong> to send it to your fork.
+            </li>
+            <li class="desktop">
+              Choose <strong>Branch → Preview Pull Request</strong>. Check the destination is
+              <strong>SnapYard/client</strong> on <strong>main</strong>. Click <strong>Create Pull Request</strong> to
+              continue on GitHub.
+            </li>
+            <li class="linux" hidden>
+              Ask your helper to show the changed files and its exact Git commands. After you review them, commit only
+              the intended files and publish this branch to your fork. On GitHub select
+              <strong>Compare &amp; pull request</strong>.
+            </li>
+            <li>
+              Check that your branch points to <strong>SnapYard/client → main</strong>. Edit the draft in your own
+              words. Add your screenshot and check only the boxes you’ve actually done. Click
+              <strong>Create pull request</strong> when ready.
+            </li>
+          </ol>
+          <details>
+            <summary>What can I share?</summary>
+            <p>
+              Submit original work and credit any outside or AI-made assets you can share in <code>CREDITS.md</code>.
+              You can <a data-doc="docs/adding-a-recording.md">bring your own sounds and songs</a> too. Read
+              <a data-doc="CONTRIBUTING.md#only-send-what-is-yours">the project’s license and credit rules</a> before
+              sending. Never include passwords, private keys or recordings you have no right to give away.
+            </p>
+          </details>
+          <p>
+            <a
+              href="https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/creating-an-issue-or-pull-request-from-github-desktop"
+              >GitHub Desktop’s pull request guide</a
+            >
+          </p>
+        </section>
+        <div class="next-row"><button id="prev">Back</button><button id="next"></button></div>
+      </article>
+    </main>
+    <footer class="bound">
+      <a data-doc="CONTRIBUTING.md">Contributor guide</a><a data-doc="docs/adding-an-island.md">Make an island</a>
+      <a data-doc="docs/adding-a-destination.md">Make a destination</a>
+      <a data-doc="docs/adding-a-piece.md">Add a piece</a>
+      <a data-doc="docs/adding-an-outfit.md">Add something to wear</a>
+      <a data-doc="docs/the-figure.md">Add a character</a>
+      <a data-doc="docs/changing-the-engine.md">Change the engine</a>
+      <a data-doc="AGENTS.md">Project rules for AI</a><a data-repo="">Source code</a>
+    </footer>
+    <dialog id="skill" aria-labelledby="skill-title">
+      <header>
+        <h2 id="skill-title">Snapyard AI skill</h2>
+        <button id="close" aria-label="Close">×</button>
+      </header>
+      <p>
+        A skill is a short guide for your AI helper. It explains how this game works, how to check a change and how to
+        prepare a pull request. You can also follow the steps without it.
+      </p>
+      <ol>
+        <li>Download the ZIP. <span id="unpack"></span></li>
+        <li>
+          Open the <strong>snapyard-contributor</strong> folder. Read <strong>SKILL.md</strong>. The other file,
+          <strong>openai.yaml</strong>, gives the skill its display name in Codex.
+        </li>
+        <li>
+          Attach <strong>SKILL.md</strong> to your project chat or paste its text. Say “Use this Snapyard guide to help
+          me make my first change. Start by checking my setup.”
+        </li>
+      </ol>
+      <p id="tool-skill"></p>
+      <details>
+        <summary>Read the full skill</summary>
+        <pre id="skill-text"></pre>
+      </details>
+      <div class="actions">
+        <a class="brick" download="snapyard-contributor.zip" id="zip">Download AI skill</a
+        ><button class="link" id="copy-skill">Copy skill text</button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/contribute/guide.ts"></script>
+  </body>
+</html>

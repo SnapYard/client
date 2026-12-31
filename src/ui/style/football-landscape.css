@@ -1,0 +1,209 @@
+/* Blitz Bay on a low screen, as of a phone held sideways, and on the smallest. */
+@media (max-height: 610px) {
+  .gridiron {
+    --cell: 15px;
+    --floor: max(7px, env(safe-area-inset-bottom));
+    --roof: max(7px, env(safe-area-inset-top));
+  }
+  .bay-header h2 {
+    font-size: 27px;
+  }
+  .bay-room .bay-tip,
+  .gridiron .bay-primary kbd,
+  .gridiron .bay-place .jersey,
+  .gridiron .call-card > span,
+  .gridiron .bay-huddle footer kbd {
+    display: none;
+  }
+  .gridiron .bay-room footer,
+  .gridiron .bay-final footer {
+    gap: 0.48em;
+  }
+  .bay-seats {
+    bottom: calc(var(--floor) + 49px);
+    width: calc(100% - var(--edge) * 2);
+  }
+  .gridiron .bay-circle {
+    width: 38px;
+  }
+  .gridiron .bay-btn,
+  .gridiron .bay-level,
+  .gridiron .bay-arrow {
+    min-height: 37px;
+  }
+  .gridiron .bay-primary {
+    min-height: 38px;
+    font-size: 19px;
+  }
+  .bay-roster header {
+    min-height: 30px;
+    padding: 2px 0.68em;
+  }
+  .gridiron .badge-name {
+    font-size: 19px;
+  }
+  .gridiron .pick-side {
+    padding: 3px 7px;
+  }
+  .gridiron .bay-place {
+    min-height: 36px;
+    padding: 2px 0.49em;
+    justify-content: center;
+  }
+  .gridiron .bay-person {
+    font-size: 14px;
+  }
+  .gridiron .bay-duo {
+    padding: 4px;
+  }
+  .gridiron .bay-huddle {
+    gap: 5px;
+    padding: 6px 10px 9px;
+    font-size: 15px;
+    width: min(calc(100% - 2 * var(--edge)), 820px);
+    border-radius: 14px;
+  }
+  .bay-huddle h2 {
+    font-size: 1.18em;
+  }
+  .gridiron .call-card {
+    gap: 0;
+    padding: 4px;
+  }
+  .call-card strong {
+    font-size: 1.04em;
+  }
+  .chalk {
+    height: clamp(40px, 11vh, 64px);
+  }
+  .bay-coach {
+    font-size: 14px;
+  }
+  .bay-down {
+    padding: 0.19em 0.48em 0.29em;
+  }
+  .bay-score-team {
+    padding: 0.35em 0.49em;
+  }
+  .bay-down b {
+    font-size: 1em;
+  }
+  .bay-down span {
+    font-size: 12px;
+  }
+  .bay-job {
+    padding: 0.35em 0.56em;
+  }
+  .bay-result {
+    bottom: var(--floor);
+    padding: 0.6em 1.5em;
+  }
+  .bay-result h2 {
+    font-size: 24px;
+  }
+  .bay-final .bay-win {
+    padding: 0.51em 0.93em;
+    gap: 0 0.53em;
+  }
+  .bay-win h2 {
+    font-size: 1.51em;
+  }
+  .bay-win .glyph {
+    font-size: 1.9em;
+  }
+  .bay-totals {
+    bottom: calc(var(--floor) + 51px);
+  }
+  .bay-totals > div {
+    padding: 0.25em 0.59em;
+  }
+  .bay-totals b {
+    font-size: 1.45em;
+  }
+}
+@media (max-height: 475px) {
+  .bay-room .bay-person > span {
+    display: none;
+  }
+  .gridiron .bay-seats {
+    bottom: calc(var(--floor) + 46px);
+  }
+  .gridiron .bay-room .bay-btn .glyph {
+    font-size: 17px;
+  }
+  .gridiron .bay-pad :is(.bay-burst, .bay-action) {
+    font-size: 14px;
+  }
+  .gridiron .bay-pad .bay-coach {
+    min-height: 33px;
+    padding: 0.38em 0.67em;
+    max-width: 35vw;
+  }
+  .gridiron .bay-clock {
+    right: calc(var(--edge) + 45px);
+    min-height: 38px;
+  }
+}
+@media (max-width: 380px) {
+  .gridiron .bay-room footer .bay-btn {
+    width: 36px;
+  }
+  .gridiron .bay-room .bay-level .bay-arrow {
+    min-width: 27px;
+  }
+  .gridiron .bay-huddle footer {
+    gap: 4px;
+  }
+  .gridiron .bay-huddle footer .bay-btn {
+    font-size: 13px;
+    padding: 0 0.42em;
+  }
+  .gridiron .bay-huddle footer .bay-primary {
+    font-size: 17px;
+  }
+  .bay-score-team svg {
+    display: none;
+  }
+  .bay-score-team {
+    padding: 0.52em 0.8em;
+  }
+}
+
+/* Keep the full touch surface even in the short landscape playbook. */
+.touch .gridiron .bay-roster header .pick-side,
+.touch .gridiron .bay-room .bay-level .bay-arrow,
+.touch .gridiron .bay-tabs .bay-tab,
+.touch .gridiron .bay-huddle .bay-modes .bay-tab {
+  min-height: 44px;
+}
+.touch .gridiron .bay-room .bay-level .bay-arrow,
+.touch .gridiron .bay-tabs .bay-tab {
+  min-width: 44px;
+}
+.touch .gridiron .bay-roster header .mine {
+  min-height: 44px;
+}
+@media (max-height: 610px) {
+  .touch .gridiron .bay-seats {
+    bottom: calc(var(--floor) + 54px);
+  }
+}
+@media (max-width: 360px) {
+  .touch .gridiron .bay-level > span {
+    padding: 0;
+  }
+  .touch .gridiron .bay-room footer {
+    gap: 4px;
+  }
+}
+
+/* Five defense families fit in a single row on a phone, keeping Ready above the fold. */
+@media (max-width: 570px) {
+  .touch .bay-huddle .bay-tabs:has(:nth-child(7)) {
+    display: flex;
+  }
+  .touch .bay-huddle .bay-tabs:has(:nth-child(7)) .bay-tab {
+    flex: 1 0 auto;
+    padding-inline: 3px;
+  }
+}

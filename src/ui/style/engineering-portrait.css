@@ -1,0 +1,173 @@
+/* Rivet Works on a screen that is taller than it is wide: the bench goes below the machine. */
+@media (max-aspect-ratio: 1/1), (max-width: 650px) and (min-height: 570px) {
+  .rw {
+    --edge: max(10px, min(3vw, 15px));
+    --dock: min(496px, 100%);
+    --bottom: max(var(--edge), env(safe-area-inset-bottom));
+  }
+  .rw:not([data-screen='roam']) {
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: var(--bottom);
+    background: linear-gradient(180deg, transparent 23%, #03153754);
+  }
+  .rw-frame,
+  .rw-orbit {
+    width: 100%;
+    min-height: 0;
+  }
+  .rw .rw-card {
+    width: var(--dock);
+    max-height: min(60dvh, 510px);
+  }
+  .rw .rw-editor {
+    height: auto;
+    max-height: none;
+  }
+  .rw-magnify {
+    right: 0;
+    bottom: 8px;
+  }
+  .rw-spin {
+    bottom: 9px;
+    left: 2px;
+  }
+  .rw .rw-primary {
+    min-height: 48px;
+  }
+  .rw-editor .rw-primary {
+    min-height: 45px;
+  }
+  .rw .rw-result {
+    padding: 14px 17px;
+  }
+  .rw .rw-quote {
+    margin: 8px 0 12px;
+    font-size: 18px;
+  }
+  .rw-goals .rw-medal svg {
+    width: 16px;
+    height: 16px;
+  }
+  .rw-summary {
+    font-size: 15px;
+  }
+  .rw .rw-live {
+    padding-top: calc(50px + max(var(--edge), env(safe-area-inset-top)));
+    padding-bottom: var(--bottom);
+  }
+  .rw .rw-live .rw-head {
+    width: min(93vw, 440px);
+  }
+  .rw-readouts {
+    width: min(96vw, 390px);
+  }
+  .rw .rw-paper {
+    flex-direction: column;
+    border-radius: 19px;
+    height: calc(100dvh - 2 * var(--edge));
+    width: calc(100vw - 2 * var(--edge));
+  }
+  .rw-chart {
+    flex: none;
+    height: clamp(164px, 68vw, 39dvh);
+  }
+  .rw-book {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+  .rw-book .rw-map-title {
+    padding: 9px 0;
+  }
+  .rw-map-title > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .rw .rw-map-title div > span {
+    font-size: 15px;
+  }
+  .rw .rw-map-title h2 {
+    font-size: 24px;
+    margin: 0;
+  }
+  .rw .rw-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(36px, 0.62fr) minmax(51px, 1fr) minmax(51px, 1fr));
+    gap: 5px;
+  }
+  .rw-list > :nth-child(6n + 1),
+  .rw-list > :nth-child(6n + 2),
+  .rw-list > :nth-child(6n + 3) {
+    grid-column: 1;
+  }
+  .rw-list > :nth-child(n + 4):nth-child(-n + 6),
+  .rw-list > :nth-child(n + 10) {
+    grid-column: 2;
+  }
+  .rw-list > :nth-child(4) {
+    grid-row: 1;
+  }
+  .rw-list > :nth-child(5) {
+    grid-row: 2;
+  }
+  .rw-list > :nth-child(6) {
+    grid-row: 3;
+  }
+  .rw-list > :nth-child(10) {
+    grid-row: 4;
+  }
+  .rw-list > :nth-child(11) {
+    grid-row: 5;
+  }
+  .rw-list > :nth-child(12) {
+    grid-row: 6;
+  }
+  .rw .rw-row {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    grid-template-rows: auto auto;
+    gap: 3px 6px;
+    padding: 6px 4px 5px 6px;
+    align-content: center;
+    line-height: 1.06;
+  }
+  .rw-row .rw-index {
+    grid-row: 1/-1;
+    align-self: center;
+    width: 22px;
+    height: 26px;
+  }
+  .rw-row > :last-child {
+    margin-left: 0;
+  }
+  .rw-row .rw-stars svg {
+    width: 14px;
+    height: 14px;
+  }
+  .rw .rw-pin {
+    min-width: 29px;
+    height: 29px;
+    font-size: 17px;
+  }
+  .rw .rw-hq {
+    font-size: 14px;
+    padding: 0 6px;
+    height: 24px;
+  }
+  .rw-paper > .rw-tool {
+    left: 9px;
+    top: 9px;
+  }
+  .rw .rw-district {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .rw :is(.rw-live, .rw-nav) .rw-tool {
+    border-radius: 21px;
+  }
+  .touch .rw-talk {
+    bottom: 28%;
+  }
+}

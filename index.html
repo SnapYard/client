@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Match the island picker while the next island's modules load. -->
+    <style>
+      html { background: #081a35 }
+      .unstarted { position: fixed; inset: 0; margin: auto; width: 320px; max-width: 84vw; height: 260px; color: #f4f9ff; font: 18px/1.4 system-ui, sans-serif; text-align: center; pointer-events: auto }
+      .unstarted button { padding: 12px 26px; border: 0; border-radius: 30px; background: #ffd135; color: #081a35; font: inherit; cursor: pointer }
+    </style>
+    <!-- Where the game's code does not come, nothing in it can say so. This does, at once if the browser reports it, or else after two minutes
+         in sight: a phone on a line of 100 kilobits a second has the code by then. Whatever the game puts on the page takes its place. -->
+    <script>
+      ;(function () {
+        var box, ui, seconds = 0
+        var clock = setInterval(function () {
+          if (!document.hidden && ++seconds >= 120) show('Snapyard is taking a long time', 'The game is still on its way, and starts by itself once it is here. If nothing happens, check your connection and reload.')
+        }, 1000)
+        var watch = new MutationObserver(function () {
+          ui = ui || document.getElementById('ui')
+          if (ui && ui.lastChild && (ui.lastChild !== box || ui.firstChild !== box)) stop()
+        })
+        watch.observe(document, { childList: true, subtree: true })
+        addEventListener('error', failed, true)
+        function failed(e) {
+          var from = e.target
+          // The game's own code only: a browser's extensions fail on their own account.
+          if (from === window ? (e.filename || '').indexOf(location.origin + '/') === 0 : from.tagName === 'SCRIPT' && from.type === 'module')
+            show('Snapyard could not start', 'Part of the game did not arrive. Check your connection and try again. Your saved islands are safe.')
+        }
+        function stop() {
+          clearInterval(clock)
+          watch.disconnect()
+          removeEventListener('error', failed, true)
+          if (box) box.remove()
+        }
+        function show(title, why) {
+          ui = document.getElementById('ui')
+          if (!ui || (ui.firstChild && ui.firstChild !== box)) return
+          clearInterval(clock)
+          if (box) box.remove()
+          box = document.createElement('div')
+          var head = document.createElement('h1'),
+            text = document.createElement('p'),
+            again = document.createElement('button')
+          box.className = 'unstarted'
+          box.setAttribute('role', 'alert')
+          head.textContent = title
+          text.textContent = why
+          again.textContent = 'Reload'
+          again.onclick = function () { location.reload() }
+          box.append(head, text, again)
+          ui.append(box)
+        }
+      })()
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Snapyard</title>
+    <meta
+      name="description"
+      content="Snap bricks together, drive and fly what you build, and play with friends. Free, in your browser."
+    />
+    <!-- What a shared link looks like. Whoever shows it reads only whole addresses. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Snapyard" />
+    <meta
+      property="og:description"
+      content="Snap bricks together, drive and fly what you build, and play with friends. Free, in your browser."
+    />
+    <meta property="og:url" content="https://snapyard.org/" />
+    <meta property="og:image" content="https://snapyard.org/assets/ui/world-island.jpg" />
+    <meta property="og:image:width" content="1120" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Snapyard" />
+    <meta name="theme-color" content="#1c57a6" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="ui"></div>
+    <!-- A browser that is too old cannot read the game's code, so nothing in there could say so. This one is written for old ones. -->
+    <script>
+      ;(function () {
+        try {
+          new RegExp('(?<!a)b')
+          if (typeof structuredClone === 'function') return
+        } catch (e) {}
+        var box = document.createElement('div'),
+          head = document.createElement('h1'),
+          text = document.createElement('p')
+        box.className = 'joining tray'
+        box.setAttribute('role', 'alert')
+        head.textContent = 'Snapyard could not start'
+        text.textContent =
+          'This browser is too old for the game. Update it, or try a newer one. On an iPhone or iPad, update iOS: the game needs 16.4 or later.'
+        box.append(head, text)
+        document.getElementById('ui').append(box)
+      })()
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

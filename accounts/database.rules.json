@@ -1,0 +1,178 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "names": {
+      "$name": {
+        ".read": "auth != null",
+        ".write": "auth != null && ( ((!data.exists() || data.child('uid').val() === auth.uid || (data.child('left').isNumber() && data.child('left').val() < now - 7776000000)) && newData.child('uid').val() === auth.uid && !newData.child('left').exists() && newData.parent().parent().child('people').child(auth.uid).child('name').val().toLowerCase() === $name) || (data.child('uid').val() === auth.uid && newData.child('uid').val() === 'gone' && newData.child('left').val() === now && (!newData.parent().parent().child('people').child(auth.uid).exists() || newData.parent().parent().child('people').child(auth.uid).child('name').val().toLowerCase() !== $name)))",
+        "uid": {
+          ".validate": "newData.getPriority() === null && (newData.isString())"
+        },
+        "left": {
+          ".validate": "newData.getPriority() === null && (newData.isNumber())"
+        },
+        "$other": {
+          ".validate": false
+        },
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "people": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('friends').child(auth.uid).child($uid).exists() || root.child('requests').child(auth.uid).child($uid).exists() || root.child('sent').child(auth.uid).child($uid).exists())",
+        ".write": "auth != null && auth.uid === $uid && ( (!newData.exists() && newData.parent().parent().child('names').child(data.child('name').val().toLowerCase()).child('left').val() === now) || (newData.exists() && newData.parent().parent().child('names').child(newData.child('name').val().toLowerCase()).child('uid').val() === auth.uid && ((data.exists() && data.child('name').val().toLowerCase() === newData.child('name').val().toLowerCase()) || (newData.parent().parent().child('claims').child(auth.uid).val() === now && (!data.exists() || newData.parent().parent().child('names').child(data.child('name').val().toLowerCase()).child('left').val() === now)))))",
+        ".validate": "newData.getPriority() === null && (newData.hasChildren(['name']))",
+        "name": {
+          ".validate": "newData.getPriority() === null && (newData.isString() && newData.val().matches(/^[A-Za-z][A-Za-z0-9_-]{2,15}$/) && !newData.val().matches(/^(mod|mods|system|owner|gone|player|bot|you)$/i) && !newData.val().matches(/(snap[-_]*yard|adm[i1l]n|moderator|official|support|staff)/i))"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "claims": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && newData.val() === now && (!data.exists() || data.val() < now - 2592000000)",
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "asks": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && (!data.child('at').exists() || data.child('at').val() < now - 2000) && (newData.child('at').val() === now || (!newData.exists() && !newData.parent().parent().child('people').child($uid).exists()))",
+        ".validate": "newData.getPriority() === null && (newData.hasChildren(['at', 'to']))",
+        "at": {
+          ".validate": "newData.getPriority() === null && (newData.isNumber())"
+        },
+        "to": {
+          ".validate": "newData.getPriority() === null && (newData.isString() && newData.val().length <= 128)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "requests": {
+      "$to": {
+        ".read": "auth != null && auth.uid === $to",
+        "$from": {
+          ".write": "auth != null && (auth.uid === $to || auth.uid === $from) && ( (!newData.exists() && !newData.parent().parent().parent().child('sent').child($from).child($to).exists()) || (auth.uid === $from && $to !== $from && !data.exists() && newData.val() === now && root.child('people').child($to).exists() && root.child('people').child($from).exists() && !root.child('blocked').child($to).child($from).exists() && !root.child('blocked').child($from).child($to).exists() && !root.child('friends').child($to).child($from).exists() && newData.parent().parent().parent().child('sent').child($from).child($to).exists() && newData.parent().parent().parent().child('asks').child($from).child('at').val() === now && newData.parent().parent().parent().child('asks').child($from).child('to').val() === $to))",
+          ".validate": "newData.getPriority() === null"
+        },
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "sent": {
+      "$from": {
+        ".read": "auth != null && auth.uid === $from",
+        "$to": {
+          ".write": "auth != null && (auth.uid === $to || auth.uid === $from) && ( (!newData.exists() && !newData.parent().parent().parent().child('requests').child($to).child($from).exists()) || (auth.uid === $from && newData.val() === now && newData.parent().parent().parent().child('requests').child($to).child($from).val() === now))",
+          ".validate": "newData.getPriority() === null"
+        },
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "friends": {
+      "$a": {
+        ".read": "auth != null && auth.uid === $a",
+        "$b": {
+          ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && ( (!newData.exists() && !newData.parent().parent().child($b).child($a).exists()) || (newData.val() === now && !data.exists() && newData.parent().parent().child($b).child($a).val() === now && ((auth.uid === $a && root.child('requests').child($a).child($b).exists()) || (auth.uid === $b && root.child('requests').child($b).child($a).exists())) && !newData.parent().parent().parent().child('requests').child($a).child($b).exists() && !newData.parent().parent().parent().child('requests').child($b).child($a).exists()))",
+          ".validate": "newData.getPriority() === null"
+        },
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "blocked": {
+      "$a": {
+        ".read": "auth != null && auth.uid === $a",
+        "$b": {
+          ".write": "auth != null && auth.uid === $a && (!newData.exists() || ((newData.val() === now || newData.child('at').val() === now) && $a !== $b && root.child('people').child($b).exists() && !newData.parent().parent().parent().child('friends').child($a).child($b).exists() && !newData.parent().parent().parent().child('requests').child($a).child($b).exists()))",
+          ".validate": "newData.getPriority() === null && (newData.isNumber() || newData.hasChildren(['at', 'name']))",
+          "at": {
+            ".validate": "newData.getPriority() === null && (newData.isNumber())"
+          },
+          "name": {
+            ".validate": "newData.getPriority() === null && (newData.isString() && newData.val().length <= 16)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "hidden": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.getPriority() === null && (newData.val() === true)"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "status": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('friends').child($uid).child(auth.uid).exists())",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+        "$page": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.getPriority() === null && ($page.matches(/^[0-9a-f]$/) && newData.hasChildren(['i', 'n', 'at']))",
+          "i": {
+            ".validate": "newData.getPriority() === null && (newData.isString() && newData.val().length <= 40)"
+          },
+          "n": {
+            ".validate": "newData.getPriority() === null && (newData.isString() && newData.val().length <= 24)"
+          },
+          "f": {
+            ".validate": "newData.getPriority() === null && (newData.isNumber() && newData.val() >= 0 && newData.val() <= 3)"
+          },
+          "c": {
+            ".validate": "newData.getPriority() === null && (newData.getPriority() === null && (newData.isString() && newData.val().matches(/^[a-z0-9]{4,20}$/)))"
+          },
+          "at": {
+            ".validate": "newData.getPriority() === null && (newData.val() === now)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    },
+    "invites": {
+      "$to": {
+        ".read": "auth != null && auth.uid === $to",
+        "$from": {
+          ".write": "auth != null && (auth.uid === $to || auth.uid === $from) && (!newData.exists() || (auth.uid === $from && root.child('friends').child($to).child($from).exists() && newData.parent().parent().parent().child('asks').child($from).child('at').val() === now && newData.parent().parent().parent().child('asks').child($from).child('to').val() === $to))",
+          ".validate": "newData.getPriority() === null && (newData.hasChildren(['c', 'i', 'n', 'at']))",
+          "c": {
+            ".validate": "newData.getPriority() === null && (newData.getPriority() === null && (newData.isString() && newData.val().matches(/^[a-z0-9]{4,20}$/)))"
+          },
+          "i": {
+            ".validate": "newData.getPriority() === null && (newData.isString() && newData.val().length <= 40)"
+          },
+          "n": {
+            ".validate": "newData.getPriority() === null && (newData.isString() && newData.val().length <= 24)"
+          },
+          "at": {
+            ".validate": "newData.getPriority() === null && (newData.val() === now)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        ".validate": "newData.getPriority() === null"
+      },
+      ".validate": "newData.getPriority() === null"
+    }
+  }
+}
