@@ -1,7 +1,8 @@
 import { Quaternion, Vector3 } from 'three'
 import type { Link, Part, SaveData } from './build.ts'
+import { summit } from './cliff-faces.ts'
 import { spotOf, type Spot } from './build/shapes.ts'
-import { dock, landingSpot, quay, rocks, type Rock, type Sanctuary } from './sanctuary.ts'
+import { beforeSummitGate, dock, landingSpot, quay, rocks, summitGate, type Rock, type Sanctuary } from './sanctuary.ts'
 import { shallows } from './shallows.ts'
 import type { Sim } from './sim.ts'
 import { STUD } from './units.ts'
@@ -10,7 +11,8 @@ import { STUD } from './units.ts'
 // rock, which throws a boat to pieces and holds a player fast. So whatever is in the rock when a world is loaded is set down in open
 // water beside the pier, whole and as it was. That is done once: a world that has been put up with the mountain in it says so (`RISEN`),
 // and what a player does there from then on is never moved. The same is done beside the turtle that comes to rest behind the mountain
-// when the adventure is over, each time that it comes: there is only sea while it is not there.
+// when the adventure is over, each time that it comes: there is only sea while it is not there. The gate on top is younger than the
+// mountain: what stood in its place is set down on the paving in front of it, whenever a world is loaded that has something in there.
 
 /** Meters into the rock from which something is inside it, and not only leaning on it. */
 const DEEP = 0.1
@@ -82,7 +84,9 @@ export function ashoreFrom(sim: Sim, p: Vector3): Vector3 {
   const site = sim.terrain.island.sanctuary
   if (!site || dock(site, p).onDeck) return p
   if (!holds(sim, solid(sim, rocks(site)), p)) return p
-  const { x, y, z } = landingSpot(site, p)
+  const g = summitGate(site),
+    top = Math.abs(p.x - g.x) < 8 && Math.abs(p.y - g.y) < 2 && Math.abs(p.z - g.z) < 4,
+    { x, y, z } = top ? beforeSummitGate(site, 0) : landingSpot(site, p)
   return new Vector3(x, y, z)
 }
 
@@ -218,6 +222,37 @@ export function fromTheRock(sim: Sim, data: SaveData) {
     m,
     m,
     box => byThePier(site, box.max.clone().sub(box.min)),
+  )
+}
+/** Meters from the leaves of the gate on top to the far side of the paving, and how far to either side of them it is free. */
+const PAVED = 34,
+  ASIDE = 12
+/**
+ * The same for the gate on top, in a world that has the mountain already: what was parked where it stands now is set down on the paving.
+ * Nothing is solid out there but what stands on it.
+ */
+export function fromTheGate(sim: Sim, data: SaveData) {
+  const site = sim.terrain.island.sanctuary
+  if (!site) return null
+  const g = summitGate(site),
+    all = rocks(site),
+    gate = all.slice(summit.row),
+    standing = all.filter(r => r.y + r.h / 2 > g.y + 0.1)
+  return setDown(
+    sim,
+    () => data,
+    site,
+    solid(sim, gate),
+    solid(sim, standing),
+    ({ min, max }) => {
+      const tries: Try[] = [],
+        x = (min.x + max.x) / 2,
+        deep = (max.z - min.z) / 2
+      for (let out = 6; out + deep < PAVED; out++)
+        for (let side = -ASIDE; side <= ASIDE; side += 2)
+          tries.push({ x: x + side, z: g.z - out - deep, far: Math.hypot(out, side * 1.5) })
+      return tries
+    },
   )
 }
 /**

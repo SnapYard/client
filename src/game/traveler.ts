@@ -128,6 +128,10 @@ export class Traveler {
   get home() {
     return this.button.hidden || this.open || this.friend?.riding ? undefined : this.book?.who.name
   }
+  /** Whether the adventure is behind this player. A visitor's own is not known here. */
+  get finished() {
+    return !!this.book
+  }
   safePlace() {
     const start = this.friend?.riding && this.friend.home
     return start ? [start.x, start.y, start.z] : undefined

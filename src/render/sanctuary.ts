@@ -3,9 +3,10 @@ import { Group, Mesh, PlaneGeometry, type Vector3 } from 'three'
 import type { Scene } from 'three'
 import { WATER_LEVEL } from '../core/water.ts'
 import { landing } from '../core/cliff-faces.ts'
-import type { Sanctuary } from '../core/sanctuary.ts'
+import type { Sanctuary, Way } from '../core/sanctuary.ts'
 import { Scenery, hangGardens, loadScene, water } from '../../heart/facade.mjs'
 import { farMountain } from './far-mountain.ts'
+import { SummitGate } from './summit-gate.ts'
 
 /** From how near the real mountain is fetched, in meters from its middle: the coast on this side, the peak and Lighthouse Pier are inside, the yard is not. */
 const NEAR = 450
@@ -17,6 +18,7 @@ export class Headland {
   private shell = new Group()
   private veil = new Mesh(new PlaneGeometry(6.32, 6.6), recess())
   private set?: Scenery
+  private top?: SummitGate
   /** What is seen in its place until it has come, however long that takes. Most who play here never sail out to it. */
   private far: ReturnType<typeof farMountain> | null = farMountain()
   private started = false
@@ -43,10 +45,11 @@ export class Headland {
       more()
     })
     hangGardens(set)
+    this.top = new SummitGate(this.shell, set, this.veil.material)
     this.set = set
   }
-  /** `eye` is where it is looked at from. */
-  update(t: number, open: number, eye: Vector3) {
+  /** `open` is how far the gate at `way` is open, and `eye` where it is looked at from. */
+  update(t: number, open: number, eye: Vector3, way: Way = 'pier') {
     const { position: at } = this.shell
     if (!this.started && t >= this.retry && Math.hypot(eye.x - at.x, eye.z - at.z) < NEAR)
       void this.load().catch(() => {
@@ -56,11 +59,13 @@ export class Headland {
     if (this.far) this.turn(this.far, t)
     if (!this.set) return
     this.set.time.value = t
+    const pier = way === 'pier' ? open : 0
+    this.top?.update(open - pier, eye)
     for (const s of [-1, 1]) {
       const door = this.set.groups.get('Copper leaf ' + s)
-      if (door) door.position.x = s * 3.08 * open
+      if (door) door.position.x = s * 3.08 * pier
     }
-    this.veil.visible = open > 0
+    this.veil.visible = pier > 0
     if (open > 0) {
       this.veil.material.uniforms.opening.value = open
       this.veil.material.uniforms.clock.value = t

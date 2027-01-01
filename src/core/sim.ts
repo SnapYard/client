@@ -3,7 +3,7 @@ import { Quaternion, Vector3 } from 'three'
 import { BuildWorld, type Group, type Part } from './build.ts'
 import { Garage } from './garage.ts'
 import { holdIn } from './edge.ts'
-import { besideHost, closeMountain } from './sanctuary.ts'
+import { besideHost, closeMountain, onTop } from './sanctuary.ts'
 import { Emotes } from './emotes.ts'
 import { Eagles, type Eagle } from './eagle.ts'
 import { Character, TALL, type MoveInput, type Person } from './character.ts'
@@ -165,13 +165,14 @@ export class Sim {
       ball = new build.rapier.Capsule(TALL.half, TALL.radius + 0.15),
       at = new Vector3(),
       site = terrain.island.sanctuary,
-      boards = site && besideHost(site, by, this.others.size)
+      boards = site && besideHost(site, by, this.others.size),
+      ground = site && onTop(site, by) ? (x: number, z: number) => this.summitAt(by, x, z) : null
     if (boards) return at.set(boards.x, boards.y, boards.z)
     for (let i = 0; i < 48; i++) {
       const a = i * 2.4,
         r = 1.6 + i * 0.22
       at.set(by.x + Math.cos(a) * r, 0, by.z + Math.sin(a) * r)
-      at.y = terrain.heightAt(at.x, at.z)
+      at.y = ground ? ground(at.x, at.z) : terrain.heightAt(at.x, at.z)
       terrain.ensure(at.x, at.z, 2)
       if (
         at.y > 0.3 &&
@@ -185,6 +186,20 @@ export class Sim {
     }
     at.y += 0.1
     return at
+  }
+
+  /** How high the top of the mountain is there, or the sea if that is beside it. The land below it is the floor of the sea. */
+  private summitAt(by: Vector3, x: number, z: number) {
+    const { physics, rapier } = this.build,
+      from = by.y + 1,
+      hit = physics.castRay(
+        new rapier.Ray({ x, y: from, z }, { x: 0, y: -1, z: 0 }),
+        from,
+        true,
+        rapier.QueryFilterFlags.ONLY_FIXED,
+      ),
+      at = { x, y: hit ? from - hit.timeOfImpact : 0, z }
+    return onTop(this.terrain.island.sanctuary!, at) ? at.y : 0
   }
 
   /** One step of the world, for whoever runs it. A guest's is `copy`: tests/both-sides.test.ts says what is only in one of the two. */

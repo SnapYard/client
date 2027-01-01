@@ -219,8 +219,14 @@ export class Scenery {
   next(): boolean
   time: { value: number }
   groups: Map<string, Mesh>
+  /** What burns, waves or falls, by its name and its place. */
+  marks: Mark[]
 }
+export type Mark = [name: string, x: number, y: number, z: number, ...more: number[]]
 export function hangGardens(set: Scenery): void
+export function beams(parent: Group, marks: Mark[], clock: { value: number }): void
+export function candles(parent: Group, marks: Mark[], clock: { value: number }): void
+export function standards(parent: Group, marks: Mark[], clock: { value: number }): void
 export const water: number
 export const ridges: { s: number; z: number; h: number; inner: number; outer: number; i: number }[]
 export const shoulders: { x: number; z: number; w: number; d: number; h: number }[]
@@ -234,5 +240,6 @@ export const stairs: {
   tread: number
   post: { x: number; z: number }
 }
+export const summitGate: { x: number; y: number; z: number; scale: number }
 export const treads: { z: number; top: number }[]
 export const lantern: { x: number; z: number; floor: number }

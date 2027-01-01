@@ -3,7 +3,7 @@
 // objective, progress data or interior collider is present offshore.
 import { writeFileSync } from 'node:fs'
 import { crown } from './crown.mjs'
-import { lantern, quay, stairs, treads, water } from '../../sim/headland.mjs'
+import { lantern, quay, stairs, summitGate, treads, water } from '../../sim/headland.mjs'
 import { preserves } from '../../sim/grounds.mjs'
 const { x, z, w, y, end } = quay
 const b = crown(),
@@ -51,6 +51,21 @@ for (const { z, w, h } of preserves) {
 }
 add(lantern.x, lantern.floor + 9, lantern.z, 6.5, 18, 6.5)
 add(lantern.x, lantern.floor + 20.78, lantern.z, 7.116, 5.634, 7.116)
+const own = boxes.length
+{
+  // The gate on top, by the measures of the one at the pier: across, up from its boards, and out from its leaves.
+  const { x, y, z, scale: k } = summitGate,
+    part = (u, v, out, w, h, d) => add(x - out * k, y + v * k, z + u * k, d * k, h * k, w * k)
+  part(0, 4.47, -1.25, 13.54, 8.98, 2.21)
+  part(0, 3.27, 0.166, 7.41, 6.555, 0.618)
+  part(0, 8.04, 0.53, 14.43, 2.398, 2.74)
+  for (const s of [-1, 1]) {
+    part(4.43 * s, 3.53, 0.52, 1.938, 7.06, 1.773)
+    part(7.738 * s, 2.31, 1.664, 3.38, 6.39, 3.39)
+    part(7.738 * s, 1.958, -1.615, 3.713, 8.762, 1.551)
+    part(3.256 * s, 0.816, 2.719, 0.729, 1.622, 0.729)
+  }
+}
 const dst = process.argv[2] || '..'
 writeFileSync(
   dst + '/src/core/cliff-faces.ts',
@@ -61,6 +76,8 @@ export const faces: [number, number, number, number, number, number][] = [
 ${boxes.map(x => '  [' + x.join(', ') + '],').join('\n')}
 ]
 export const landing = { x: ${x}, from: ${z}, to: ${end}, height: ${(y - water).toFixed(2)}, width: ${w} }
+// The gate on top: how far its leaves are toward the pier and across, how high it stands, how wide the way in is, and from which row on it is made.
+export const summit = { out: ${summitGate.z}, x: ${summitGate.x}, height: ${(summitGate.y - water).toFixed(2)}, width: ${+(6.4 * summitGate.scale).toFixed(2)}, row: ${own} }
 `,
 )
 console.log(boxes.length + ' anchored shapes')

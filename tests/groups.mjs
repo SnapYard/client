@@ -156,6 +156,7 @@ export const GROUPS = {
       'ironclad',
       'voyage',
       'sanctuary',
+      'summit-gate',
       'shallows',
       'cliff-faces',
       'coast-chart',
@@ -208,6 +209,7 @@ export const GROUPS = {
       skyworks
       skyworks-sound
       stand
+      summit-gate
       tides
       towing
       voyage
@@ -229,6 +231,8 @@ export const GROUPS = {
       heartSite
       heartStall
       heartStay
+      heartSummit
+      heartSummitPhone
       heartSwim
       ironclad
       phone-eagle

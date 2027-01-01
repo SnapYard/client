@@ -1,7 +1,7 @@
 import type { SaveData } from '../core/build.ts'
 import { understood } from '../core/build/saving.ts'
 import { stock } from '../core/pit.ts'
-import { fromTheRock } from '../core/from-the-rock.ts'
+import { fromTheGate, fromTheRock } from '../core/from-the-rock.ts'
 import { RISEN, risen } from '../core/sanctuary.ts'
 import { Sim } from '../core/sim.ts'
 import { Terrain } from '../core/terrain.ts'
@@ -10,7 +10,8 @@ import type { Place } from './store.ts'
 /**
  * Puts up the pieces that were saved of an island, and those that its destinations have gained since. Says whether `all` the
  * player's pieces are there, and whether nothing at all was lost on us, `whole`. What would start inside the mountain is set down beside its
- * pier, and `moved` says where that took whoever was on it. Throws where it cannot be read.
+ * pier, or in front of the gate on top if it was parked where that stands now. `moved` says where that took whoever was on it, and `sea`
+ * whether it was to the pier. Throws where it cannot be read.
  */
 export function putUp(sim: Sim, { build: saved, stocked, outpost }: Place) {
   const { build } = sim
@@ -18,20 +19,21 @@ export function putUp(sim: Sim, { build: saved, stocked, outpost }: Place) {
   // Pieces that this version does not know are left out.
   const read = build.parts.size >= saved!.parts.length,
     // Only what was left there before the mountain was: whatever a player does at it since is theirs, and stays.
-    moved = stocked?.includes(RISEN) ? null : clearOfRock(sim, saved!),
+    sea = !stocked?.includes(RISEN),
+    moved = clearOf(sea ? fromTheRock : fromTheGate, sim, saved!),
     clear = understood(build, saved!),
     own = [...build.parts.values()].filter(p => !p.kept),
     // A save from before there were other destinations says only that Volcano Island's pieces are up.
     now = risen(sim, stock(sim, stocked ?? (outpost ? ['volcano-island'] : []))),
     // A puzzle that is no more takes along what the player had fixed to it.
     all = read && own.every(p => build.parts.has(p.id))
-  return { all, whole: all && clear, stocked: now, moved: moved?.along }
+  return { all, whole: all && clear, stocked: now, moved: moved?.along, sea }
 }
 
 /** Whatever goes wrong with it, the island is up: rather in the rock than not at all. */
-function clearOfRock(sim: Sim, saved: SaveData) {
+function clearOf(rock: typeof fromTheRock, sim: Sim, saved: SaveData) {
   try {
-    const moved = fromTheRock(sim, saved)
+    const moved = rock(sim, saved)
     if (moved) sim.build.load(moved.data)
     return moved
   } catch (e) {

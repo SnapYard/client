@@ -3,6 +3,7 @@ import { FRAMED, pageWith } from '../discord/frame.ts'
 import { Temple } from '../net/temple.ts'
 import { band } from './party.ts'
 import { mooring } from '../render/mooring.ts'
+import type { Machine } from '../core/vehicle.ts'
 import type { Assets } from '../render/assets.ts'
 import type { MaterialSet } from '../render/parts/finishes.ts'
 import { playYard } from './realm.ts'
@@ -11,7 +12,20 @@ import { Traveler, type Needs as TravelerNeeds } from './traveler.ts'
 import { Vector3 } from 'three'
 import { slip } from '../core/terrain/offshore.ts'
 import { carried } from '../core/person.ts'
-import { dock, quay, landingSpot, type Sanctuary } from '../core/sanctuary.ts'
+import {
+  atSummitGate,
+  beforeSummitGate,
+  besideMountain,
+  dock,
+  landingSpot,
+  onTop,
+  quay,
+  summitGate,
+  type Sanctuary,
+  type Way,
+} from '../core/sanctuary.ts'
+import { HALF_BODY, RADIUS } from '../core/character/shape.ts'
+import { inSight, roundTo, wayIn } from './way-in.ts'
 import { Headland } from '../render/sanctuary.ts'
 import type { Sailing } from '../ui/sailing.ts'
 import { words } from '../ui/device.ts'
@@ -48,6 +62,18 @@ type Needs = Readonly<
 /** And what its companion needs, which it only hands on. */
 type Whole = Needs & TravelerNeeds
 
+/** What somebody who has just come down on top is told, once: where to go and what to press there. */
+const landed = (parked: boolean) =>
+  parked
+    ? words(
+        'You made it to the top! Press F to get out, then follow the arrow to the big doors.',
+        'You made it to the top! Tap Get out, then follow the arrow to the big doors.',
+      )
+    : words(
+        'The way in is up here. Follow the arrow to the big doors and press F.',
+        'The way in is up here. Follow the arrow to the big doors and tap Enter.',
+      )
+
 /** The sea stays in memory while the crew is below, including the player's boat. */
 export class VoyageGate {
   readonly traveler: Traveler
@@ -67,6 +93,12 @@ export class VoyageGate {
   private shortcut: boolean
   private greeted = false
   private returning = false
+  /** Where we went in, and so where we come out. */
+  private way: Way = 'pier'
+  /** Whether we have come out and not left the mountain since. */
+  private out = false
+  /** What we have been told since we came here: in a machine at rest on top, and on our feet there. */
+  private told = { parked: false, foot: false }
   constructor(g: Whole, site: Sanctuary, assets: Assets, materials: MaterialSet) {
     this.g = g
     this.temple = new Temple(g.together)
@@ -151,8 +183,9 @@ export class VoyageGate {
     const c = this.g.sim.character,
       d = dock(this.site, c.pos)
     if (c.swimming && d.inWater) return 'Climb onto pier'
-    if (d.threshold && playYard) return 'Mountain gate'
-    if (d.threshold) return this.g.together.guest ? 'Wait for the owner' : 'Enter ' + this.site.name
+    const gate = d.threshold || atSummitGate(this.site, c.pos)
+    if (gate && playYard) return 'Mountain gate'
+    if (gate) return this.g.together.guest ? 'Wait for the owner' : 'Enter ' + this.site.name
     if (this.berth()) return 'Board boat'
     return ''
   }
@@ -164,7 +197,8 @@ export class VoyageGate {
       this.ashore(c.pos)
       return true
     }
-    if (!d.threshold) {
+    const top = atSummitGate(this.site, c.pos)
+    if (!d.threshold && !top) {
       const boat = this.berth()
       if (!boat) return false
       this.returning = true
@@ -191,7 +225,8 @@ export class VoyageGate {
     if (g.building) g.setBuilding(false, false)
     g.toolbox.putAway()
     g.save()
-    g.yaw = c.yaw = -Math.PI / 2
+    this.way = top ? 'summit' : 'pier'
+    g.yaw = c.yaw = top ? Math.PI : -Math.PI / 2
     g.pitch = 0.017
     g.view.looked = g.clock
     this.temple.cross(true)
@@ -341,7 +376,11 @@ export class VoyageGate {
       q = quay(this.site)
     // A visitor can be holding a vehicle or riding when the owner enters.
     // Leave those seats intact. Bring walkers out side by side at the pier.
-    if (!me.seat && !carried(me) && !g.driver.machine) {
+    this.out = true
+    if (me.seat || carried(me) || g.driver.machine) {
+      // They stay where they sit.
+    } else if (this.way === 'summit') this.comeOut()
+    else {
       const z = q.z + [0, -1.65, 1.65, 0][g.together.myId]
       const x = q.x + (g.together.myId === 3 ? 6.7 : 8.7)
       g.sim.terrain.ensure(x, z, 15)
@@ -353,6 +392,25 @@ export class VoyageGate {
     window.focus()
     g.start()
   }
+  /** In front of the gate on top, turned away from it, or where they went in if something is parked there. */
+  private comeOut() {
+    const g = this.g,
+      me = g.sim.character,
+      { x, y, z } = beforeSummitGate(this.site, g.together.myId),
+      { physics, build } = g.sim
+    g.sim.terrain.ensure(x, z, 15)
+    const taken = physics.intersectionWithShape(
+      { x, y: y + HALF_BODY + RADIUS + 0.05, z },
+      { x: 0, y: 0, z: 0, w: 1 },
+      new build.rapier.Capsule(HALF_BODY, RADIUS),
+      undefined,
+      undefined,
+      me.collider,
+    )
+    if (!taken || !onTop(this.site, me.pos)) me.teleport(new Vector3(x, y, z))
+    g.yaw = me.yaw = 0
+    g.pitch = -0.18
+  }
   // The normal vehicle lesson goes on wherever the game goes on, in a boat too. It waits
   // on foot at the pier, where there is a boat to take, and while something here has the screen.
   get awayFromYard() {
@@ -362,7 +420,8 @@ export class VoyageGate {
       this.traveler.open ||
       g.sim.character.saddle ||
       (!g.driver.machine && g.voyage.pier()) ||
-      dock(this.site, g.sim.character.pos).inWater
+      dock(this.site, g.sim.character.pos).inWater ||
+      onTop(this.site, g.sim.character.pos)
     )
   }
   /** `tracking` is whether it may be pointed at from afar. `point` in voyage.ts says when it is asked. */
@@ -379,7 +438,17 @@ export class VoyageGate {
     }
     const m = g.driver.machine,
       boat = !!m?.marine.length,
-      home = g.sim.terrain.piers.find(o => !o.land)
+      way = this.nearest(tracking)
+    if (way === 'summit') {
+      this.toTop(compass)
+      return true
+    }
+    if (way) {
+      const to = roundTo(this.site, c.pos)
+      compass.set('Way in', to.far, Math.atan2(to.x - c.pos.x, c.pos.z - to.z) + g.yaw)
+      return true
+    }
+    const home = g.sim.terrain.piers.find(o => !o.land)
     if (!boat || tracking) this.returning = false
     const speed = boat ? Math.abs(m?.speed ?? 0) : 0
     if (!boat && d.gap > 7 && (m || c.roost?.riding || g.firstSteps.teaching)) return false
@@ -403,6 +472,49 @@ export class VoyageGate {
     this.drawBearing(compass, close ? 'West pier' : this.site.name, x, z, speed)
     return true
   }
+  /** The way in that somebody on the mountain or beside it is to be shown, if any. */
+  private nearest(tracking: boolean) {
+    const g = this.g,
+      c = g.sim.character,
+      m = g.driver.machine
+    if (!besideMountain(this.site, c.pos)) {
+      this.out = false
+      this.told = { parked: false, foot: false }
+      if (!inSight(this.site, c.pos)) return null
+    }
+    return wayIn(this.site, {
+      at: c.pos,
+      how: m
+        ? this.parked(m)
+          ? 'parked'
+          : m.marine.length
+            ? 'boat'
+            : 'flying'
+        : c.roost || c.gliding || c.saddle
+          ? 'flying'
+          : 'foot',
+      tracking,
+      through: this.out || this.traveler.finished,
+    })
+  }
+  /** Whether a machine has come to rest up there. One that hovers has not. */
+  private parked(m: Machine) {
+    const { x, z } = m.frameLink.group.body.linvel()
+    return Math.hypot(x, z) < 1.5 && onTop(this.site, this.g.sim.character.pos) && this.g.sim.homeward.down(m)
+  }
+  /** Leads to the gate on top, and says once what to do there. */
+  private toTop(compass: Sailing) {
+    const g = this.g,
+      c = g.sim.character,
+      p = summitGate(this.site),
+      m = g.driver.machine,
+      what = m ? 'parked' : 'foot'
+    if (atSummitGate(this.site, c.pos)) return
+    this.drawBearing(compass, 'Way in', p.x - c.pos.x, p.z - 2 - c.pos.z, 0)
+    if (this.told[what] || ui.toasting || (m ? !this.parked(m) : !c.grounded)) return
+    this.told[what] = true
+    ui.toast(landed(!!m), 6)
+  }
   private drawBearing(compass: Sailing, name: string, x: number, z: number, speed: number) {
     const r = Math.hypot(x, z)
     const slow = speed >= 4 && r < (speed * speed) / 17 + 10
@@ -425,7 +537,13 @@ export class VoyageGate {
     this.since = 0
     this.enter(true)
     this.clear()
+    this.way = this.wayOf(g.sim.character.pos) ?? this.wayOf(g.sim.others.get(0)?.pos) ?? 'pier'
     this.embed()
+  }
+  /** Where somebody comes out who is taken inside from here. */
+  private wayOf(p?: Vector3) {
+    if (!p) return undefined
+    return onTop(this.site, p) ? 'summit' : dock(this.site, p).gap < 14 ? 'pier' : undefined
   }
   frame(dt: number) {
     this.follow()
@@ -442,7 +560,12 @@ export class VoyageGate {
     }
     if (this.g.playing || this.mountain.ready) {
       const progress = Math.min(1, this.since / 0.95)
-      this.mountain.update(this.g.sim.time, this.entering ? progress * progress * (3 - 2 * progress) : 0, this.g.eye)
+      this.mountain.update(
+        this.g.sim.time,
+        this.entering ? progress * progress * (3 - 2 * progress) : 0,
+        this.g.eye,
+        this.way,
+      )
     }
     this.traveler.show()
     heartNews(this.g, this.traveler, dt)

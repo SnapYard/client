@@ -17,6 +17,9 @@ export const treads = Array.from({ length: 14 }, (_, i) => ({
   z: stairs.landing.to + (i + 0.5) * stairs.tread,
   top: quay.y - water - (i + 1) * 0.24,
 }))
+// The gate up here, for whoever comes by air: the pier's own doors, a little smaller, in front of the rock east of the great star.
+// `x` is the plane of the leaves, which face the star, and `z` their middle.
+export const summitGate = { x: 21, y: 0.04, z: 1.6, scale: 0.85 }
 export const lantern = { x: -28, z: -12, floor: 28.8 }
 export const faces = [-1, 1]
 const ranges = [

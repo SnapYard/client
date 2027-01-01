@@ -11,7 +11,12 @@ Sail east and approach the dock from the west.
 Step off the boat, walk up to the copper doors and press **F** or the on-screen action.
 Somebody who comes swimming walks out of the water on the stone stairs at the left side of the pier, between two lanterns.
 The **F** action **Climb onto pier** works from the water all around it.
-The pier has the only entrance, even for someone who arrives by air.
+Somebody who comes by air has a gate of their own on top: the same copper doors between the same two birds, facing the great star in the paving, with a shaft of light over them.
+Both gates lead into the same adventure by the same rules, and everybody comes out where they went in, or at the gate nearest to them if a friend took them along.
+What they flew there in stays where they left it.
+Around the mountain the compass shows **Way in**: the gate on top from anywhere up there and from the air over it, and the pier to whoever swims or stands lower down, by the way around the rocks.
+Whoever has just landed is told once to get out, follow the arrow and press **F** or tap **Enter**.
+Once they have come out, or have finished the adventure, only the marker on the map still points there.
 
 ## One Heart in many bodies
 
@@ -138,7 +143,7 @@ Neither shortcut unlocks a Heart on the regular course.
 Use the same browser and origin to continue an existing save.
 
 Run `npm run test:heart` for the campaign, saves, landing and crossing checks.
-Run `npm run scenes -- heartSail heartSwim heartPedestal heartSite heartRefused heartStall heartPhone lostHeart heartAway heartHome heartVoyage heartOnline heartFriend` for the browser checks.
+Run `npm run scenes -- heartSail heartSwim heartSummit heartSummitPhone heartPedestal heartSite heartRefused heartStall heartPhone lostHeart heartAway heartHome heartVoyage heartOnline heartFriend` for the browser checks.
 These cover the boat trip in both directions, the shared workbench, a backgrounded owner, return home, complete course, an interrupted four-player visit and the friend in the vault.
 `heartSite` serves the game with the headers of `relay/aws/stack.yaml`, and `heartRefused` and `heartStall` hold the page or its downloads back.
 
@@ -146,6 +151,8 @@ The baked rooms live in `heart/art`.
 Run the offline builders from `heart/` when changing the models.
 For example, `node tools/ruins/portico.mjs` rebuilds the courtyard and `node tools/ruins/crown.mjs` rebuilds the summit.
 `stairs` and `treads` in `heart/sim/headland.mjs` say where the stairs at the pier are, for the summit, for its collision surfaces and for the plain mountain seen from afar.
+`summitGate` there says where the gate on top is. `src/render/summit-gate.ts` makes it from the pieces of the gate at the pier, so it has no model of its own, and `wayIn` in `src/game/way-in.ts` has the rule for which of the two is pointed at.
+Run `node tools/ruins/breakwater.mjs` after moving it too.
 `heart/sim/pedestal.mjs` says how large the Heart's pedestal is, and how many times larger the room shows a small one with the body on it, and `Pedestal` in `heart/client/dais.mjs` draws it in the room and in the Build view.
 Run `node tools/ruins/breakwater.mjs` after changing the shoreline to update the collision surfaces in `src/core/cliff-faces.ts`.
 `node tools/pack-builder.mjs` packs the builder from the game's own models into `heart/art/builder.binz`, and lists its parts in `heart/client/builder-shape.mjs`.

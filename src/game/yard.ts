@@ -79,13 +79,14 @@ export class Yard {
   private load() {
     const { sim } = this.game,
       { build, character } = sim
-    let moved: ReturnType<typeof putUp>['moved']
+    let moved: ReturnType<typeof putUp>['moved'],
+      sea = false
     try {
       const saved = here.build
       if (!saved || (Array.isArray(saved.parts) && !saved.parts.length)) return false
       const put = putUp(sim, here),
         { all, whole, stocked } = put
-      moved = put.moved
+      ;({ moved, sea } = put)
       if (!all) this.keepCopy()
       else if (!whole) this.putAside(false)
       this.stocked = stocked
@@ -103,7 +104,13 @@ export class Yard {
         this.game.yaw = Number.isFinite(yaw) ? yaw! : 0
       }
       this.sitBack()
-      if (moved) ui.toast('There is a mountain at sea now. What you had there is on the water beside its pier', 12)
+      if (moved)
+        ui.toast(
+          sea
+            ? 'There is a mountain at sea now. What you had there is on the water beside its pier'
+            : 'There is a gate on top of the mountain now. What you had there is in front of it',
+          12,
+        )
     } catch (e) {
       console.warn('Could not go back to where we were', e)
     }
