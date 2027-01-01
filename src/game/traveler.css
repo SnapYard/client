@@ -1,0 +1,367 @@
+.pip-home,
+.pip-sheet button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border-radius: 15px;
+  border: 2px solid #06203140;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.08;
+}
+.pip-home:not([hidden]) {
+  display: flex;
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  top: calc(env(safe-area-inset-top) + 82px);
+  z-index: 7;
+  color: #fff;
+  background: #0c3343ed;
+  box-shadow: 0 3px #081a27aa;
+  min-height: 46px;
+  padding: 8px 11px;
+}
+.pip-home[hidden] {
+  display: none;
+}
+.pip-home span {
+  max-width: 115px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pip-home kbd {
+  color: #d0fff5;
+  background: transparent;
+  border: 1px solid #ffffff66;
+  border-radius: 6px;
+  padding: 2px 5px;
+  font: inherit;
+  font-size: 13px;
+}
+.pip-home:hover {
+  background: #145668;
+}
+.pip-sheet {
+  margin: auto;
+  width: min(450px, 93vw);
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  border-radius: 28px;
+  color: #133347;
+  background: #fffcf2;
+  box-shadow:
+    0 6px #bbd5ce,
+    0 16px 54px #112e3eb0;
+}
+.pip-sheet::backdrop {
+  background: #04263280;
+  backdrop-filter: blur(5px);
+}
+.pip-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+/* The title and what is pressed last stay in view. The rest scrolls between them, and an arrow says that it goes on. */
+.pip-sheet article {
+  --in: 23px;
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.pip-sheet article > header {
+  flex: none;
+  padding: 19px var(--in) 10px;
+}
+.pip-scroll {
+  min-height: 0;
+  padding: 4px var(--in) 23px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.pip-foot {
+  flex: none;
+  padding: 0 var(--in) 21px;
+}
+.pip-foot:not(:has(> :not(.pip-issue:empty))) {
+  display: none;
+}
+.pip-scroll:not(:has(~ .pip-foot > :not(.pip-issue:empty))) {
+  padding-bottom: 25px;
+}
+.pip-end {
+  display: block;
+  height: 3px;
+  margin-top: -3px;
+  pointer-events: none;
+}
+.pip-more {
+  position: relative;
+  flex: none;
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.pip-more::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30px;
+  background: linear-gradient(#fffcf200, #fffcf2);
+}
+.pip-sheet .pip-more svg {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  color: #fff;
+  background: #17485c;
+}
+.pip-sheet header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pip-sheet header > svg {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 3px #a7314c);
+  padding: 7px;
+  border-radius: 50%;
+  background: #122e3d;
+}
+.pip-sheet h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 950;
+}
+.pip-sheet h3 {
+  margin: 20px 0 10px;
+  font-size: 18px;
+}
+.pip-sheet button {
+  background: #fff;
+  color: inherit;
+  box-shadow: 0 3px #b7ccc9;
+  min-height: 46px;
+  transition:
+    transform 0.13s,
+    background-color 0.13s;
+}
+.pip-sheet button:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  background: #dbf9ef;
+  outline-offset: 2px;
+}
+.pip-sheet .pip-close {
+  margin-left: auto;
+  border-radius: 50%;
+  min-width: 44px;
+}
+.pip-close span {
+  position: absolute;
+  clip-path: inset(100%);
+}
+.pip-sheet p,
+.pip-sheet footer {
+  font-size: 15px;
+  color: #4c6873;
+  margin: 14px 0 9px;
+  font-weight: 650;
+}
+.pip-sheet footer {
+  line-height: 1.36;
+  margin-bottom: 0;
+}
+.pip-actions,
+.pip-rack {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pip-sheet .pip-call {
+  background: #ffd368;
+  color: #422e17;
+  border-color: #df9e29;
+  box-shadow: 0 3px #db8f21;
+}
+.pip-sheet .pip-call:hover {
+  background: #ffe8a3;
+}
+.pip-rack {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pip-rack button {
+  flex-direction: column;
+  gap: 3px;
+  justify-content: flex-start;
+  font-size: 14px;
+  padding: 5px 4px 10px;
+}
+.pip-rack .pip-current {
+  background: #c4f6ec;
+  border-color: #169383;
+  box-shadow: 0 3px #127167;
+}
+.pip-rack span {
+  display: block;
+  width: 100%;
+}
+.pip-rack canvas {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+@media (pointer: coarse), (max-width: 660px) {
+  .pip-home kbd,
+  .pip-home span {
+    display: none;
+  }
+  .pip-home:not([hidden]) {
+    right: max(13px, env(safe-area-inset-right));
+    top: calc(max(12px, env(safe-area-inset-top)) + 60px);
+    min-width: 45px;
+    padding: 6px;
+  }
+  .pip-sheet article {
+    --in: 17px;
+  }
+  .pip-sheet article > header {
+    padding-top: 17px;
+  }
+  .pip-foot {
+    padding-bottom: 17px;
+  }
+  .pip-actions {
+    font-size: 14px;
+  }
+}
+
+.pip-line,
+.pip-returns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pip-line {
+  justify-content: space-between;
+}
+.pip-returns {
+  color: #116e66;
+  border-radius: 20px;
+  background: #d0f6eb;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 10px;
+}
+.pip-returns svg {
+  height: 18px;
+  width: 18px;
+}
+.pip-actions .pip-wide {
+  grid-column: 1/-1;
+}
+.pip-sheet .pip-ride {
+  background: #0e5362;
+  color: white;
+  box-shadow: 0 3px #082f43;
+}
+.pip-sheet .pip-ride:hover,
+.pip-sheet .pip-ride:focus-visible {
+  background: #146776;
+}
+.pip-sheet .pip-pat {
+  background: #ffe4e7;
+  color: #863652;
+  border-color: #ffc5cb;
+  box-shadow: 0 3px #e79da2;
+}
+.pip-actions button {
+  min-width: 0;
+}
+.pip-actions svg {
+  flex: none;
+  height: 22px;
+  width: 22px;
+}
+.pip-thought,
+.pip-banner {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.22;
+  text-align: center;
+}
+.pip-thought {
+  top: 0;
+  left: 0;
+  background: #fffcf2;
+  color: #0b3543;
+  border-radius: 17px;
+  padding: 8px 14px;
+  box-shadow: 0 3px 6px #12374f28;
+}
+/* It would cover the words of a note. */
+body:has(.toast:not([hidden])) .pip-thought {
+  visibility: hidden;
+}
+.pip-thought:after {
+  content: '';
+  background: inherit;
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 0 0 3px;
+  bottom: -4px;
+  left: calc(50% - 5px);
+  transform: rotate(45deg);
+}
+.pip-banner {
+  left: 50%;
+  top: calc(max(12px, env(safe-area-inset-top)) + 64px);
+  transform: translate(-50%, 0);
+  background: #082e40e8;
+  color: #fffdf1;
+  box-shadow: 0 3px 6px #09243433;
+  padding: 10px 16px;
+  width: max-content;
+  max-width: min(70vw, 510px);
+  border-radius: 19px;
+}
+@media (max-width: 660px), (max-height: 560px) {
+  .pip-banner,
+  .pip-thought {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .pip-banner {
+    max-width: 64vw;
+  }
+  /* Upright, the way to a pier stands under the buttons at the top. */
+  @media (orientation: portrait) {
+    .touch .pip-banner {
+      top: calc(max(12px, env(safe-area-inset-top)) + 100px);
+    }
+  }
+  .pip-actions svg {
+    width: 19px;
+    height: 19px;
+  }
+  .pip-actions button {
+    gap: 5px;
+  }
+}

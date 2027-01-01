@@ -40,6 +40,16 @@ test('no style sheet grows past 600 lines', () => {
   assert.deepEqual(long, [], 'split it by topic, and list the new file in src/ui/style.css')
 })
 
+test('no module or style sheet of The Lost Heart grows past 600 lines', () => {
+  const all = ['mjs', 'css'].flatMap(end => files(`heart/**/*.${end}`))
+  assert.ok(all.length)
+  assert.deepEqual(
+    all.filter(f => read(f).split('\n').length > 600),
+    [],
+    'split it by topic, and list a new style sheet in heart/lab.css',
+  )
+})
+
 test('a module takes the part of the game that it needs, never all of it', () => {
   // These put the game together. Everybody else declares a slice: type Needs = Readonly<Pick<Game, 'sim' | 'stage'>>
   const joins = ['src/main.ts', 'src/game/game.ts', 'src/game/page.ts'],

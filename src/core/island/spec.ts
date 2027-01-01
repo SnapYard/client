@@ -102,6 +102,8 @@ export interface Island {
   order?: number
   /** Where boats are kept. With one, the places in islands/destinations/ that name this island can be sailed to. */
   pier?: PierSpec
+  /** A mountain with a single west-facing quay, beyond the building island. */
+  sanctuary?: { at: [number, number]; name: string }
   heights: Heights
   /** A closed loop. */
   road: [number, number][]

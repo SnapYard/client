@@ -2,12 +2,16 @@ import type { Pier } from '../core/terrain/offshore.ts'
 import type { Machine } from '../core/vehicle.ts'
 import { words } from '../ui/device.ts'
 import type { Game } from './game.ts'
-import { ISLAND } from './page.ts'
+import { ISLAND, map } from './page.ts'
 import { discover, found } from './store.ts'
 import { ashore } from './trek.ts'
 
 /** What this needs of the game. */
-export type Needs = Readonly<Pick<Game, 'clock' | 'driver' | 'pilots' | 'pointOut' | 'sim' | 'toolbox'>>
+export type Needs = Readonly<Pick<Game, 'clock' | 'driver' | 'firstSteps' | 'pilots' | 'pointOut' | 'sim' | 'toolbox'>>
+
+/** What the browser keeps of a player who heard of sailing while the mountain was not to be spoken of, and of having heard of that too. */
+const OWED = 'voyage-first',
+  MOUNTAIN = 'voyage-mountain'
 
 /** A boat and nothing else: it floats, and has no wheels, no rockets and nothing that lifts it. */
 const boat = (m: Machine) =>
@@ -25,6 +29,12 @@ export class SettingOut {
   private readonly key = ISLAND.heights.coast ? 'voyage' : 'trek'
   private told = found(this.key)
   private busy = false
+  /** Whether they were at their first steps on this visit. Those end anywhere, in a vehicle they have just left. */
+  private taught = false
+  /** Whether those are over. */
+  private free = false
+  /** Whether the mountain at sea is still to be told of: who heard of sailing at their first steps has not heard of it. */
+  private owed = found(OWED) && !found(MOUNTAIN)
 
   constructor(game: Needs) {
     this.g = game
@@ -35,10 +45,20 @@ export class SettingOut {
       c = g.sim.character,
       m = g.driver.machine,
       { dry, offshore } = g.sim.terrain,
-      first = offshore[0]
+      first = offshore[0],
+      // At their first steps nothing is said of the mountain. The rest is said as on any island.
+      learning = !!ISLAND.sanctuary && g.firstSteps.teaching,
+      mountain = !learning && map.tracking ? ISLAND.sanctuary : undefined
+    if (learning) this.taught = true
+    // What they were busy with was their first steps.
+    else if (this.taught && !this.free) {
+      this.free = true
+      this.busy = false
+    }
     this.busy ||= !!(m || g.toolbox.held || g.toolbox.kit)
-    if (this.told || !first || !quiet || g.clock <= 2) return
-    const name = first.spec.name
+    if ((this.told && !(this.owed && mountain)) || !first || !quiet || g.clock <= 2) return
+    const target = mountain ?? first.spec
+    const name = target.name
     let way = ''
     if (dry && first.landing && !m && ashore(c.pos) && (!this.busy || c.perch))
       way =
@@ -48,11 +68,20 @@ export class SettingOut {
     else if (home) {
       const by = (!m || boat(m)) && there()
       // On a phone the map is how the pier is found, by whoever is not at it yet.
-      if (by || (!this.busy && Math.hypot(c.pos.x, c.pos.z) < 20))
-        way = words(`Sail to ${name} · M for the map`, by ? `Sail to ${name}` : `Open the map to find ${home.name}`)
+      if (by || (!this.busy && (this.free || Math.hypot(c.pos.x, c.pos.z) < 20)))
+        way =
+          mountain && !by
+            ? words(
+                'Open the map with M and choose Go to pier to set sail.',
+                'Open the map and choose Go to pier to set sail.',
+              )
+            : words(`Sail to ${name} · M for the map`, by ? `Sail to ${name}` : `Open the map to find ${home.name}`)
     }
     if (!way || !g.pointOut(way, 4.7)) return
     discover(this.key)
     this.told = true
+    this.owed = learning
+    if (learning) discover(OWED)
+    else if (mountain) discover(MOUNTAIN)
   }
 }

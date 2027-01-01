@@ -113,7 +113,10 @@ export class Terrain {
   private readonly way: Road
 
   constructor(island: Island | string = HOME, places?: Destination[]) {
-    this.island = typeof island === 'string' ? islandOf(island) : island
+    const spec = typeof island === 'string' ? islandOf(island) : island
+    // An explicit empty destination list asks for the mainland alone. Keep the
+    // faraway mountain and its colliders out of those isolated simulations too.
+    this.island = places?.length === 0 && spec.sanctuary ? { ...spec, sanctuary: undefined } : spec
     const pier = this.island.pier
     this.land = landOf(this.island.heights)
     this.dry = isDry(this.island)

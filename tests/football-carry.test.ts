@@ -290,7 +290,7 @@ test('the replay tracks a deflection and a second pair of hands on the catch', (
   const a = empty(),
     b = empty(),
     c = empty()
-  a.flight = { from: { x: 0, y: 30 }, to: { x: 5, y: 48 }, target: 1, duration: 0.9, age: 0.81, loft: 1.6, high: false }
+  a.flight = { from: { x: 0, y: 30 }, to: { x: 5, y: 48 }, target: 1, duration: 0.9, age: 0.81, loft: 1.6 }
   b.flight = {
     ...a.flight,
     from: { x: 4, y: 47 },

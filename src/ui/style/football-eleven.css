@@ -213,7 +213,6 @@
   font: 400 1.19em var(--loud);
   touch-action: none;
 }
-.gridiron .bay-skill[aria-pressed='true'],
 .gridiron .bay-skill.bay-leap {
   background: #5afdd5;
   box-shadow: 0 4px #047956;

@@ -12,6 +12,7 @@ export function wholeWorld({ sim, side, battle, match }: Host, g: Visitor): Extr
     { engineering, football } = sim
   return {
     k: 'start',
+    turn: side.temple?.turn,
     t: sim.time,
     patch: { ...sim.build.describe(sim.build.parts.values()), ...sim.terrain.told },
     worms: sim.worms.list.map(w => w.lie),

@@ -37,6 +37,8 @@ export class Character {
   flying = false
   /** Where a match keeps us: no more than `r` meters from here, on foot, swimming or in the air. */
   home: { x: number; z: number; r: number } | null = null
+  /** A single owner's companion. The renderer uses the same astride pose as an eagle. */
+  saddle?: { riding: true; bank: number; nose: number }
   seat: Part | null = null
   /** With a piece or a saved build in hand. */
   holding = false

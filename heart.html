@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="referrer" content="no-referrer" />
+    <title>The Lost Heart · Snapyard</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%230b3241' width='40' height='40' rx='10'/%3E%3Cpath fill='%23ff555a' d='M5 9h5V5h7v5h6V5h7v4h5v12H30v5H25v5h-3v4h-4v-4h-3v-5h-5v-5H5z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./heart/lab.css" />
+    <script type="module" src="./heart/client/main.mjs"></script>
+  </head>
+  <body>
+    <canvas id="play" aria-label="The Lost Heart. Move with W A S D and drag to look."></canvas>
+    <div id="game" hidden>
+      <header class="row">
+        <div class="row tools">
+          <button id="invite">Play together</button>
+          <button id="sound" title="Sound">Sound</button>
+          <button id="help" aria-label="Controls">?</button>
+        </div>
+      </header>
+      <section id="tools" class="row">
+        <button id="jack">Build <kbd>J</kbd></button>
+        <button id="order">Follow</button>
+        <button id="whistle">Recall <kbd>R</kbd></button>
+        <button id="restart">Restart</button>
+        <button id="switch">Watch <kbd>X</kbd></button>
+        <button id="eye">Vision <kbd>V</kbd></button>
+        <button id="wide">Deck</button>
+      </section>
+      <div id="joystick" class="mobile"><span></span></div>
+      <div id="actions" class="mobile">
+        <button id="lift">Jump</button>
+      </div>
+    </div>
+    <section id="edit" hidden>
+      <div id="preview">
+        <strong>On the jack</strong>
+        <span>Drag to turn · Tap a face to build</span>
+      </div>
+      <aside id="panel">
+        <div class="body">
+          <label class="row">Heart <input id="name" placeholder="Name" maxlength="24" /></label>
+          <p id="bodySpec"></p>
+          <label class="row"
+            >Body
+            <select id="body"></select
+          ></label>
+          <div class="row">
+            <input id="slot" placeholder="Blueprint name" aria-label="Blueprint name" maxlength="24" /><button
+              id="save"
+            >
+              Save
+            </button>
+          </div>
+          <div id="parts" class="row">
+            <button data-kind="brick">Brick</button><button data-kind="leg">Leg</button
+            ><button data-kind="wing">Wing</button> <button data-kind="eye">Eye</button
+            ><button data-kind="jaw">Jaw</button><button data-kind="adjust">Resize</button
+            ><button data-kind="erase">Remove</button>
+          </div>
+          <label class="row"
+            >Joint length <input id="length" type="range" min=".6" max="7" step=".1" value="2" /><output id="studs"
+              >2.0</output
+            ></label
+          >
+          <label class="row"
+            >Scale
+            <select id="size">
+              <option>Tiny</option>
+              <option>Regular</option>
+              <option>Large</option>
+            </select></label
+          >
+          <div class="row">
+            <button id="under">View legs</button><button id="undo">Undo</button
+            ><button id="new" title="Start with just the Heart">New</button>
+          </div>
+          <div class="row"><button id="near">Zoom in</button><button id="far">Zoom out</button></div>
+          <p id="editHint"></p>
+        </div>
+        <div class="row footer">
+          <button id="cancel">Cancel</button><button class="primary" id="fit">Wake up</button>
+        </div>
+      </aside>
+    </section>
+    <div id="toast" hidden role="status"></div>
+    <dialog id="modal">
+      <b id="dialogTitle"></b>
+      <div id="dialogContent"></div>
+      <div class="row"><button id="close" class="primary">Done</button></div>
+    </dialog>
+    <div id="loading" role="status" aria-live="polite">
+      <svg class="crest" viewBox="-200 -88 400 176" aria-hidden="true">
+        <defs>
+          <linearGradient id="cast" x1="0" x2=".52" y1="0" y2="1">
+            <stop stop-color="#fff2b0" />
+            <stop offset=".52" stop-color="#ffce6a" />
+            <stop offset="1" stop-color="#b36d2d" />
+          </linearGradient>
+          <g id="plumes">
+            <path
+              fill="url(#cast)"
+              d="M50-36Q107-30 188-66C153-20 123-14 53-12ZM58-8Q109-9 155-24Q130 10 58 13ZM50 19Q102 17 126 9Q99 38 50 40Z"
+            />
+            <path
+              fill="#127f7c"
+              d="M58-32Q122-30 178-59Q136-17 58-17ZM60-5Q108-8 145-18Q124 7 60 10ZM58 21Q89 22 117 15Q99 29 58 36Z"
+            />
+            <path
+              fill="#47c2ae"
+              d="M64-30Q120-29 165-51Q128-28 64-24ZM63-4Q90-4 132-13Q100 0 63 2ZM64 22L104 20L64 28Z"
+            />
+          </g>
+        </defs>
+        <use href="#plumes" />
+        <use href="#plumes" transform="scale(-1,1)" />
+        <circle r="72" fill="#0c3847" stroke="url(#cast)" stroke-width="7" />
+        <circle
+          class="spinner"
+          fill="none"
+          r="61"
+          stroke-width="5"
+          stroke="#83ffee"
+          pathLength="100"
+          stroke-dasharray="1 4"
+        />
+        <circle r="52" fill="#102637" stroke="url(#cast)" stroke-width="2" />
+        <g class="ember">
+          <path fill="#9e2439" d="M-35 -17h9v-10h17v9H9v-9h17v10h9V8h-9v9h-9v8H8v10H-8V25h-9v-8h-9V8h-9Z" />
+          <path fill="#ff5755" d="M-35 -22h9v-9h17v9H9v-9h17v9h9V3h-9v9h-9v8H8v10H-8V20h-9v-8h-9V3h-9Z" />
+          <path fill="#ffb676" d="M-24-28H-11V-23H-24ZM11-28H24V-23H11ZM-31-19H-24V-11H-31Z" />
+        </g>
+      </svg>
+      <strong>The Lost Heart</strong>
+      <span id="loadingStep">Waking the island…</span>
+      <div id="carriage"><i></i></div>
+    </div>
+  </body>
+</html>

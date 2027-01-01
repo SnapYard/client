@@ -35,6 +35,9 @@ const HERE: Omit<Handlers, keyof typeof LOADING> = {
   hands(host, g, m) {
     host.battle?.hear(g.who.id, m.v, host.clock)
   },
+  temple(host, g, m) {
+    host.side.temple?.fromGuest(g, m)
+  },
   act: answer,
 }
 
@@ -50,7 +53,11 @@ function answer(host: Host, g: Visitor, m: Extract<Words, { k: 'act' }>) {
     who: Actor = { id, pos: sim.battle?.of(id)?.pos ?? g.other.pos, seat: g.seat },
     cost = costOf(m.a, redo => sim.build.stepSize(id, redo)),
     heard = allows(host, g, cost) && efforts.rested(id, clock)
-  let why = heard ? tooMany(m.a, sim.build.parts.size) : 'That was too much at once. Try again'
+  let why = host.side.temple?.inside
+    ? 'Your crew is inside the mountain'
+    : heard
+      ? tooMany(m.a, sim.build.parts.size)
+      : 'That was too much at once. Try again'
   if (!host.has(g)) return
   try {
     why ||= efforts.spend(id, clock, () => act(sim, who, m.a).why)

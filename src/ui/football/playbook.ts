@@ -267,7 +267,6 @@ function incomplete(s: Field) {
   if (f.age < f.duration) return ''
   const w = s.players[f.target],
     gap = distance(w, f.to)
-  if (f.high && gap < 1.8) return 'High ball'
   if (gap > 1.38 && gap < 3.1) return 'Out of reach'
   return ''
 }

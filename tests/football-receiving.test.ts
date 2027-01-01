@@ -51,61 +51,56 @@ test('a quick open pass needs no catch input even when the back clears the line 
     [3, 3, 36],
     [6, 5, 60],
   ]) {
-    for (const solo of [true, false])
-      for (const lob of [false, true]) {
-        const { s, play, step } = practice(false, target, call, solo)
-        for (let n = 0; n < frame; n++) step()
-        if (lob) play.press(0, 'skill')
-        play.pass(0, target)
-        const f = s.flight!
-        assert.ok(distance(f.from, f.to) <= 16)
-        assert.equal(control(s, solo ? 0 : 1), target)
-        assert.equal(f.high, false)
-        if (lob) assert.ok(f.loft > 1.76)
-        for (let n = 0; n < 120 && s.flight; n++) {
-          assert.equal(catchCue(s, target), '')
-          assert.equal(step(), null)
-        }
-        assert.equal(s.catch?.who, target)
-        assert.equal(s.carrier, target)
+    for (const solo of [true, false]) {
+      const { s, play, step } = practice(false, target, call, solo)
+      for (let n = 0; n < frame; n++) step()
+      play.pass(0, target)
+      const f = s.flight!
+      assert.ok(distance(f.from, f.to) <= 16)
+      assert.equal(control(s, solo ? 0 : 1), target)
+      for (let n = 0; n < 120 && s.flight; n++) {
+        assert.equal(catchCue(s, target), '')
+        assert.equal(step(), null)
       }
+      assert.equal(s.catch?.who, target)
+      assert.equal(s.carrier, target)
+    }
   }
 })
 
 test('a back steering upfield behind his line can keep running through a quick catch', () => {
-  for (const lob of [false, true]) {
-    const { s, play, step } = practice(false, 5, 5)
-    for (let n = 0; n < 24; n++) {
-      play.steer(1, 0, 1)
-      step()
-    }
-    if (lob) play.press(0, 'skill')
-    play.pass(0, 5)
-    assert.ok(s.flight && s.flight.duration < 0.6)
-    for (let n = 0; n < 80 && s.flight; n++) {
-      play.steer(1, 0, 1)
-      assert.equal(catchCue(s, 5), '')
-      assert.equal(step(), null)
-    }
-    assert.equal(s.catch?.who, 5)
+  const { s, play, step } = practice(false, 5, 5)
+  for (let n = 0; n < 24; n++) {
+    play.steer(1, 0, 1)
+    step()
   }
+  play.pass(0, 5)
+  assert.ok(s.flight && s.flight.duration < 0.6)
+  for (let n = 0; n < 80 && s.flight; n++) {
+    play.steer(1, 0, 1)
+    assert.equal(catchCue(s, 5), '')
+    assert.equal(step(), null)
+  }
+  assert.equal(s.catch?.who, 5)
 })
 
-test('host and guest agree on the finish of an open or covered short lob', () => {
+test('host and guest agree on the finish of an open or covered short pass', () => {
   for (const covered of [false, true]) {
     const { s, play, w, step } = practice(false, 5)
     for (let n = 0; n < 36; n++) step()
     if (covered) Object.assign(s.players[18], { x: w.x + 1.5, y: w.y, move: 'idle' })
-    play.press(0, 'skill')
     play.pass(0, 5)
     assert.ok(s.flight && distance(s.flight.from, s.flight.to) <= 16)
-    assert.equal(s.flight.high, covered)
     const spec = { drives: 2, huddle: 30 }
     const host = new Football(spec),
       guest = new Football(spec)
     host.field = s
     assert.ok(accept(guest, 1, board(host, 1)))
-    assert.equal(guest.field.flight?.high, covered)
+    for (const age of [0, 0.5, 1]) {
+      const h = (f: Flight) => ball({ ...f, age: age * f.duration }).h
+      assert.ok(Math.abs(h(guest.field.flight!) - h(s.flight)) < 0.02)
+    }
+    assert.equal(catchCue(s, 5), covered ? 'Jump' : '')
     assert.equal(catchCue(guest.field, 5), catchCue(s, 5))
   }
 })
@@ -258,7 +253,7 @@ test('a bot quarterback honors a call on an improvised route and the receiver ca
   }
 })
 
-function target(high: boolean, space: number) {
+function target(space: number) {
   const state = practice()
   const { s, play, w } = state
   Object.assign(w, { x: 0, y: 41, vx: 0, vy: receiverPace(1) })
@@ -266,12 +261,10 @@ function target(high: boolean, space: number) {
     from: at(0, 19),
     to: at(0, w.y + space),
     target: 1,
-    high,
     loft: 4.1,
     duration: 1.4,
     age: 0.84,
   }
-  s.lob = high
   s.flight = flight
   s.passed = true
   play.steer(1, 0, 1)
@@ -287,7 +280,7 @@ function finish(state: ReturnType<typeof practice>) {
 }
 test('the same open throw is caught in stride by a human or a bot, without pressing Jump', () => {
   for (const human of [true, false]) {
-    const { s, step } = target(false, 5.6)
+    const { s, step } = target(5.6)
     if (!human) {
       s.seats[0].attack = 2
       s.seats[1].owner = -1
@@ -298,7 +291,7 @@ test('the same open throw is caught in stride by a human or a bot, without press
 })
 test('the green cue recommends a dive only for the stretched ball. Diving gets it, at the cost of the run', () => {
   for (const action of [false, true]) {
-    const state = target(false, 7.9)
+    const state = target(7.9)
     const { s, play, w } = state
     assert.equal(catchCue(s, 1), 'Dive')
     if (action) {
@@ -309,16 +302,17 @@ test('the green cue recommends a dive only for the stretched ball. Diving gets i
     assert.equal(s.catch?.who, action ? 1 : undefined)
     if (action) assert.equal(s.moment?.kind, 'Diving catch')
   }
-  const short = target(false, 5.6)
+  const short = target(5.6)
   assert.equal(catchCue(short.s, 1), '')
   assert.equal(finish(short), null)
   assert.equal(short.s.catch?.who, 1)
 })
 
-test('the early jump for a lob survives a guest update and an unplayed high ball drops', () => {
+test('with a defender at the ball an early jump survives a guest update and takes the ball at its highest', () => {
   for (const jump of [true, false]) {
-    const state = target(true, 5.8)
+    const state = target(5.8)
     const { s, play } = state
+    Object.assign(s.players[18], { x: 1.6, y: s.flight!.to.y + 0.9, move: 'idle', action: 0, cool: 0, vx: 0, vy: 0 })
     assert.equal(catchCue(s, 1), 'Jump')
     if (jump) {
       play.press(1, 'main')
@@ -330,14 +324,14 @@ test('the early jump for a lob survives a guest update and an unplayed high ball
       assert.equal(guest.field.players[1].move, 'setJump')
       assert.equal(guest.field.flight?.target, 1)
     }
-    assert.equal(finish(state), jump ? null : 'Incomplete')
-    assert.equal(s.catch?.who, jump ? 1 : undefined)
-    if (jump) assert.equal(s.moment?.kind, 'High point')
+    assert.equal(finish(state), null)
+    assert.equal(s.catch?.who, 1)
+    assert.equal(s.moment?.kind, jump ? 'High point' : undefined)
   }
 })
 
 test('a tip cancels the previous jump or dive, including when it drops back to the same receiver', () => {
-  const { s, w, step, play } = target(false, 7.9)
+  const { s, w, step, play } = target(7.9)
   play.press(1, 'skill')
   assert.equal(w.move, 'setDive')
   s.flight!.tip = { by: 18, height: 2.7 }
@@ -347,7 +341,7 @@ test('a tip cancels the previous jump or dive, including when it drops back to t
   assert.equal(catchCue(s, 1), '')
 })
 test('a trailing defender must be able to close before the tuck to force a drop', () => {
-  const { s, w } = target(false, 0.15)
+  const { s, w } = target(0.15)
   s.flight!.age = s.flight!.duration
   const b = ball(s.flight!),
     d = s.players[18]
@@ -358,4 +352,27 @@ test('a trailing defender must be able to close before the tuck to force a drop'
   d.y = w.y - 2.55
   w.vy = 3.8
   assert.equal(contest(s, b).help, 1)
+})
+
+test('the arc, the speed and the lead of a pass: short, deep by the route, and where the receiver runs', () => {
+  for (const [call, target, frames, upfield, to, duration, loft] of [
+    [0, 5, 36, false, at(5.494081912730456, 22.131729864912195), 0.342525418794285, 1.073558768252387],
+    [8, 1, 200, false, at(-18, 56.527707353742635), 1.9102874612127845, 6.730974090154605],
+    [0, 1, 90, true, at(-18, 41.701166983389456), 1.1359194245831532, 2.641075626149633],
+    [0, 1, 288, true, at(-18, 67.40934048813423), 2.209045453030174, 7.9163850318220375],
+  ] as const) {
+    const { s, play, step } = practice(false, target, call)
+    for (let n = 0; n < frames; n++) {
+      if (upfield && n % 10 === 0) play.steer(1, 0, 1)
+      step()
+    }
+    play.pass(0, target)
+    const f = s.flight!
+    const same = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`)
+    same(f.to.x, to.x)
+    same(f.to.y, to.y)
+    same(f.duration, duration)
+    same(f.loft, loft)
+    same(ball({ ...f, age: f.duration }).h, 1.27)
+  }
 })

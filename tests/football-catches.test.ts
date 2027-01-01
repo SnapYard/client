@@ -26,7 +26,7 @@ import { struggle } from '../src/core/football/wrap.ts'
 const spec = { drives: 2, huddle: 30 },
   step = 1 / 120
 const noRoll = () => assert.fail('uncontested catches and balls out of reach are physical')
-function arrival(coverage: number, high = false, team = 0) {
+function arrival(coverage: number, jump = false, team = 0) {
   const s = empty()
   s.offense = team
   s.carrier = qb(s)
@@ -34,10 +34,10 @@ function arrival(coverage: number, high = false, team = 0) {
   s.left = LIMIT - 2
   align(s)
   s.passed = true
-  s.flight = { target: qb(s) + 1, from: at(0, 21), to: at(6, 55), duration: 1, age: 1, loft: 3, high }
+  s.flight = { target: qb(s) + 1, from: at(0, 21), to: at(6, 55), duration: 1, age: 1, loft: 3 }
   const w = s.players[s.flight.target]
   Object.assign(w, s.flight.to)
-  if (high) animation(w, 'jump', 0.26)
+  if (jump) animation(w, 'jump', 0.26)
   const opponents = s.players.slice(base(1 - team) + 7, base(1 - team) + 11)
   const radius = 1.62
   for (let n = 0; n < coverage; n++) {
@@ -48,11 +48,11 @@ function arrival(coverage: number, high = false, team = 0) {
 }
 test('one decision at the catch point, including a very low ceiling on catches between three defenders', () => {
   for (const team of [0, 1])
-    for (const high of [false, true]) {
+    for (const jump of [false, true]) {
       const made = [0, 0, 0, 0, 0]
       for (let n = 0; n < made.length; n++)
         for (let k = 0; k < 200; k++) {
-          const { s } = arrival(n, high, team)
+          const { s } = arrival(n, jump, team)
           let rolls = 0
           const r = receive(s, step, () => {
             rolls++
@@ -82,20 +82,18 @@ test('separation at the ball matters more than how many defenders were nearby at
   opponents[3].y -= 5.5
   assert.deepEqual(check(), { chance: 1, nearest: -1, help: 0 })
   assert.equal(receive(s, step, noRoll), null)
-  assert.equal(s.moment?.kind, 'High point')
+  assert.equal(s.catch?.who, s.carrier)
 })
-test('a lob needs a timed jump, and a layout extends horizontal reach at the cost of running on', () => {
-  const lob = arrival(0, true)
-  lob.w.move = 'idle'
-  lob.w.cool = lob.w.action = 0
-  lob.s.flight!.age = 0.73
-  assert.ok(jumpNow(lob.s, lob.s.flight!.target))
-  lob.s.flight!.age = 1
-  assert.equal(receive(lob.s, 0.08, noRoll), 'Incomplete')
-  for (const action of [0.519, 0.012, 0.26]) {
-    const { s, w } = arrival(0, true)
-    w.action = action
-    assert.equal(receive(s, 0.08, noRoll), action === 0.26 ? null : 'Incomplete')
+test('a timed jump reaches farther than both feet on the turf, and a layout farther still at the cost of running on', () => {
+  for (const jump of [false, true]) {
+    const { s, w } = arrival(0)
+    w.x -= 1.75
+    s.flight!.age = 0.73
+    assert.ok(jumpNow(s, s.flight!.target))
+    s.flight!.age = 1
+    if (jump) animation(w, 'jump', 0.26)
+    assert.equal(receive(s, 0.08, noRoll), jump ? null : 'Incomplete')
+    assert.equal(s.moment?.kind, jump ? 'High point' : undefined)
   }
   for (const dive of [false, true]) {
     const { s, w } = arrival(0)
@@ -215,7 +213,7 @@ test('8-1-5 (d): once a defender has touched a pass any of the offense may catch
         spot = at(3, s.spot - 2)
       Object.assign(w, at(-20, 60))
       Object.assign(p, spot, { move: 'idle', vx: 0, vy: 0 })
-      s.flight = { target: 1, from: at(3, s.spot + 1), to: spot, duration: 0.62, age: 0.55, loft: 1.1, high: false }
+      s.flight = { target: 1, from: at(3, s.spot + 1), to: spot, duration: 0.62, age: 0.55, loft: 1.1 }
       if (tip) s.flight.tip = { by: 14, height: 2.3 }
       const snap = new Snap(s, () => 0.5)
       let why = null

@@ -297,7 +297,7 @@ for (const i of [1, 12])
             for (const [j, q] of s.players.entries()) Object.assign(q, { x: (j % 11) * 2 - 24, y: j < 11 ? 4 : 90 })
             s.flight = {
               ...{ target: 1, from: { x: 0, y: 34 }, to, age: 0.4, duration: 1.2 },
-              ...{ loft: low ? 0.2 : 1.6, high: false },
+              ...{ loft: low ? 0.2 : 1.6 },
             }
             Object.assign(p, { x: x - dx, y: 60 - dy, vx: dx * 1.15, vy: dy * 1.15 })
             let dove = false,

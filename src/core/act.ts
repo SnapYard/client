@@ -9,6 +9,8 @@ import type { WorkshopAct, Engineering } from './engineering.ts'
 import type { FootballAct } from './football.ts'
 import type { Boat } from './boatyard.ts'
 import type { Car } from './garage-cars.ts'
+import { placeDen, type Plot } from './dens.ts'
+import type { Home } from './pip-homes.ts'
 import { Quaternion, Vector3 } from 'three'
 import type { FlyKey, Part } from './build.ts'
 import { colorIndex, isColor } from './catalog.ts'
@@ -42,6 +44,8 @@ export type Act =
   /** Takes away one of the island's buildings, or whatever is left of it. */
   | { do: 'raze'; building: number }
   | { do: 'move'; id: number; by: Three }
+  /** `rows` is how high its walls are, in bricks: as few as there can be unless it says so. */
+  | ({ do: 'den'; style: Home; rows?: number } & Plot)
   | { do: 'stamp'; kit: KitBuild; turns: number; at: Three }
   | { do: 'release' | 'unground'; at: At }
   | { do: 'service'; seat: number; bench: number; action: 'repair' | 'lower' | 'paint' }
@@ -135,6 +139,7 @@ const DOES: { [K in Exclude<Act['do'], Elsewhere>]: (asked: Asked, a: Of<K>) => 
   chip,
   raze,
   stamp,
+  den: ({ sim, who }, a) => (who.here && who.id === 0 && !who.seat ? placeDen(sim, who.pos, a.style, a, a.rows) : NO),
   release,
   unground,
   lift,

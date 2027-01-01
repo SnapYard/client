@@ -1,0 +1,90 @@
+/*
+ * The buttons of the right thumb on a touch screen. The large one stands in from the corner, so that the thumb has room to
+ * slide every way from it: that is how a pass is thrown. Burst is outside it, in the corner, and the skill of the moment is
+ * inside it, next to the field. Each keeps its place through the whole game.
+ */
+.touch .gridiron .bay-pad {
+  --main: clamp(82px, 14vmin, 127px);
+  --small: clamp(61px, 11.4vmin, 95px);
+  --skill: clamp(61px, 11.4vmin, 95px);
+  /* From the middle of the large button to the middle of Burst. */
+  --far: calc((var(--main) + var(--small)) / 2 + 8px);
+  /* How much of that the large one is in from Burst and above it. */
+  --in: 0.742;
+  --up: 0.67;
+  --x: calc(var(--small) / 2 + var(--far) * var(--in));
+  --y: calc(var(--small) / 2 + var(--far) * var(--up));
+}
+.touch .gridiron .bay-pad :is(.bay-action, .bay-skill, .bay-burst) {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  min-height: 0;
+  margin: 0;
+  right: calc(var(--right) - var(--size) / 2);
+  bottom: calc(var(--above) - var(--size) / 2);
+}
+.touch .gridiron .bay-pad .bay-action {
+  --size: var(--main);
+  --right: var(--x);
+  --above: var(--y);
+}
+.touch .gridiron .bay-pad .bay-burst {
+  --size: var(--small);
+  --right: calc(var(--small) / 2);
+  --above: calc(var(--small) / 2);
+}
+.touch .gridiron .bay-pad .bay-skill {
+  --size: var(--skill);
+  --right: calc(var(--x) + (var(--main) + var(--skill)) / 2 + 7px);
+  --above: calc(var(--y) + (var(--main) - var(--skill)) / 2);
+}
+/* Where a knee is all there is to do, the large button is away, and the skill stands in for it. */
+.touch .gridiron .bay-pad:has(.bay-action[hidden]) .bay-skill {
+  --right: var(--x);
+  --above: var(--y);
+}
+/* Upright there is more height than width, so Burst is more below than beside. */
+@media (max-width: 630px) and (min-height: 491px), (max-aspect-ratio: 4/5) {
+  .touch .gridiron .bay-pad {
+    --in: 0.53;
+    --up: 0.848;
+  }
+}
+/* Where there is no room for the advice between the thumbs it goes above the buttons. */
+@media (max-width: 630px) and (min-height: 491px), (max-aspect-ratio: 4/5) {
+  .touch .gridiron .bay-pad .bay-coach {
+    bottom: calc(var(--y) + var(--main) / 2 + 9px);
+  }
+}
+/* On a small phone held sideways it goes beside them, just below the passer. */
+@media (max-width: 570px) and (min-aspect-ratio: 1/1) {
+  .touch .gridiron .bay-pad .bay-stick ~ .bay-coach {
+    left: 41%;
+    max-width: 46%;
+  }
+}
+/* On the lowest and on the narrowest phones Burst is smaller, so that the large button needs less of the field. */
+@media (max-height: 350px) {
+  .touch .gridiron .bay-pad {
+    --small: 52px;
+    --in: 0.74;
+    --up: 0.765;
+  }
+}
+/* On the narrowest phones the wheel needs all the width between the stick and the thumb. */
+@media (max-width: 350px) {
+  .touch .gridiron .bay-pad {
+    --main: 74px;
+    --small: 52px;
+    --in: 0.36;
+    --up: 0.933;
+  }
+  .touch .gridiron .bay-stick {
+    width: 94px;
+  }
+  .touch .gridiron .bay-pad .bay-coach {
+    left: 50%;
+    max-width: 90%;
+  }
+}

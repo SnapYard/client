@@ -112,10 +112,11 @@ Resources:
         Name: !Sub '${AWS::StackName}-headers'
         SecurityHeadersConfig:
           ContentTypeOptions: { Override: true }
-          # No other site may show the game in a frame. Said with this header and not with X-Frame-Options: Discord's proxy
+          # No other site may show the game in a frame. The game itself may: the mountain of Green Isle is a page of its own in one.
+          # Said with this header and not with X-Frame-Options: Discord's proxy
           # passes that one on and leaves this one out, and inside Discord the game is in Discord's frame. See discord/README.md.
           # Nor may a page be given another base for its addresses, or a plug-in.
-          ContentSecurityPolicy: { ContentSecurityPolicy: "frame-ancestors 'none'; object-src 'none'; base-uri 'none'", Override: true }
+          ContentSecurityPolicy: { ContentSecurityPolicy: "frame-ancestors 'self'; object-src 'none'; base-uri 'none'", Override: true }
           ReferrerPolicy: { ReferrerPolicy: no-referrer, Override: true }
           StrictTransportSecurity: { AccessControlMaxAgeSec: 31536000, Override: true }
   Site:

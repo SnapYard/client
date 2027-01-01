@@ -91,8 +91,8 @@ export function spiral(s: Field, target: number, route: Point[], index: number, 
     ? direction.y > 0.52
     : ['go', 'post', 'fade', 'corner', 'seam', 'wheel', 'streak'].includes(pattern(s, target))
   const initial = distance(q, w)
-  const high = s.lob || (deep && w.y > s.spot + 7) || (!!direction && initial > 30)
-  const speed = high ? (direction && !s.lob ? 25.4 : 24) : initial < shortPass ? 34 : 30
+  const high = (deep && w.y > s.spot + 7) || (!!direction && initial > 30)
+  const speed = high ? (direction ? 25.4 : 24) : initial < shortPass ? 34 : 30
   let d = initial,
     to = at(w.x, w.y)
   const pace = pos(target) === 3 ? 8.36 : 9.08
@@ -129,7 +129,7 @@ export function spiral(s: Field, target: number, route: Point[], index: number, 
     to.x = clamp(to.x + (dx / len) * rush, 0.03 - SIDE, SIDE - 0.03)
     to.y = clamp(to.y + (len > 1 ? dy / len : 1) * rush, -8, LENGTH + 8)
   }
-  const range = high ? (direction && !s.lob ? 62 : 57) : 42
+  const range = high ? (direction ? 62 : 57) : 42
   d = distance(q, to)
   if (d > range) {
     to = at(q.x + ((to.x - q.x) * range) / d, q.y + ((to.y - q.y) * range) / d)
@@ -147,11 +147,9 @@ export function spiral(s: Field, target: number, route: Point[], index: number, 
     age: 0,
     duration: 0.155 + d / speed,
     loft: high ? 1.76 + d * 0.118 : 0.64 + d * 0.068,
-    // Keep the arc on a short lob, but let it drop into open hands.
-    high: s.lob && (d > shortPass || windowAt(s, w, to) < 3.45),
   }
 }
-function windowAt(s: Field, w: Runner, to: Point, lead = 0) {
+function windowAt(s: Field, w: Runner, to: Point, lead: number) {
   const first = base(1 - s.offense),
     q = s.players[qb(s)]
   let near = 12,
@@ -162,12 +160,8 @@ function windowAt(s: Field, w: Runner, to: Point, lead = 0) {
   for (let i = first; i < first + SIZE; i++) {
     const d = s.players[i]
     if (!available(d)) continue
-    // On a read, weigh where the defender's next strides take him. A lob
-    // at release still uses the actual separation at the catch window.
-    const gap = distance(d, w)
-    const space = lead
-      ? (gap + 2 * Math.hypot(to.x - d.x - d.vx * lead, to.y - d.y - d.vy * lead)) / 3
-      : 0.58 * gap + 0.42 * distance(d, to)
+    // Weigh where the defender's next strides take him.
+    const space = (distance(d, w) + 2 * Math.hypot(to.x - d.x - d.vx * lead, to.y - d.y - d.vy * lead)) / 3
     near = Math.min(near, space)
     const t = ((d.x - q.x) * dx + (d.y - q.y) * dy) / Math.max(1, length)
     if (t > 0.65 && t < 1 && Math.hypot(q.x + dx * t - d.x, q.y + dy * t - d.y) < 1.85) under = 1.75

@@ -1,0 +1,226 @@
+/* One Heart, a shared workbench and independent visiting builders. */
+.explore.visitingWatch :is(#joystick, #actions) {
+  visibility: hidden;
+}
+.explore.visiting #assignment {
+  padding-left: 16px;
+}
+.explore #game #tools #watchBench,
+.explore #panel #handover,
+.explore #panel #passTools {
+  background: var(--yellow);
+  color: #352813;
+  min-height: 44px;
+  border-bottom: 3px solid #d99b36;
+}
+.explore #panel #passTools {
+  margin-left: auto;
+  margin-right: 7px;
+  padding: 6px 11px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.explore #panel #handover {
+  flex: 1;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.explore #benchNote {
+  font-size: 14px;
+  line-height: 1.22;
+  color: #36636b;
+  font-weight: 700;
+  max-width: 52%;
+}
+.explore.benchWatching :is(#pieceTools, #lowerBeak, #lengthRow) {
+  visibility: hidden;
+}
+.explore.benchWatching :is(#parts, #frameSizes) {
+  opacity: 0.7;
+}
+.explore.benchWatching #panel #name,
+.explore.benchHelping #panel #name {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.explore #modal button.passChoice {
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 48px;
+  gap: 10px;
+  margin: 3px 0;
+}
+.passChoice::before {
+  content: '';
+  background: var(--marker);
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 4px 0 #ffffff45,
+    0 3px 0 #11283366;
+}
+.visitorPointer {
+  max-width: min(176px, 45vw);
+  overflow-wrap: anywhere;
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  padding: 5px 10px;
+  background: #0a2839f7;
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.25;
+  border-radius: 11px;
+  border: 2px solid var(--marker);
+  transform: translate(-50%, calc(-100% - 20px));
+  box-shadow: 0 2px 10px #0520385e;
+}
+.visitorPointer i {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: 50%;
+  width: 19px;
+  height: 19px;
+  border: 4px solid var(--marker);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #082f42a1,
+    0 0 0 6px #ffffff61;
+  transform: translate(-50%, -50%);
+}
+.visitorPointer.outside i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-left: 10px solid var(--marker);
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  transform: translate(-50%, -50%) rotate(var(--dir)) translateX(21px);
+}
+@media (max-width: 950px), (max-height: 550px) {
+  .explore #panel #passTools {
+    font-size: 12px;
+    padding: 4px 7px;
+    margin-right: 4px;
+  }
+  .explore #panel #passTools .mark {
+    display: none;
+  }
+  .explore #panel .benchTop:has(#passTools:not([hidden])) h2 {
+    font-size: 18px;
+  }
+  .explore #panel #handover,
+  .explore #benchNote {
+    font-size: 13px;
+  }
+}
+
+.explore #game #ping.through {
+  flex-direction: row;
+  align-items: center;
+  padding: 5px 9px 5px 5px;
+  background: #082630ee;
+  color: #fff4c8;
+  border: 1px solid #fed074;
+  box-shadow: 0 4px 10px #08263056;
+  transform: translate(12px, -50%);
+}
+#ping.through:after {
+  position: absolute;
+  left: -14px;
+  border: 7px solid transparent;
+  border-right-color: #ffd266;
+}
+#ping.through i {
+  width: 28px;
+  height: 28px;
+  box-shadow: none;
+  animation: none;
+}
+#ping.through i svg {
+  width: 17px;
+  height: 17px;
+}
+#ping.through span {
+  padding: 1px 4px;
+  font-size: 14px;
+  background: transparent;
+}
+
+body.rising #game,
+body.rising #joystick {
+  visibility: hidden;
+}
+#passage {
+  position: absolute;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #0d2934f2;
+  color: #fff8df;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px #08263055;
+  overflow: hidden;
+  border: 1px solid #ffe6a069;
+  padding: 12px 18px 15px 15px;
+  z-index: 12;
+  min-width: min(307px, 92vw);
+}
+#liftText {
+  flex: 1;
+  display: grid;
+  white-space: nowrap;
+  gap: 2px;
+  font-size: 16px;
+}
+#liftDial {
+  color: #8ef2d9;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+#liftTrack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #376168;
+}
+#liftTravel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  background: #ffd678;
+}
+#liftArrow {
+  border-radius: 12px;
+  text-align: center;
+  line-height: 42px;
+  color: #153f44;
+  min-width: 42px;
+  background: #a2f2d9;
+  font-size: 26px;
+}
+#skipLift {
+  background: #ffffff14;
+  box-shadow: none;
+  border: 1px solid #ffffff4d;
+  color: #fff;
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 7px 14px;
+}

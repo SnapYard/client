@@ -31,6 +31,7 @@ type Needs = Readonly<
     | 'playing'
     | 'save'
     | 'showMap'
+    | 'sanctuary'
     | 'sim'
     | 'stadium'
     | 'together'
@@ -178,6 +179,7 @@ export class Input {
         return
       }
       if (!lost && !this.releasing) return
+      if (this.game.sanctuary?.entering) return
       // Going in or out of full screen can take the mouse away too.
       const ours = this.releasing || performance.now() - page.screenAt < 1200
       this.releasing = false
@@ -213,6 +215,10 @@ export class Input {
       if (e.code.startsWith('Meta')) this.keys.clear()
     })
     addEventListener('keydown', e => {
+      if (this.game.sanctuary?.entering) {
+        if (!e.metaKey && !e.ctrlKey) e.preventDefault()
+        return
+      }
       if (!this.game.stadium && this.game.emotes.key(e)) return
       if (!this.game.playing || ui.panelOpen) return
       if (this.game.workshop?.jig && (e.code === 'Enter' || e.code === 'NumpadEnter')) {
@@ -244,7 +250,13 @@ export class Input {
   }
   /** A mouse button, or the finger that stands for it. */
   click(button: number) {
-    if (this.game.workshop || this.game.homeward.busy) return
+    if (
+      this.game.sanctuary?.entering ||
+      this.game.workshop ||
+      this.game.homeward.busy ||
+      this.game.sim.character.saddle
+    )
+      return
     this.game.emotes.stop()
     if (this.game.sim.battle) {
       this.buttons[button] = true
@@ -291,6 +303,7 @@ export class Input {
     if ((e?.metaKey || e?.ctrlKey) && code !== 'KeyZ') return
     // On the way back to the start there is only the menu.
     if (this.game.homeward.busy && code !== 'Escape') return
+    if (this.game.sanctuary?.entering || this.game.sanctuary?.traveler.controls(code)) return
     if (!['KeyK', 'KeyN', 'KeyL'].includes(code) && (this.game.sim.battle || !code.startsWith('Shift')))
       this.game.emotes.stop()
     if (map.isOpen && ['Tab', 'Slash', 'KeyO', 'KeyP', 'KeyB', 'Enter', 'NumpadEnter'].includes(code))

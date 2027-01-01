@@ -35,6 +35,7 @@ export const ISLAND = shape({
   about: text(80),
   'search?': text(160),
   'order?': num(0, 1000),
+  'sanctuary?': shape({ at: row(num(-2400, 2400), num(-2400, 2400)), name: text(30) }),
   'pier?': shape({ at: row(place, place), out: one1, name: text(30), deck: num(4, 20) }),
   heights: shape({
     base: num(0.8, 20),

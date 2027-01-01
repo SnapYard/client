@@ -8,6 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/SnapYard/client.git"
   },
+  "discord": "https://discord.gg/N8ZuJ9KkhG",
   "bugs": "https://github.com/SnapYard/client/issues",
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -26,7 +27,8 @@
     "dev:accounts": "vite --mode accounts",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.ts",
+    "test": "node --test tests/*.test.ts heart/tests/*.test.mjs",
+    "test:heart": "node --test --test-concurrency=3 heart/tests/*.test.mjs tests/sanctuary.test.ts tests/temple.test.ts",
     "test:group": "node tests/group-run.mjs test",
     "groups": "node tests/group-run.mjs",
     "catalog": "node blender/dump-catalog.ts",

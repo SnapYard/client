@@ -1,0 +1,376 @@
+/* Teach by showing. The question and the choices sit on the world view.
+   The real network is a meter. It never catches a tap or shows a hover. */
+#spanSignal {
+  display: flex;
+  align-items: center;
+}
+#spanSignal i,
+#spanSignal u {
+  border-radius: 5px;
+  display: block;
+  overflow: hidden;
+}
+#spanSignal u {
+  height: 100%;
+}
+.deciding
+  #game
+  :is(header, #assignment, #tools, #response, #joystick, #actions, #ping, #thought, #spanSignal, #crossing),
+.deciding #game > :is(#minor, #joystick, #touch) {
+  visibility: hidden;
+}
+#example {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+#network {
+  position: absolute;
+  z-index: 6;
+  left: var(--pad);
+  top: var(--high);
+  width: clamp(306px, 26vw, 395px);
+  padding: 12px 15px 8px;
+  border-radius: 21px;
+  border: 1px solid #b8faf439;
+  box-shadow: 0 8px 30px #11344022;
+  background: linear-gradient(145deg, #0e303efc, #0c2534f0);
+  color: #f2fefb;
+  user-select: none;
+  pointer-events: none;
+}
+#networkLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 5px 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--foam);
+}
+#networkLabel:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 10px currentColor;
+  border-radius: 50%;
+  background: currentColor;
+}
+#network.changed #networkLabel {
+  color: var(--yellow);
+}
+#network.changed {
+  border-color: #ffc65e95;
+}
+.explore:has(#network.changed:not([hidden])) #assignment {
+  visibility: hidden;
+}
+.mindMap {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 630;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.mindMap .pathLights {
+  stroke-dasharray: 10 95;
+  opacity: 0;
+}
+#questionBubble {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  max-width: min(355px, 40vw);
+  width: max-content;
+  gap: 2px;
+  font-size: clamp(17px, 1.55vw, 22px);
+  line-height: 1.18;
+  color: #103746;
+  background: #fcfffc;
+  border-radius: 22px;
+  padding: 13px 20px 16px;
+  box-shadow:
+    0 4px 0 #32716d3f,
+    0 10px 36px #123c4663;
+}
+#questionBubble:before,
+#questionBubble:after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  bottom: -20px;
+  left: 42%;
+  background: #fcfffc;
+  border-radius: 100%;
+  box-shadow: 0 3px 4px #13404348;
+}
+#questionBubble:after {
+  left: calc(42% + 12px);
+  bottom: -33px;
+  width: 8px;
+  height: 8px;
+}
+#asker {
+  flex-shrink: 0;
+  max-width: 35vw;
+  font-size: 0.77em;
+  font-weight: 800;
+  color: #097767;
+}
+#answerDock {
+  position: absolute;
+  bottom: calc(var(--safe) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(940px, 100% - var(--pad) * 2);
+  display: grid;
+  gap: 12px;
+}
+#showMe {
+  margin: 0 auto;
+  background: #0a2836eb;
+  color: #fff;
+  padding: 7px 18px;
+  font-size: 16px;
+  line-height: 1.18;
+  border-radius: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+#examples {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+}
+.explore #game #examples button {
+  position: relative;
+  flex: 1;
+  max-width: 320px;
+  min-height: 92px;
+  padding: 14px 22px 14px 14px;
+  justify-content: flex-start;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #173845;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: left;
+  background: linear-gradient(#fff, #edfbf9);
+  border: 2px solid white;
+  border-radius: 20px;
+  box-shadow:
+    0 5px 0 #82aaa9,
+    0 9px 16px #0b263940;
+}
+#examples span {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  min-width: 0;
+}
+#examples b {
+  font-size: 17px;
+  line-height: 1.18;
+  font-weight: 760;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#examples small {
+  display: inline-flex;
+  font-size: 14px;
+  color: #086152;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  background: #cefae9;
+  border-radius: 9px;
+  padding: 3px 8px;
+}
+#examples .previous small {
+  color: #734510;
+  background: #ffe5b1;
+}
+#examples [data-example='bold'] small {
+  color: #84450d;
+  background: #ffe5b5;
+}
+#examples [data-example='curious'] small {
+  color: #175582;
+  background: #d8ebff;
+}
+#examples [data-example='friendly'] small {
+  color: #902b4a;
+  background: #ffe1e9;
+}
+#examples kbd {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  color: #40717a;
+  font: 700 12px/18px system-ui;
+  background: #dfefee;
+  border-radius: 6px;
+  text-align: center;
+  width: 18px;
+}
+#examples .souvenir {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+@media (hover: hover) {
+  .explore #game #examples button:hover {
+    transform: translateY(-3px);
+    filter: none;
+    border-color: #ffcb58;
+    box-shadow:
+      0 5px #d5942d,
+      0 9px 22px #0b26394d;
+  }
+}
+.explore #game #examples button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px #7bafae;
+}
+/* A plain retry is distinct from repairing the body or changing advice. */
+.explore #game:has(#recovery:not([hidden])) #tools #sendCompanion:not([aria-pressed='true']) {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px #e3fcff55;
+  color: #fff;
+}
+#answerHead,
+#recovery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+#answerHead #showMe {
+  margin: 0;
+}
+#recovery {
+  margin: 7px 0 3px;
+}
+.explore #game :is(#answerHead, #recovery) button {
+  min-height: 45px;
+  padding: 7px 17px;
+  font-size: 15px;
+  color: #173845;
+  border-radius: 14px;
+  box-shadow: 0 3px #8ab4b0;
+  background: #f2fafa;
+  flex-shrink: 0;
+}
+.explore #game #answerHead #jack {
+  color: #edfffd;
+  background: #0b2938ef;
+  box-shadow:
+    inset 0 0 0 1.5px #c3fff1b8,
+    0 2px 5px #10293138;
+  border-radius: 26px;
+}
+.explore #game :is(#answerHead, #recovery) #jack kbd {
+  margin-left: 1px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 3px 5px;
+}
+.explore #game #recovery:not(.coach) #jack,
+.explore #game #recovery.coach #chooseAgain {
+  background: var(--yellow);
+  color: #352813;
+  box-shadow: 0 3px #bd7436;
+}
+.explore #game #response:has(#recovery:not([hidden])) {
+  max-width: min(490px, 94vw);
+}
+.explore #game #response:has(#recovery:not([hidden])) #recallIdea {
+  display: none;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .explore #game :is(#answerHead, #recovery) #jack kbd {
+    display: none;
+  }
+  .explore #game :is(#answerHead, #recovery) button {
+    padding-inline: 12px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  #answerHead,
+  #recovery {
+    gap: 7px;
+  }
+  .explore #game :is(#answerHead, #recovery) .mark {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .explore #game #ping.beacon {
+    margin-top: 8px;
+    padding-block: 0;
+  }
+  #ping.beacon i {
+    display: none;
+  }
+  .explore #game #response:has(#recovery:not([hidden])) {
+    left: var(--pad);
+    bottom: calc(var(--safe) + 104px);
+    transform: none;
+    max-width: clamp(245px, 42vw, 328px);
+    padding: 9px 10px;
+  }
+  #recovery {
+    margin-top: 3px;
+  }
+  #response #reason {
+    font-size: 13px;
+  }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  /* Keep Pip's feet and the object that stopped him above the diagnosis. */
+  .explore #game #response:has(#recovery:not([hidden])) {
+    bottom: calc(var(--safe) + 70px);
+    padding: 8px 10px;
+    gap: 3px;
+  }
+  #recovery {
+    margin-top: 4px;
+  }
+  #response #reason {
+    font-size: 13px;
+  }
+  .explore #game:has(#recovery:not([hidden])) :is(#joystick, #actions) {
+    bottom: calc(var(--safe) + 218px);
+  }
+  .explore #game:has(#recovery:not([hidden])) #joystick {
+    width: 78px;
+    height: 78px;
+  }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .explore #game:has(#recovery:not([hidden])) #tools #sendCompanion {
+    min-width: 56px;
+  }
+}
+#runActions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.explore #runActions button {
+  min-height: 42px;
+  margin: 0;
+  color: #214c55;
+  background: #dcebe9;
+}
+.explore #dialogContent #changeRun {
+  background: #ffc765;
+  color: #272311;
+}

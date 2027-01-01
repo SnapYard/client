@@ -3,12 +3,23 @@
   display: contents;
 }
 .actions {
+  --after: 0.45em;
   width: max-content;
-  max-width: 56vw;
+  max-width: calc(100vw - 2 * var(--edge));
 }
 .actions .control {
   flex: none;
+  min-height: 44px;
+  /* Room before the picture and after the last letter: the line under them, and the light of a pointer over them, do not end on either. */
+  padding-inline: var(--after);
   white-space: nowrap;
+  text-shadow:
+    0 0.12em 0.2em #071835c9,
+    0 0 0.5em #071835c9;
+}
+/* The last of them can lie on a bright part of the picture. */
+.actions .control .glyph {
+  filter: drop-shadow(0 1px 2px #071835c9);
 }
 .in-world {
   --w: clamp(35px, min(3.13vw, 5.75vh), 64px);
@@ -56,7 +67,7 @@ button.in-world:hover {
 /* Somebody with one world sees no more than a word beside Controls. */
 .in-world.only {
   height: auto;
-  padding: 0.69em 0;
+  padding: 0.69em var(--after);
   gap: 0.56em;
   border-radius: 0;
   background: none;

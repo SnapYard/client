@@ -4,7 +4,7 @@ import type { Game } from '../game.ts'
 import { key, mouse, type Needs as ButtonNeeds } from './buttons.ts'
 
 /** What this needs of the game. */
-export type Needs = Readonly<Pick<Game, 'above' | 'fighting' | 'matching' | 'sim'>> & ButtonNeeds
+export type Needs = Readonly<Pick<Game, 'above' | 'fighting' | 'matching' | 'sanctuary' | 'sim'>> & ButtonNeeds
 
 /** The buttons of a hero in a battle. */
 export function fight(g: Needs): Pad[] {
@@ -48,6 +48,13 @@ export function shoot(g: Needs): Pad[] {
 }
 /** The buttons of somebody on foot, in the water, or on something's back. */
 export function walk(g: Needs, says: Map<string, string>): Pad[] {
+  if (g.sim.character.saddle)
+    return [
+      ...(g.sanctuary?.traveler.airworthy
+        ? [{ ...key(g, 'Space', 'Rise', 'jump'), kind: 'main' as const }, key(g, 'ShiftLeft', 'Down', 'drop')]
+        : []),
+      { ...key(g, 'KeyF', 'Hop off'), kind: 'chip' },
+    ]
   const c = g.sim.character,
     hop: Pad[] = [
       {

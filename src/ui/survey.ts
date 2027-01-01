@@ -1,3 +1,5 @@
+import { coastChart } from './coast-chart.ts'
+import { quay } from '../core/sanctuary.ts'
 import { leadsOut, type Island } from '../core/island.ts'
 import { BUILDINGS, type BuildingSpec } from '../core/scenery.ts'
 import { GRID, Ground, HALF, ROAD_HALF, TILE, type Terrain } from '../core/terrain.ts'
@@ -17,7 +19,7 @@ export const forts: Record<string, string> = Object.fromEntries(
 
 /** Match islands only use part of the world. Fit the whole field, including spawn points. */
 export function chartOf(island: Island) {
-  const out = leadsOut(island) ? destinationsOf(island) : []
+  const out = [...(leadsOut(island) ? destinationsOf(island) : []), ...(island.sanctuary ? [island.sanctuary] : [])]
   if (out.length) {
     // The island and everywhere that can be reached from it, with sea or sand to spare.
     const xs = out.map(d => d.at[0]),
@@ -317,7 +319,15 @@ export function survey(t: Terrain, f: Chart) {
     g.strokeRect(f.x(y.x - y.half), f.z(y.z - y.half), y.half * 2 * f.scale, y.half * 2 * f.scale)
   }
   buildings(g, t, f)
-  if (t.piers.length) passage(g, t.piers, t.routes, f)
+  if (t.piers.length) {
+    const s = t.island.sanctuary,
+      h = t.piers.find(p => !p.land)
+    if (s && h) {
+      const p: Pier = { ...quay(s), name: s.name, out: -1, land: null }
+      coastChart(g, f, s)
+      passage(g, [...t.piers, p], [...t.routes, [h, p]], f)
+    } else passage(g, t.piers, t.routes, f)
+  }
   if (t.trails.length) trek(g, t.trails, f)
   return chart
 }

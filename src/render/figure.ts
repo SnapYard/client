@@ -8,7 +8,8 @@ import type { Assets } from './assets.ts'
 import { BODY } from './body.ts'
 import { Cape } from './cape.ts'
 import { CARRY } from './carry.ts'
-import { Performance } from './emotes.ts'
+import { Performance, restEmote } from './emotes.ts'
+import { reach, type Gesture } from './figure/companion.ts'
 import { Swim } from './swim.ts'
 import { Gait } from './gait.ts'
 import {
@@ -61,6 +62,8 @@ const TUCK = 0.55,
 
 /** The player's figure: rigid toy pieces posed in code, drawn in one BatchedMesh per finish. */
 export class Figure {
+  gesture?: Gesture
+  private reaching = false
   readonly root = new THREE.Group()
   private readonly body: THREE.Group
   readonly bone: Record<string, THREE.Group>
@@ -307,6 +310,12 @@ export class Figure {
       if (this.nextBlink < -0.13) this.nextBlink = 1.6 + Math.random() * 3.4
     }
   }
+  private reachForCompanion(c: Person) {
+    if (!this.gesture || this.performance.active || this.over || this.speed >= 1) return
+    if (c.seat || c.saddle || carried(c) || c.swimming || this.swim.active || c.flying || c.gliding) return
+    reach(this.bone, this.body, this.root, this.gesture)
+    this.reaching = true
+  }
   /** Poses the figure as its cast wants it, with as much of the gait as that leaves room for. */
   private posed(sim: Sim, dt: number) {
     const { walk, over, lent, bone } = this
@@ -330,7 +339,7 @@ export class Figure {
   private drape(c: Person, dt: number, still: boolean) {
     const b = this.bone
     // Standing on the back of a creature is on foot too. It comes at once with the ground: a landing is over in a few pictures.
-    const foot = !(c.seat || c.swimming || c.flying || c.gliding || c.roost?.riding || c.perch?.riding)
+    const foot = !(c.seat || c.swimming || c.flying || c.gliding || c.roost?.riding || c.perch?.riding || c.saddle)
     this.foot = THREE.MathUtils.clamp(this.foot + (foot ? (c.grounded ? 30 : 5) : -5) * dt, 0, 1)
     const back = Math.max(-b.legL.rotation.x, -b.legR.rotation.x, this.walk.back * this.walk.weight, 0) * (1 - this.sit)
     _lean.multiplyMatrices(this.body.matrixWorld, this.walk.spine)
@@ -425,6 +434,10 @@ export class Figure {
     this.time += dt
     const b = this.bone,
       damp = (k: number) => 1 - Math.exp(-k * dt)
+    if (this.reaching) {
+      restEmote(b, this.body)
+      this.reaching = false
+    }
     release(b)
     this.walk.rest(b, this.body)
     this.swim.rest(b)
@@ -442,7 +455,7 @@ export class Figure {
     this.ride += ((riding ? 1 : 0) - this.ride) * damp(9)
     this.open += ((c.gliding || this.showing ? 1 : 0) - this.open) * damp(c.gliding ? 9 : 16)
     this.wing.move(c.gliding || this.showing, dt)
-    const bird = c.roost?.riding ? c.roost : null
+    const bird = c.roost?.riding ? c.roost : c.saddle
     this.astride += ((bird ? 1 : 0) - this.astride) * damp(8)
     this.sit += ((seated ? 1 : 0) - this.sit) * damp(12)
     this.stand(c, sim, fitting)
@@ -509,7 +522,8 @@ export class Figure {
     if (!this.showing) this.wing.trim(this.body.rotation.x, c.nose)
     haul(b, this.body, this.ride, pull, this.time, c.perch?.riding ? c.perch.since : 0)
     b.legL.rotation.z = b.legR.rotation.z = 0
-    jockey(b, this.body, this.astride, c.roost?.eagle.bank ?? 0, c.roost?.eagle.nose ?? 0, this.time)
+    const mount = c.roost?.riding ? c.roost.eagle : c.saddle
+    jockey(b, this.body, this.astride, mount?.bank ?? 0, mount?.nose ?? 0, this.time)
     drive(b.armL, b.handL, -1, this.sit, steer)
     drive(b.armR, b.handR, 1, this.sit, steer)
     b.torso.rotation.y = swing * 0.12 * (this.over && this.lent ? 1 : 1 - this.walk.weight) - this.place * 0.2
@@ -537,6 +551,7 @@ export class Figure {
     m.map = this.sheets!.faces[this.blinks && this.nextBlink < 0 ? 1 : 0]
     this.bathe(c, sim, still && !fitting ? 0 : dt, aimPitch, going, fitting)
     if (!this.over || !this.lent) this.swim.pose(b, this.body)
+    if (!move && !still) this.reachForCompanion(c)
     this.posed(sim, still ? 0 : dt)
     this.performance.play(b, this.body, l, m, move, sim.time, c.yaw)
     if (move?.move === 'dance' && this.blinks && this.nextBlink < 0) m.map = this.sheets!.faces[1]

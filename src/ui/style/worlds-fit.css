@@ -16,13 +16,36 @@
     flex-wrap: wrap;
     row-gap: 12px;
   }
+  /* Two columns: Start and what is beside it, and the rest in line below. */
+  .actions:has(.discord) {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    justify-items: start;
+  }
+  /* With two beside Start they stand one above the other, so that neither is alone in a row. */
+  .actions:has(.discord):not(:has(.only, .stop:not([hidden]))) {
+    row-gap: 2px;
+  }
+  .actions:has(.discord):not(:has(.only, .stop:not([hidden]))) .go {
+    grid-row: span 2;
+    align-self: center;
+  }
   .in-world:not(.only) {
     --w: 38px;
     order: -1;
     flex: 1 0 100%;
+    grid-column: 1 / -1;
+    justify-self: stretch;
     max-width: none;
     height: 62px;
     padding-inline: 16px;
+  }
+}
+@media (max-width: 360px) {
+  /* The narrowest phones: the room at either end of a link comes out of the gap beside Start. */
+  .actions {
+    --after: 0.22em;
+    column-gap: 8px;
   }
 }
 @media (max-width: 600px), (max-height: 510px) {

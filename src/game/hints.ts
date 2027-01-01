@@ -61,6 +61,7 @@ export class Hints {
     return choices
   }
   prompts(m: Machine | null, garage: Visit | null): [string, string][] {
+    if (this.game.sim.character.saddle) return []
     if (m && garage) {
       if (garage.raised)
         return [

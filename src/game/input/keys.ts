@@ -2,6 +2,7 @@ import type { FlyKey } from '../../core/build.ts'
 import type { Game } from '../game.ts'
 import type { Modifiers } from '../input.ts'
 import { keysWindow, map, sound, ui } from '../page.ts'
+import { ASK_U } from './home.ts'
 
 /** What this needs of the game. */
 export type Needs = Readonly<
@@ -19,6 +20,7 @@ export type Needs = Readonly<
     | 'kits'
     | 'setBuilding'
     | 'showMap'
+    | 'sanctuary'
     | 'sim'
     | 'together'
     | 'toolbox'
@@ -88,7 +90,10 @@ export const KEYS: Partial<Record<string, Key>> = {
     if (game.driver.machine) game.driver.service()
     else if (!game.voyage.use('G')) game.builder.jack()
   },
-  KeyU: game => game.voyage.use('U'),
+  KeyU: game => {
+    // Home's letter, wherever no boat waits for it.
+    if (!game.voyage.use('U')) game.homeward.key.press(ASK_U)
+  },
   KeyP: (game, e) => {
     e?.preventDefault?.()
     if (!game.driver.machine) game.kits.pack()
@@ -102,9 +107,14 @@ export const KEYS: Partial<Record<string, Key>> = {
   KeyY: game => {
     if (game.building && !game.driver.machine) game.together.do({ do: 'redo' })
   },
+  KeyI: game => game.sanctuary?.traveler.menu(),
   KeyM: game => game.showMap(),
   KeyJ: game => {
-    if (!game.driver.machine) return
+    if (!game.driver.machine) {
+      // Again for a companion that one is watching. To somebody who builds or walks about it is no key.
+      if (game.sanctuary?.traveler.watched) game.sanctuary.traveler.toss()
+      return
+    }
     game.showMap(false)
     keysWindow.toggle()
     sound.tick()

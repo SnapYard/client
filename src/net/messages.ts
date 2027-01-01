@@ -11,9 +11,10 @@ import type { Fight, Hands, Tale } from './battle.ts'
 import type { Engineering } from '../core/engineering.ts'
 import type { Board } from './football.ts'
 import type { Score } from './match.ts'
+import type { TempleWire } from './temple.ts'
 
 /** Goes up by one for each publish in which either side would misunderstand the other: docs/changing-the-engine.md says when. Whoever publishes raises it, never a pull request: "Before you publish" in relay/aws/README.md. */
-export const VERSION = 22
+export const VERSION = 23
 /** Rivet Works guests need the same scoring, dock positions and replay poses as the host.
  * Only this island needs matching rules. Art and page builds may differ. */
 export const WORKS_RULES = 2
@@ -56,11 +57,13 @@ export type NowWire = [
   w?: number[][] | 0,
   p?: number[][] | 0,
   e?: number[][] | 0,
+  companion?: number[] | 0,
 ]
 
 /** From a guest to the host. */
 export type Up =
-  | { k: 'hi'; version: number; works?: number; name: string; look: Look }
+  | TempleWire
+  | { k: 'hi'; version: number; works?: number; heart?: number; name: string; look: Look }
   /** The island has been built and loaded: start sending. */
   | { k: 'ready' }
   | { k: 'act'; n: number; a: Act }
@@ -70,10 +73,20 @@ export type Up =
   | MeWire
 /** From the host to a guest. */
 export type Down =
+  | TempleWire
+  | { k: 'gate'; turn: number }
   | { k: 'no'; why: string }
-  | { k: 'welcome'; works?: number; id: number; /** What you are called here. */ name: string; island: Island }
+  | {
+      k: 'welcome'
+      works?: number
+      heart?: number
+      id: number
+      /** What you are called here. */ name: string
+      island: Island
+    }
   | {
       k: 'start'
+      turn?: number
       t: number
       patch: Patch
       worms: number[][]

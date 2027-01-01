@@ -40,7 +40,8 @@ registerHooks({
   resolve: (s, c, next) => (s.endsWith('/page.ts') ? { url: stub, shortCircuit: true, format: 'module' } : next(s, c)),
 })
 const { Input } = await import('../src/game/input.ts')
-const { HomeKey } = await import('../src/game/input/home.ts')
+const { HomeKey, ASK_U } = await import('../src/game/input/home.ts')
+const { KEYS } = await import('../src/game/input/keys.ts')
 
 interface Now {
   building?: boolean
@@ -68,12 +69,16 @@ function pressed(code: string, more?: object, now: Now = {}) {
     matching: { matchKey: () => false },
     fighting: { battleKey: () => false },
     homeward: writer('homeward.', { busy: false, key: writer('homeward.key.', {}) }),
+    // Green Isle, with a companion that is at home: nobody rides or watches it.
+    sanctuary: { entering: false, traveler: writer('pip.', { controls: () => false, watched: false }) },
     voyage: writer('voyage.', { use: (k: string) => (told.push(`voyage.use ${k}`), now.used) }),
     sim: {
       battle: undefined,
       worms: { lookout: null },
       terrain: { piers: now.piers ?? [] },
-      character: writer('character.', { flying: false, perch: null, roost: null, gliding: false, grounded: true }),
+      character: writer('character.', {
+        ...{ flying: false, perch: null, roost: null, saddle: undefined, gliding: false, grounded: true },
+      }),
     },
   }
   for (const part of ['toolbox', 'dressing', 'kits', 'together', 'touch']) game[part] = writer(`${part}.`, {})
@@ -111,10 +116,12 @@ const DOES: Record<string, string | [building: string, walking: string, driving:
   KeyF: 'driver.use',
   KeyH: 'voyage.use H, driver.buildInBay true',
   KeyG: ['voyage.use G, builder.jack', 'voyage.use G, builder.jack', 'driver.service'],
-  KeyU: 'voyage.use U',
+  // Where no boat waits for it, U is the letter of Home.
+  KeyU: `voyage.use U, homeward.key.press ${ASK_U}`,
   KeyP: ['kits.pack', 'kits.pack', ''],
   KeyZ: ['together.do {"do":"undo"} then', '', ''],
   KeyY: ['together.do {"do":"redo"}', '', ''],
+  KeyI: 'pip.menu',
   KeyM: 'showMap',
   Home: 'homeward.key.press',
   KeyJ: ['', '', 'showMap false, keysWindow.toggle, sound.tick'],
@@ -217,9 +224,10 @@ test('Shift+X takes down the whole build that is aimed at, and X one piece of it
   assert.equal(pressed('KeyX', { shiftKey: true }, { aimed: 0 }), 'builder.raze')
   assert.equal(pressed('KeyX', {}, { aimed: 0 }), 'builder.remove')
 })
-test('H and G do nothing else where the voyage has a use for them', () => {
+test('H, G and U do nothing else where the voyage has a use for them', () => {
   assert.equal(pressed('KeyH', {}, { used: true }), 'voyage.use H')
   assert.equal(pressed('KeyG', {}, { used: true }), 'voyage.use G')
+  assert.equal(pressed('KeyU', {}, { used: true }), 'voyage.use U')
 })
 test('P keeps the browser from printing', () => {
   let kept = 0
@@ -233,10 +241,12 @@ function home() {
       playing: true,
       building: false,
       driver: { machine: null as object | null },
-      homeward: { why: '', go: () => told.push('go') },
-      sim: { homeward: { here: true } },
+      homeward: { why: '', go: () => told.push('go'), key: null as unknown },
+      sim: { homeward: { here: true }, character: { saddle: undefined as object | undefined } },
+      together: writer('together.', {}),
+      voyage: { calls: false, use: () => game.voyage.calls },
     },
-    key = new HomeKey(game as never),
+    key = (game.homeward.key = new HomeKey(game as never)) as InstanceType<typeof HomeKey>,
     since = (does: () => void) => {
       told.length = 0
       does()
@@ -245,7 +255,10 @@ function home() {
   return {
     game,
     press: (words?: string) => since(() => key.press(words)),
+    u: () => since(() => KEYS.KeyU!(game as never)),
+    y: () => since(() => KEYS.KeyY!(game as never)),
     asks: () => key.asks,
+    letter: () => key.letter,
     /** So much time goes by, a frame at a time. */
     wait: (seconds: number) =>
       since(() => {
@@ -320,6 +333,57 @@ test('what the Home key would be refused is said at once and not asked, and it d
   game.homeward.why = ''
   game.sim.homeward.here = false
   assert.equal(press(), '')
+})
+const U_ASKS = `ui.toast ${ASK_U} 4, sound.tick`,
+  U_GONE = `ui.unsay ${ASK_U}`
+test('U asks, naming itself, and goes at the second press, and it and the Home key answer for each other', () => {
+  const { press, u, wait } = home()
+  assert.equal(ASK_U, 'Press U again to go back to the start')
+  assert.equal(u(), U_ASKS)
+  assert.equal(wait(3.5), '')
+  assert.equal(u(), `${U_GONE}, go`)
+  assert.equal(wait(5), '')
+  assert.equal(u(), U_ASKS, 'and the next time it asks again')
+  assert.equal(press(), `${U_GONE}, go`)
+  press()
+  assert.equal(u(), `${GONE}, go`)
+  u()
+  assert.equal(wait(4.2), U_GONE, 'its question lapses like the other')
+})
+test('U works while building and in a seat too, and Y still only redoes', () => {
+  const { game, u, y, asks, letter } = home()
+  game.building = true
+  assert.ok(letter())
+  for (let i = 0; i < 4; i++) assert.equal(y(), 'together.do {"do":"redo"}')
+  assert.ok(!asks())
+  assert.equal(u(), U_ASKS)
+  assert.equal(u(), `${U_GONE}, go`)
+  game.driver.machine = machine
+  assert.ok(letter())
+  assert.equal(y(), '')
+  assert.equal(u(), U_ASKS)
+})
+test('where a boat waits for U it gets her, and the button shows no letter', () => {
+  const { game, u, asks, letter } = home()
+  game.voyage.calls = true
+  assert.ok(!letter())
+  assert.equal(u(), '')
+  assert.equal(u(), '')
+  assert.ok(!asks())
+})
+test('U is refused as the Home key is, in the same words, and does nothing in a game', () => {
+  const { game, u, letter } = home()
+  for (const why of ['Land first', 'Stop first', 'Get off the worm first']) {
+    game.homeward.why = why
+    assert.equal(u(), 'go', 'going says why not')
+  }
+  game.homeward.why = ''
+  game.sim.character.saddle = {}
+  assert.ok(!letter(), 'on the back of a companion no letter shows')
+  game.sim.character.saddle = undefined
+  game.sim.homeward.here = false
+  assert.ok(!letter())
+  assert.equal(u(), '')
 })
 test('V goes to the pier while the map is open on an island that has one', () => {
   map.isOpen = true

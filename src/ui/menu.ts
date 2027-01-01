@@ -24,6 +24,14 @@ const help = () =>
     icon('branch'),
     'Contribute',
   )
+/** The way to the project's server. Not shown inside Discord, where the player is already. */
+const discord = () =>
+  el(
+    'a',
+    { className: 'control discord', href: __DISCORD__, target: '_blank', rel: 'noopener' },
+    icon('chat'),
+    'Discord',
+  )
 
 /** Island selection is just a preview. Only Start may save and travel. */
 export class Menu {
@@ -111,6 +119,7 @@ export class Menu {
       this.go,
       this.place,
       el('button', { className: 'control', onclick: () => this.show('Controls') }, icon('pad'), 'Controls'),
+      ...(FRAMED ? [] : [discord()]),
       this.stop,
     )
     this.resume.onclick = () => events.start()
@@ -342,6 +351,7 @@ export class Menu {
         'div',
         {},
         help(),
+        ...(FRAMED ? [] : [link('Discord', __DISCORD__)]),
         link('Source code', __SOURCE__),
         link('Credits', `${__SOURCE__}/blob/main/CREDITS.md`),
         // Written by licenses.ts when the site is built.

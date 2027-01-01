@@ -17,6 +17,10 @@ function land(i: Island, say: Say) {
     for (const b of i.buildings ?? [])
       if (Math.max(Math.abs(b.x), Math.abs(b.z)) < 21)
         say(`the ${b.kind} at ${b.x}, ${b.z} stands on the building yard`)
+  if (i.sanctuary) {
+    if (!i.pier) say('a mountain across the water needs a pier')
+    if (Math.max(...i.sanctuary.at.map(Math.abs)) < 370) say('a sanctuary must stand out at sea')
+  }
   if (i.pier && (!i.heights.coast || i.battle || i.match || i.football))
     say('a pier needs a building island with a coast')
   if (i.worms && !i.soft) say('worms need soft: say where the deep sand is')

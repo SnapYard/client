@@ -149,16 +149,18 @@ export async function footballHands({ page, log }) {
   await p.evaluate(() => {
     game.sim.football.step = () => {}
   })
-  for (const play of ['quick', 'short-lob', 'catch', 'jump', 'dive']) {
-    const quick = play === 'quick' || play === 'short-lob'
+  for (const play of ['quick', 'catch', 'jump', 'dive']) {
+    const quick = play === 'quick'
     await p.evaluate(play => {
       const g = game.sim.football
+      // The luck of a catch in traffic is with the receiver.
+      g.random = () => 0.05
       g.end()
       g.ask(0, { do: 'format', seconds: 0 })
       g.ask(0, { do: 'kickoff' })
       const s = g.field,
         snap = s.snap
-      const quick = play === 'quick' || play === 'short-lob'
+      const quick = play === 'quick'
       g.ask(0, { do: 'call', play: quick ? 0 : 8, snap })
       g.ask(0, { do: 'lock', snap })
       const step = Object.getPrototypeOf(g).step
@@ -167,11 +169,21 @@ export async function footballHands({ page, log }) {
       for (const [i, d] of s.players.slice(11).entries())
         Object.assign(d, { x: (i - 5) * 3, y: 3, move: 'down', action: 12 })
       for (let i = 0; i < (quick ? 36 : 150); i++) step.call(g, 1 / 120)
-      if (play === 'jump' || play === 'short-lob') g.ask(0, { do: 'action', button: 'skill', snap })
       g.ask(0, { do: 'pass', target: quick ? 5 : 1, snap })
       const f = s.flight
       if (play === 'dive') f.to.y += 2.62
       while (f.age < f.duration - 0.54) step.call(g, 1 / 120)
+      // A defender stands at the ball, so that a jump is worth it. He does not go up himself.
+      if (play === 'jump')
+        Object.assign(s.players[18], {
+          x: f.to.x + 1.6,
+          y: f.to.y + 0.9,
+          move: 'idle',
+          action: 0,
+          cool: 9,
+          vx: 0,
+          vy: 0,
+        })
     }, play)
     await frames(p, 13)
     await shot('football-' + play)

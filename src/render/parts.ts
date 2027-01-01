@@ -58,7 +58,7 @@ export class PartsRenderer {
   private readonly lively = new Set<Group>()
   private readonly hearts = new Hearts()
   private readonly sim: Sim
-  private readonly assets: Assets
+  readonly assets: Assets
   private readonly scene: THREE.Scene
   readonly materials: MaterialSet
   /** The levers of the hoists, and what is drawn of a hoist that is not a piece any more. */

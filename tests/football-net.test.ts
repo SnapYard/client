@@ -139,12 +139,12 @@ test('a bad or stale scoreboard is ignored whole, and an idle lobby uses no stre
     [18, 22],
     [21, 42],
     [28, 2],
-    [30, 999],
-    [34, 22],
-    [34, 3],
-    [35, 0],
-    [36, 309],
-    [36, -2667],
+    [29, 999],
+    [33, 22],
+    [33, 3],
+    [34, 0],
+    [35, 309],
+    [35, -2667],
   ]) {
     const v = structuredClone(good)
     v.game[index] = value

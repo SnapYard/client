@@ -139,6 +139,8 @@ export class Other implements Person {
   landed = 0
   pitch = 0
   holding = false
+  /** A single owner's companion. The renderer uses the same astride pose as an eagle. */
+  saddle?: { riding: true; bank: number; nose: number }
   seat: Part | null = null
   perch: Perch | null = null
   roost: Roost | null = null

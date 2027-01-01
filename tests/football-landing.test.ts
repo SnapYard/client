@@ -92,7 +92,7 @@ for (const i of [1, 4, 12, 13])
               Object.assign(q, { x: (j % 11) * 2 - 24, y: j < 11 ? y - 56 : y + 30 })
             s.flight = {
               ...{ target: i < 11 ? i : 1, from: { x: 0, y: y - 26 }, to, age: 0.4, duration: 1.2 },
-              ...{ loft: 1.2, high: false },
+              ...{ loft: 1.2 },
             }
             Object.assign(p, { x: x - dx, y: y - dy, vx: dx * 1.15, vy: dy * 1.15 })
             let dove = false,

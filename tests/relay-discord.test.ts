@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { generateKeyPairSync, sign } from 'node:crypto'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -11,6 +11,7 @@ import { DEFAULTS } from '../relay/options.ts'
 import { Rooms } from '../relay/rooms.ts'
 import { frameOf, isApp, keyOf, playerOf } from '../relay/discord.ts'
 import { raw, relay, until } from './relays.ts'
+import { framers, siteHeaders } from './site-headers.ts'
 
 const APP = '1234567890123456789',
   { publicKey, privateKey } = generateKeyPairSync('ed25519'),
@@ -129,15 +130,30 @@ test('the server is told which application may play inside Discord, and takes no
   }
 })
 
-test('the game’s pages forbid frames in the way that Discord’s proxy leaves out', () => {
+test('the game’s pages forbid other sites’ frames in the way that Discord’s proxy leaves out', () => {
   const stack = readFileSync(new URL('../relay/aws/stack.yaml', import.meta.url), 'utf8')
   // The proxy passes X-Frame-Options on, and the page would stay blank in Discord's frame.
   assert.ok(!/^\s*FrameOptions:/m.test(stack), 'no X-Frame-Options')
   assert.ok(
     stack.includes(
-      `ContentSecurityPolicy: { ContentSecurityPolicy: "frame-ancestors 'none'; object-src 'none'; base-uri 'none'", Override: true }`,
+      `ContentSecurityPolicy: { ContentSecurityPolicy: "frame-ancestors 'self'; object-src 'none'; base-uri 'none'", Override: true }`,
     ),
   )
+})
+
+test('the site lets the game show its own page in a frame, as the way into the mountain does, and lets no other site', () => {
+  const src = new URL('../src/', import.meta.url),
+    root = new URL('../', import.meta.url),
+    /** Our own pages that a file which makes a frame leads to. */
+    framed = readdirSync(src, { recursive: true, encoding: 'utf8' })
+      .filter(f => f.endsWith('.ts'))
+      .map(f => readFileSync(new URL(f, src), 'utf8'))
+      .filter(code => /\b(?:el|createElement)\(\s*['"`]iframe['"`]/.test(code))
+      .flatMap(code => [...code.matchAll(/new URL\(\s*['"`](?:\.?\/)?([\w-]+\.html)['"`]/g)].map(m => m[1]))
+  for (const page of framed) assert.ok(existsSync(new URL(page, root)), `${page} is a page of ours`)
+  assert.ok(framed.length, 'the way into the mountain was not found: is this test still about anything?')
+  assert.deepEqual(framers(), ["'self'"], `${framed.join(', ')} is shown in a frame by our own pages, and by no others`)
+  assert.equal(siteHeaders()['x-frame-options'], undefined)
 })
 
 test('a signature is checked once for each request, however often it is asked who sent it', () => {

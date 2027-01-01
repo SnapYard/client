@@ -48,7 +48,7 @@ const smooth = (k: number) => {
 }
 const _at = new Vector3()
 
-/** Back to the start: the buttons and the key for it, and what is seen and heard when we go or somebody else does. */
+/** Back to the start: the buttons and the keys for it, and what is seen and heard when we go or somebody else does. */
 export class Homewards {
   private readonly g: Needs
   private readonly columns: Columns
@@ -121,7 +121,7 @@ export class Homewards {
       { sim, together, people, figure, playing } = this.g,
       me = together.myId
     this.key.frame()
-    ui.homeButton.show(sim.homeward.here, this.key.asks)
+    ui.homeButton.show(sim.homeward.here, this.key.asks, this.key.letter)
     this.columns.update(playing || together.shared ? dt : 0)
     if (!trips.size && !this.shown.size) return
     for (const [id, trip] of trips) {

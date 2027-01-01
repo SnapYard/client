@@ -1,15 +1,16 @@
 // The groups of tests by island: every test file and every scene is in one of them, and only one. What nobody lists is the engine's.
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { globSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { ISLANDS } from '../src/core/island.ts'
 
 type Kind = 'unit' | 'scenes'
 // The lists are for the scripts that run the tests, which are not TypeScript.
-const { GROUPS, groupsFor, groupsOf, namesIn, parts, troubles, unitTests } = (await import(
+const { fileOf, GROUPS, groupsFor, groupsOf, namesIn, parts, troubles, unitTests } = (await import(
     new URL('./groups.mjs', import.meta.url).href
   )) as {
     GROUPS: Record<string, { about: string; paths: string[]; unit?: string[]; scenes?: string[] }>
+    fileOf(name: string): string
     groupsFor(path: string, more?: { scenes?: string[]; world?: (path: string) => string | undefined }): string[]
     groupsOf(kind: Kind, name: string): string[]
     namesIn(group: string, kind: Kind, all: string[]): string[]
@@ -33,10 +34,20 @@ test('every test file and every scene is in exactly one group, and every line na
   assert.deepEqual(troubles(unitTests(), Object.keys(SCENES)), [])
 })
 
-test('a group is an island, or one of the three that islands share', () => {
+test('every test file of The Lost Heart is in its group, wherever it lies', () => {
+  const found = globSync('heart/**/*.test.*', { cwd: new URL('../', import.meta.url) }).map(f =>
+      f.replaceAll('\\', '/'),
+    ),
+    group = namesIn('lost-heart', 'unit', unitTests())
+  assert.ok(found.length)
+  assert.deepEqual(found.sort(), group.map(fileOf).sort(), 'They go in heart/tests, and end in .test.mjs')
+  for (const name of group) assert.deepEqual(groupsOf('unit', name), ['lost-heart'])
+})
+
+test('a group is an island, one of the three that islands share, or the adventure', () => {
   const islands = new Set(ISLANDS.map(i => i.id))
   for (const g of Object.keys(GROUPS))
-    assert.ok(islands.has(g) || ['engine', 'online', 'battle'].includes(g), `${g} is no island`)
+    assert.ok(islands.has(g) || ['engine', 'online', 'battle', 'lost-heart'].includes(g), `${g} is no island`)
   // Each of the islands that are here has tests of its own.
   for (const id of ['island', 'desert', 'blitz-bay', 'rivet-works', 'siege-isles', 'four-forts', 'beacon-keep'])
     assert.ok(namesIn(id, 'unit', unitTests()).length && namesIn(id, 'scenes', Object.keys(SCENES)).length, id)
@@ -100,6 +111,9 @@ test('a changed file leads to the groups that check it', () => {
   assert.deepEqual(groupsFor('tests/siege-match.test.ts'), ['siege-isles'])
   assert.deepEqual(groupsFor('src/core/build/snapping.ts'), ['engine'])
   assert.deepEqual(groupsFor('README.md'), [])
+  // `keeper` has a word of Beacon Keep in it.
+  for (const f of ['heart/client/keeper.mjs', 'heart/tests/brain.test.mjs', 'heart/lab.css', 'heart.html'])
+    assert.deepEqual(groupsFor(f), ['lost-heart'], f)
   // The files of islands and of what is reached from them are read by the engine's tests, and by the island's own.
   assert.deepEqual(groupsFor('islands/desert.json'), ['engine', 'desert'])
   assert.deepEqual(groupsFor('islands/island.json'), ['engine', 'island'])

@@ -1,10 +1,11 @@
 {
   "id": "island",
   "name": "Green Isle",
-  "about": "Build a boat, fly or sail to Volcano Island",
-  "search": "volcano island boat sailing marina car plane eagle garage workshop roadster sky forest racing flight wings ring run",
+  "about": "Build a boat, sail to the Lost Heart or fly to Volcano Island",
+  "search": "lost heart pip creature volcano island boat sailing marina car plane eagle garage workshop roadster sky forest racing flight wings ring run",
   "order": 0,
   "pier": { "at": [170.8, 105], "out": 1, "name": "Lighthouse Pier", "deck": 11 },
+  "sanctuary": { "at": [533.4, 16.8], "name": "The Lost Heart" },
   "heights": {
     "base": 3.1,
     "noise": [{ "scale": 0.011, "seed": 3, "height": 5.2 }, { "scale": 0.045, "seed": 7, "octaves": 2, "height": 0.9 }],

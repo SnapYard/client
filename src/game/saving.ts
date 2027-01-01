@@ -9,7 +9,7 @@ import { firstSlots, slots } from './toolbox.ts'
 // Saving the island we are on, and leaving it for another, which saves it first.
 
 /** What saving needs of the game. */
-type Needs = Readonly<Pick<Game, 'driver' | 'sim' | 'yaw' | 'yard'>> & Pick<Game, 'idle'>
+type Needs = Readonly<Pick<Game, 'driver' | 'sanctuary' | 'sim' | 'yaw' | 'yard'>> & Pick<Game, 'idle'>
 /** What leaving needs of it. */
 type Leaving = Readonly<Pick<Game, 'driver' | 'kept' | 'save'>>
 
@@ -65,7 +65,7 @@ export function save(game: Needs) {
   const now: Place = {
     build: game.sim.build.save(),
     stocked: game.yard.stocked,
-    at: game.sim.character.pos.toArray(),
+    at: game.sanctuary?.traveler.safePlace() ?? game.sim.character.pos.toArray(),
     yaw: game.yaw,
     seat: game.driver.machine?.seat?.id,
   }

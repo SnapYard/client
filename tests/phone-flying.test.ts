@@ -18,7 +18,7 @@ function thumb(kind: 'plane' | 'skiff') {
     lift = (m: Machine, n: number) => sim.vehicles.press(m, n),
     whole = Object.assign(game, {
       ...{ playing: true, board: none, sling: none, plan: none, above: none, matching: {}, fighting: {} },
-      ...{ input: { keys, down() {}, up() {} }, view: { lookout: {} } },
+      ...{ input: { keys, down() {}, up() {} }, view: { lookout: {}, pet: { on: false } } },
     })
   Object.assign(game.driver, { machine: machine(), lift })
   const touch = new Touch(whole as never),

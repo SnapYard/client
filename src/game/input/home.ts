@@ -2,13 +2,14 @@ import type { Game } from '../game.ts'
 import { sound, ui } from '../page.ts'
 
 /** What this needs of the game. */
-export type Needs = Readonly<Pick<Game, 'building' | 'clock' | 'driver' | 'homeward' | 'playing' | 'sim'>>
+export type Needs = Readonly<Pick<Game, 'building' | 'clock' | 'driver' | 'homeward' | 'playing' | 'sim' | 'voyage'>>
 
-export const ASK = 'Press Home again to go back to the start'
+export const ASK = 'Press Home again to go back to the start',
+  ASK_U = 'Press U again to go back to the start'
 /** Seconds that the question stands. */
 export const STANDS = 4
 
-/** The Home key and the button go back to the start only when pressed twice: one press by accident would take somebody far from their build. */
+/** The Home key, its letter and the button go back to the start only when pressed twice: one press by accident would take somebody far from their build. */
 export class HomeKey {
   private readonly g: Needs
   /** What was asked and when, and whether we were building and in which seat then. */
@@ -24,7 +25,12 @@ export class HomeKey {
   get asks() {
     return !!this.asked
   }
-  /** `words` is what it asks: the button at the top right has its own. */
+  /** Whether U would do the same as Home now. At a pier it may be a boat's, and on a companion's back only the keys for riding do anything. */
+  get letter() {
+    const { sim, voyage } = this.g
+    return sim.homeward.here && !sim.character.saddle && !voyage.calls
+  }
+  /** `words` is what it asks: the letter and the button at the top right have their own. */
   press(words = ASK) {
     const { homeward } = this.g
     this.frame()

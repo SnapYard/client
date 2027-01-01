@@ -393,3 +393,46 @@
     margin: 4px auto 17px;
   }
 }
+
+.map-land .heart-course {
+  position: absolute;
+  --pin-half: clamp(62px, calc(var(--side) * 0.108), 95px);
+  transform: translate(-50%, -45%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  width: calc(2 * var(--pin-half) - 8px);
+  height: clamp(26px, calc(var(--side) * 0.052), 46px);
+  padding: 0;
+  font: 800 clamp(11px, calc(var(--side) * 0.022), 19px)/1 var(--font);
+  background: #071e3ee6;
+  color: white;
+  border: 1.5px solid #c7edffb8;
+  box-shadow: 0 3px 9px #0018305c;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.map-land .heart-course::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 44px;
+}
+.map-land .heart-course svg {
+  width: 1.12em;
+  height: 1.12em;
+}
+.map-land .heart-course[aria-pressed='true'] {
+  color: #0d2341;
+  background: #ffda56;
+  border-color: #fff5be;
+}
+.map-land .heart-course[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.map-land .heart-course:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}

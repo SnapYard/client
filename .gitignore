@@ -21,3 +21,7 @@ __pycache__
 # The maintainers' recordings, which may not be given away: see CREDITS.md. Those that may are in public/assets/open-sounds/
 audio/takes/
 public/assets/sounds/
+
+# Offline Lost Heart geometry and collision bake
+heart/.runtime/
+heart/tools/cartograph/*.blend*

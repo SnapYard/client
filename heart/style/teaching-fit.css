@@ -1,0 +1,252 @@
+/* Keep the decision out of the sightline from Pip to the obstacle. */
+#questionBubble {
+  top: 20%;
+  left: 68%;
+  max-width: min(385px, 41vw);
+}
+#questionBubble::before {
+  left: 20%;
+}
+#questionBubble::after {
+  left: calc(20% - 14px);
+}
+@media (max-width: 970px) {
+  #questionBubble {
+    left: 70%;
+    top: 16%;
+    font-size: 17px;
+  }
+  #examples {
+    gap: 9px;
+  }
+  .explore #game #examples button {
+    padding: 10px 12px;
+    min-height: 78px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  #examples b {
+    font-size: 15px;
+  }
+  #examples .souvenir {
+    width: 39px;
+    height: 39px;
+  }
+  #examples kbd {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #network {
+    width: min(356px, 100vw - 24px);
+    top: var(--top);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 12px 7px;
+  }
+  #networkLabel {
+    font-size: 14px;
+    padding-bottom: 1px;
+  }
+  #questionBubble {
+    left: 50%;
+    top: calc(var(--top) + min(39vw, 140px) + 56px);
+    max-width: 93vw;
+    font-size: 16px;
+    border-radius: 18px;
+    padding: 10px 15px;
+    line-height: 1.15;
+  }
+  #questionBubble::before {
+    left: 45%;
+  }
+  #questionBubble::after {
+    left: calc(45% + 15px);
+  }
+  #answerDock {
+    gap: 7px;
+    width: min(96vw, 420px);
+    bottom: calc(var(--bottom) + 4px);
+  }
+  #showMe {
+    font-size: 14px;
+    padding: 6px 15px;
+  }
+  #examples {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .explore #game #examples button {
+    min-height: 56px;
+    max-width: none;
+    padding: 6px 11px;
+    box-shadow:
+      0 3px 0 #80a8aa,
+      0 6px 11px #0b263947;
+    border-radius: 15px;
+    gap: 8px;
+  }
+  #examples .souvenir {
+    width: 36px;
+    height: 36px;
+  }
+  #examples span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 6px;
+  }
+  #examples b {
+    font-size: 15px;
+    letter-spacing: -0.015em;
+  }
+  #examples small {
+    font-size: 13px;
+    padding: 4px 6px;
+    flex: none;
+    max-width: 29%;
+    overflow-wrap: anywhere;
+  }
+  #examples button:not(.previous) small {
+    max-width: none;
+    white-space: nowrap;
+  }
+  #network.changed {
+    pointer-events: none;
+  }
+  .explore:has(#network.changed:not([hidden])) #game header {
+    visibility: hidden;
+  }
+  .explore:has(#network.changed:not([hidden])) #assignment {
+    visibility: hidden;
+  }
+  #mindReader {
+    padding: 15px;
+  }
+  #temperTrace,
+  #observed {
+    padding: 6px;
+  }
+  #tracingSteps {
+    gap: 4px;
+  }
+  #mindReader #tracingSteps button {
+    font-size: 12px;
+    padding: 6px;
+    gap: 3px;
+  }
+  #mindReader .mindFooter {
+    justify-content: stretch;
+  }
+  #mindReader .mindFooter button {
+    flex: 1;
+  }
+}
+@media (max-height: 676px) and (orientation: portrait) {
+  #questionBubble {
+    top: calc(var(--top) + 155px);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+  }
+  #network {
+    padding: 5px 9px 4px;
+    width: 288px;
+  }
+  #networkLabel {
+    font-size: 12px;
+  }
+  .explore #game #examples button {
+    min-height: 47px;
+    padding: 4px 8px;
+  }
+  #examples b {
+    font-size: 13px;
+  }
+  #examples .souvenir {
+    width: 29px;
+    height: 29px;
+  }
+  #examples small {
+    font-size: 12px;
+    padding: 3px 4px;
+    max-width: 31%;
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  #network {
+    width: clamp(234px, 34vw, 298px);
+    padding: 6px 9px 3px;
+    border-radius: 16px;
+  }
+  #networkLabel {
+    font-size: 13px;
+    padding-bottom: 2px;
+  }
+  #questionBubble {
+    top: 12%;
+    left: 72%;
+    max-width: 44vw;
+    padding: 8px 14px;
+    font-size: 15px;
+    border-radius: 15px;
+  }
+  #answerDock {
+    bottom: var(--bottom);
+    gap: 6px;
+    width: calc(100vw - 2 * var(--pad));
+  }
+  #showMe {
+    font-size: 13px;
+    padding: 4px 12px;
+  }
+  .explore #game #examples button {
+    padding: 6px 9px;
+    border-radius: 14px;
+    gap: 6px;
+    font-size: 13px;
+    min-height: 62px;
+    box-shadow:
+      0 3px 0 #80a8aa,
+      0 6px 11px #0b263947;
+  }
+  #examples .souvenir {
+    width: 33px;
+    height: 33px;
+  }
+  #examples b {
+    font-size: 14px;
+  }
+  #examples small {
+    font-size: 12px;
+    padding: 2px 5px;
+  }
+  #examples span {
+    gap: 4px;
+  }
+  #examples kbd {
+    display: none;
+  }
+}
+@media (max-width: 610px) and (orientation: landscape) {
+  .explore #game #examples button {
+    font-size: 12px;
+  }
+  #examples .souvenir {
+    display: none;
+  }
+  #examples b {
+    font-size: 13px;
+  }
+  #questionBubble {
+    left: 74%;
+    font-size: 14px;
+  }
+  #network {
+    width: 43vw;
+  }
+}

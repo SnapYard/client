@@ -38,11 +38,9 @@ export function think(snap: Snap, i: number) {
       time = f.duration - f.age
     if ((f.target === i || team(i) !== s.offense) && time < 0.336 && time > 0.085 && distance(p, f.to) < 3.7) {
       if (f.target === i && diveNow(s, i)) snap.act(i, 'skill')
-      else if (f.target === i && f.high) snap.act(i, 'main')
       else if (f.target === i) {
         if (snap.random() < 0.26 + k * 0.16) snap.act(i, 'main')
-      } else if (snap.random() < (f.high ? 0.37 : 0.128) + k * 0.074)
-        snap.act(i, snap.random() < 0.48 ? 'skill' : 'main')
+      } else if (snap.random() < 0.128 + k * 0.074) snap.act(i, snap.random() < 0.48 ? 'skill' : 'main')
     }
     return
   }

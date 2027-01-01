@@ -6,6 +6,7 @@ On phones the pictures wrap into two columns.
 Scroll down or press **Browse all** to search by name or activity and filter by category.
 Selecting a card, including with the arrow keys, previews a picture and description.
 **Controls** explains that island.
+**Discord**, beside it and at the foot of the page, opens the project's server in a new tab; its address is `discord` in `package.json`, and inside the Discord Activity neither link is shown.
 A link with `?island=blitz-bay` opens the corresponding preview once.
 An invite goes straight to the shared island.
 Your world stays open until you press **Start**.

@@ -46,4 +46,5 @@ export function begin(guest: Guest, m: Extract<Down, { k: 'start' }>) {
   if (m.match && sim.match) hearMatch(sim, m.match, guest.entering)
   if (sim.football && (!m.football || !accept(sim.football, guest.id, m.football))) return guest.quit('versions')
   guest.entered(new Vector3().fromArray(m.at))
+  guest.side.temple?.follow(m.turn, true)
 }

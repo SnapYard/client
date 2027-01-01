@@ -28,9 +28,10 @@ const stub = `data:text/javascript,${encodeURIComponent(`
 const STUBS = ['/game.ts', '/party.ts', '/kept-store.ts', '/assets.ts', '/sim.ts', '/terrain.ts']
 registerHooks({
   resolve: (s, c, next) =>
+    s.endsWith('.css') ||
     (s.endsWith('/page.ts') && !c.parentURL?.includes('/tests/')) ||
     (c.parentURL?.endsWith('/src/main.ts') && STUBS.some(end => s.endsWith(end)))
-      ? { url: stub, shortCircuit: true, format: 'module' }
+      ? { url: s.endsWith('.css') ? 'data:text/javascript,' : stub, shortCircuit: true, format: 'module' }
       : next(s, c),
 })
 

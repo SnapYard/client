@@ -208,6 +208,10 @@ export class Sound {
     return true
   }
   /** Where sounds go. Nowhere while the page is hidden, or the browser waits for a click: they would wait and all play at once after it. */
+  callCompanion(fn: (context: AudioContext, output: GainNode) => void) {
+    const c = this.live
+    if (c && !this.muted && !this.gone) fn(c, this.out)
+  }
   private get live() {
     return document.hidden || this.ctx?.state !== 'running' ? null : this.ctx
   }

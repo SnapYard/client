@@ -33,6 +33,8 @@ export class Following {
   private worms: Track<number[]>[]
   private eagles: Track<number[]>[]
   /** How far each wheel is pushed up. */
+  companion = new Track<number[]>()
+  portrait?: number[]
   private readonly lifts = new Map<number, number>()
 
   constructor(sim: Sim) {
@@ -41,6 +43,8 @@ export class Following {
     this.eagles = empty(sim.eagles.list)
   }
   clear() {
+    this.companion = new Track()
+    this.portrait = undefined
     this.builds.clear()
     this.settled.clear()
     this.lifts.clear()
@@ -61,11 +65,22 @@ export class Following {
   hear(guest: Guest, a: NowWire) {
     if (typeof a[0] !== 'number' || !Number.isFinite(a[0])) return
     const t = a[0] / 1e4,
-      [, builds, machines, worms, people, eagles] = a
+      [, builds, machines, worms, people, eagles, companion] = a
     guest.clock.hear(t)
     this.hearBuilds(t, builds)
     this.hearWorms(t, worms)
     this.hearEagles(t, eagles)
+    // Only drawing data. The companion renderer checks the dimensions,
+    // articulation and optional body against the workbench before use.
+    if (
+      Array.isArray(companion) &&
+      companion.length > 0 &&
+      companion.length <= 900 &&
+      companion.every(n => Number.isSafeInteger(n) && Math.abs(n) <= 0xffffffff)
+    ) {
+      if (companion[1] & 16) this.portrait = companion
+      put(this.companion, t, companion)
+    }
     this.hearPeople(t, people)
     this.hearMachines(machines, guest.side.me().seat?.id)
   }

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Vector3 } from 'three'
 import { startLook } from '../src/core/look.ts'
+import { Temple, TEMPLE_RULES } from '../src/net/temple.ts'
 import { brick, hosting, kindOf, startOf, still, visiting } from './ends.ts'
 
 /** What is in a message, in the order it is written. */
@@ -41,9 +42,32 @@ test('what a host says', () => {
     const cy = v.join('Cy')
     cy.say([1e4, 128, 77_777])
   })
-  assert.deepEqual(said, { ...COMMON, welcome: 'k id name island', no: 'k why', out: 'k' })
+  // Green Isle has the mountain, and says which rules hold inside it.
+  assert.deepEqual(said, { ...COMMON, welcome: 'k heart id name island', no: 'k why', out: 'k' })
   assert.equal(shape(w.last('people')!.list[0]), 'id name look')
   assert.equal(shape(w.last('start')!.patch), 'gone parts edges groups opened solved ajar berthed')
+})
+
+test('what a host says of the mountain and of the companion', () => {
+  const w = hosting(),
+    gate = (w.host.side.temple = new Temple({ host: w.host, guest: null })),
+    bo = w.call(),
+    row = [1, 16, 3]
+  w.greet(bo, 'Bo', { heart: TEMPLE_RULES })
+  bo.say({ k: 'ready' })
+  w.sim.companionPose = () => row
+  w.beat(3)
+  assert.deepEqual(w.nows().at(-1)!.m[6], row, 'after the eagles')
+  gate.cross(true)
+  const door = gate.port()
+  door.attach(() => {})
+  bo.say({ k: 'temple', turn: 1, data: { kind: 'hello' } })
+  door.send({ kind: 'frame' })
+  const said = shapes(w.sent)
+  assert.equal(said.start, 'k turn t patch worms at clips')
+  assert.equal(said.gate, 'k turn')
+  assert.equal(said.temple, 'k turn data')
+  w.host.close()
 })
 
 test('what a host says where there is a game', () => {

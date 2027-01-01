@@ -14,7 +14,7 @@ export interface MoveInput {
 }
 
 /** What a figure can stand on or ride that is no build, each a field of `Character`: a worm, an eagle. A new one goes in this list. */
-const MOUNTS = ['perch', 'roost'] as const
+const MOUNTS = ['perch', 'roost', 'saddle'] as const
 type Mount = (typeof MOUNTS)[number]
 
 /** What it takes to draw somebody and let the world notice them, whether they are playing here or elsewhere. */

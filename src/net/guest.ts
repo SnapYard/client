@@ -20,7 +20,10 @@ import type { Ending, Wire } from './wire.ts'
 
 export { knock, type Welcome } from './guest/knock.ts'
 
+import type { Temple } from './temple.ts'
+
 export interface GuestSide {
+  temple?: Temple
   me(): { stance: Stance; seat: Part | null }
   joined(who: Someone, first: boolean): void
   left(who: Someone): void

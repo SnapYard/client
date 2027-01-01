@@ -1,4 +1,5 @@
 import { Vector3 } from 'three'
+import { quay } from '../core/sanctuary.ts'
 import { freeBerth } from '../core/boatyard.ts'
 import { carried } from '../core/person.ts'
 import type { Pier, Offshore } from '../core/terrain/offshore.ts'
@@ -33,6 +34,7 @@ type Needs = Readonly<
     | 'playing'
     | 'rigging'
     | 'showMap'
+    | 'sanctuary'
     | 'sim'
     | 'toolbox'
     | 'view'
@@ -111,6 +113,12 @@ export class Voyage {
     g.sim.terrain.ensure(x, p.z, 15)
     c.teleport(new Vector3(x, p.y + 0.07, p.z))
     g.yaw = c.yaw = departure ? (p.out === 1 ? -2.02 : 1.12) : p.out === 1 ? Math.PI / 2 : -Math.PI / 2
+    const target = g.sim.terrain.island.sanctuary
+    if (departure && !p.land && target && map.tracking) {
+      const end = quay(target)
+      g.yaw = c.yaw = Math.atan2(x - end.x, p.z - end.z)
+      ui.toast('Head for the waterfalls below the red and white beacon.', 4)
+    }
     g.pitch = -0.18
     g.view.looked = g.clock
     this.forget()
@@ -142,6 +150,7 @@ export class Voyage {
       c = g.sim.character,
       { offshore, piers } = g.sim.terrain
     if (!(offshore.length || piers.length) || carried(c) || g.fly) return null
+    if (g.sanctuary?.entering) return []
     if (m) {
       if (g.sim.terrain.dry || !m.marine.length || m.aloft || m.thrusters.length || m.wheels.length) return null
       if (m.seat && g.sim.build.jacksOf(m.seat.links[0]).length) return null
@@ -150,10 +159,12 @@ export class Voyage {
         ['W S', 'Throttle, reverse'],
         ['A D', Math.abs(m.speed) < 2 ? 'Pivot' : 'Steer'],
         ['Space', 'Brake'],
-        ['F', dock && Math.abs(m.speed) < 4 ? 'Step ashore' : 'Get out'],
+        ['F', (dock || g.sanctuary?.stepOff()) && Math.abs(m.speed) < 4 ? 'Step ashore' : 'Get out'],
         ['R', 'Flip upright'],
       ]
     }
+    const sanctuary = g.sanctuary?.hint()
+    if (sanctuary) return [['F', sanctuary]]
     const duty = this.duty
     if (duty)
       return [['F', duty.state === 'ready' ? 'Claim reward' : `Talk to ${duty.who.spec.short ?? duty.who.spec.name}`]]
@@ -193,6 +204,7 @@ export class Voyage {
     const g = this.g,
       c = g.sim.character
     if (g.driver.machine || g.fly || carried(c)) return false
+    if (key === 'F' && g.sanctuary?.use()) return true
     if (key === 'F' && this.duty?.meet()) return true
     const find = key === 'F' && this.finds.near()
     if (find) {
@@ -220,12 +232,23 @@ export class Voyage {
     else this.boats.request(pier, key === 'H' ? 'raft' : (mine?.id ?? 'launch'))
     return true
   }
+  /** Whether U is for a boat here and now, as `use` has it: the second of those whose plans were found. */
+  get calls() {
+    const g = this.g
+    if (g.driver.machine || g.fly || carried(g.sim.character) || g.toolbox.kit || g.toolbox.held) return false
+    const pier = this.pier()
+    if (!pier || !this.finds.fleet.some(b => b.key === 'U')) return false
+    const seat = this.boats.berthed(pier)?.seat
+    return !!this.boats.coming || !(seat && g.sim.build.jacksOf(seat.links[0]).length)
+  }
   /**
    * How whoever gets out of this boat now steps ashore, if there is a pier or stairs to step onto. It is asked while they still sit in
    * her, as the prompt was, and done once they have stood up: they stand up to one side, which may be the side away from the pier.
    */
   landing(m: Machine) {
     if (!m.marine.length || Math.abs(m.speed) > 4) return
+    const arrival = this.g.sanctuary?.stepOff()
+    if (arrival) return arrival
     const p = this.passage.near(6.8),
       stairs = this.havens.stairs(true)
     return p ? () => this.arrive(p) : stairs ? () => this.havens.land(stairs) : undefined
@@ -293,6 +316,26 @@ export class Voyage {
     this.havens.tell()
     // An invitation from a friend, or anything else that is being said, is not talked over.
     this.greet(land, !ui.toasting && !g.toolbox.held && !g.toolbox.kit)
+    this.point(land, m)
+  }
+  /**
+   * Who has the compass, where more than one wants it. The first of these that has something to point at gets it:
+   *   1. The lever of the hoist that somebody stands at.
+   *   2. Whoever out here has asked something of us, and the rings or the puzzle that go with it.
+   *   3. On a dry island the harpoons and the trail, which has no mountain at sea.
+   *   4. On foot on a destination, the next thing to find there.
+   *   5. In a boat, the way out of a dock, and a harbor that its skipper has not been in yet, which says so as well.
+   *   6. The mountain at sea. Unless the player has asked the map for it, it is not pointed at from a destination, nor on the way back
+   *      from one. Within reach of its own pier it always is.
+   *   7. The pier that they are bound for.
+   * So the mountain never takes the place of what somebody is doing. Something new that wants the compass gets its line here.
+   */
+  private point(land: Offshore | undefined, m: Machine | null) {
+    const g = this.g,
+      t = g.sim.terrain,
+      c = g.sim.character,
+      mountain = () =>
+        !!g.sanctuary?.guide(this.compass, map.tracking && (map.asked || !(land || (m && this.passage.homeward))))
     if (g.rigging.guide(this.compass)) return
     if (this.folk.some(e => e.guide(this.compass, m, this.havens))) return
     if (t.dry) {
@@ -307,8 +350,9 @@ export class Voyage {
     if (!m && !c.roost?.riding) {
       this.passage.end()
       if (land) this.seek(land)
+      if (this.compass.root.hidden) mountain()
       return
     }
-    this.passage.guide(this.compass, this.havens, land, m)
+    this.passage.guide(this.compass, this.havens, land, m, mountain)
   }
 }

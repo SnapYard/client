@@ -244,6 +244,9 @@ export class Finder {
   private type() {
     if (!device.touch) this.input.focus()
   }
+  heartTool(button: HTMLButtonElement) {
+    this.garage.before(button)
+  }
   get finding() {
     return !this.panel.hidden
   }

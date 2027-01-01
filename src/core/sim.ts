@@ -3,6 +3,7 @@ import { Quaternion, Vector3 } from 'three'
 import { BuildWorld, type Group, type Part } from './build.ts'
 import { Garage } from './garage.ts'
 import { holdIn } from './edge.ts'
+import { besideHost, closeMountain } from './sanctuary.ts'
 import { Emotes } from './emotes.ts'
 import { Eagles, type Eagle } from './eagle.ts'
 import { Character, TALL, type MoveInput, type Person } from './character.ts'
@@ -71,6 +72,9 @@ export class Sim {
   /** Everyone else who is here. Each figure is moved by its own player's computer. */
   readonly others = new Map<number, Other>()
   mirror: Mirror | null = null
+  companion?: () => void
+  /** Optional host-only drawing, sampled at the same clock as players. */
+  companionPose?: (all: boolean) => number[]
   time = 0
   steps = 0
   /** Fraction of a step the renderer should interpolate by. */
@@ -87,6 +91,7 @@ export class Sim {
     this.events = new rapier.EventQueue(true)
     this.terrain = terrain ?? new Terrain()
     this.terrain.attach(rapier, this.physics)
+    closeMountain(rapier, this.physics, this.terrain)
     this.build = new BuildWorld(rapier, this.physics, this.terrain)
     this.vehicles = new Vehicles(this.build)
     this.snapper = new Snapper(this.build)
@@ -158,7 +163,10 @@ export class Sim {
   clearing(by: Vector3) {
     const { build, terrain } = this,
       ball = new build.rapier.Capsule(TALL.half, TALL.radius + 0.15),
-      at = new Vector3()
+      at = new Vector3(),
+      site = terrain.island.sanctuary,
+      boards = site && besideHost(site, by, this.others.size)
+    if (boards) return at.set(boards.x, boards.y, boards.z)
     for (let i = 0; i < 48; i++) {
       const a = i * 2.4,
         r = 1.6 + i * 0.22
@@ -221,6 +229,7 @@ export class Sim {
     this.berths.step()
     this.battle?.step(STEP)
     this.figures(null)
+    this.companion?.()
     this.physics.step(this.events)
     this.build.impacts(this.events)
     this.match?.step(STEP)

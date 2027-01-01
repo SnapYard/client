@@ -1,0 +1,426 @@
+#brand {
+  color: #173244;
+  text-decoration: none;
+  pointer-events: auto;
+  font-size: 14px;
+  font-weight: 650;
+  border: 1px solid rgba(30, 65, 73, 0.1);
+}
+#brand:hover {
+  color: white;
+  background: #1a5863;
+}
+.explore {
+  --ink: #113544;
+  --card: rgba(13, 38, 48, 0.93);
+  --foam: #66f0d2;
+  --yellow: #ffca63;
+  --pad: max(22px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --safe: max(20px, env(safe-area-inset-bottom));
+  --high: max(20px, env(safe-area-inset-top));
+  font-family: ui-rounded, 'Avenir Next', 'Trebuchet MS', system-ui, sans-serif;
+  color: var(--ink);
+}
+.explore button,
+.explore input {
+  border: 0;
+  transition:
+    transform 0.13s,
+    background 0.16s,
+    color 0.16s;
+  border-radius: 12px;
+  min-height: 44px;
+}
+.explore button {
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.explore button:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+.explore button:focus-visible,
+.explore input:focus-visible {
+  outline: 3px solid #ef9f39;
+  outline-offset: 2px;
+}
+.explore button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.explore button:disabled {
+  opacity: 0.48;
+}
+.explore .mark {
+  display: inline-block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  vertical-align: middle;
+}
+.explore #game:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(#0927323d, transparent 23%, transparent 68%, #0b263954);
+  pointer-events: none;
+}
+.explore header {
+  top: var(--high);
+  left: auto;
+  right: var(--pad);
+  display: flex;
+  justify-content: end;
+  z-index: 4;
+}
+.explore header .tools {
+  display: flex;
+  gap: 7px;
+  position: static;
+  transform: none;
+}
+.explore #game button {
+  color: #f0f8f8;
+  background: var(--card);
+  box-shadow:
+    0 2px 8px #07182730,
+    inset 0 1px #ffffff29;
+}
+.explore header button,
+.explore #help {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 14px;
+}
+.explore #game button[aria-pressed='true']:not(#sound) {
+  background: #d1fff2;
+  color: #0c4e50;
+}
+.explore #game #sound[aria-pressed='false'] {
+  color: #b4cad0;
+}
+#assignment {
+  position: absolute;
+  top: var(--high);
+  left: var(--pad);
+  max-width: min(54vw, 490px);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--card);
+  color: #fff;
+  border-radius: 19px;
+  padding: 10px 23px 10px 10px;
+  box-shadow:
+    0 3px 11px #0b253527,
+    inset 0 1px #ffffff29;
+}
+.explore #game #chart {
+  width: 58px;
+  min-width: 58px;
+  height: 59px;
+  flex-direction: column;
+  gap: 1px;
+  background: #245565;
+  color: #9cfae5;
+  border-radius: 12px;
+  padding: 3px 0;
+  box-shadow: inset 0 0 0 1px #96ffe12e;
+}
+#chart .mark {
+  width: 22px;
+  height: 22px;
+}
+#chart span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#mission {
+  display: grid;
+  gap: 1px;
+}
+#missionTitle {
+  font-size: 21px;
+  letter-spacing: -0.55px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+#missionGoal {
+  font-size: 14px;
+  color: #d6e6ea;
+}
+.explore #tools {
+  position: absolute;
+  top: auto;
+  right: auto;
+  bottom: var(--safe);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - var(--pad) * 2);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.explore #tools button {
+  min-height: 52px;
+  padding: 0 15px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+.explore #tools button kbd {
+  font-size: 12px;
+  opacity: 0.8;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 21px;
+  min-width: 20px;
+  border: 1px solid #ffffff4d;
+  border-radius: 5px;
+  margin-left: 2px;
+}
+.explore #game #tools #jack,
+.explore #game #tools #enter,
+.explore #game #tools #sendCompanion:not([aria-pressed='true']),
+.explore #game #enter {
+  background: var(--yellow);
+  color: #352813;
+  box-shadow:
+    0 4px 0 #bd7436,
+    0 7px 13px #16283336,
+    inset 0 1px #ffe5a2;
+}
+.explore:not(.first) #game #tools #jack {
+  background: #f6fcfb;
+  color: var(--ink);
+  box-shadow: 0 3px 0 #a2bcbc;
+}
+.explore #tools #jack kbd,
+.explore #tools #sendCompanion kbd {
+  border-color: #1a302e54;
+}
+.explore.first #tools #jack {
+  min-width: 184px;
+  min-height: 58px;
+  font-size: 19px;
+  gap: 12px;
+}
+.explore.first #tools #jack .mark {
+  width: 27px;
+  height: 27px;
+}
+.explore #game #ping {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 8px;
+  border-radius: 22px;
+  z-index: 2;
+}
+#ping i {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  background: var(--yellow);
+  color: #453116;
+  border: 2px solid #fff0a8;
+  box-shadow:
+    0 0 0 5px #ffd24e44,
+    0 3px 10px #17363f70;
+  border-radius: 50%;
+  animation: float-ping 2.26s ease-in-out infinite;
+}
+#ping span {
+  font-size: 12px;
+  line-height: 1.1;
+  text-transform: capitalize;
+  background: var(--card);
+  padding: 4px 11px;
+  border-radius: 8px;
+  color: #fff1bc;
+}
+#ping:after {
+  content: '';
+  border-top: 6px solid #ffce59;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+}
+@keyframes float-ping {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+#response,
+#crossing {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe) + 73px);
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: 90vw;
+  width: max-content;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+  border-radius: 14px;
+  padding: 8px 19px;
+  background: var(--card);
+  color: #fff;
+}
+#feeling {
+  font-size: 14px;
+  font-weight: 700;
+  color: #c4fcf4;
+}
+#response.problem {
+  padding: 13px 22px;
+}
+#response.problem #feeling {
+  color: #ffce6e;
+}
+#reason {
+  font-size: 14px;
+}
+#reason:empty {
+  display: none;
+}
+#crossing {
+  bottom: calc(var(--safe) + 87px);
+  padding: 18px 30px;
+  border-radius: 22px;
+  box-shadow: 0 16px 44px #09253345;
+}
+#crossing b {
+  font-size: 22px;
+  color: var(--foam);
+  letter-spacing: -0.6px;
+}
+#crossing > span {
+  font-size: 14px;
+  color: #e5f8f8;
+}
+#crossing > span > span {
+  display: block;
+  line-height: 1.4;
+}
+#crossing > span > span:first-child {
+  color: var(--yellow);
+  font-size: 16px;
+  font-weight: 700;
+}
+#crossing #enter {
+  margin: 10px 0 3px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 18px;
+  flex-direction: row-reverse;
+  font-size: 15px;
+}
+.explore #toast {
+  background: #102c39f5;
+  bottom: calc(var(--safe) + 138px);
+  font-size: 14px;
+  border-radius: 13px;
+  padding: 12px 17px;
+}
+.explore.hush #game,
+.explore.inEye #joystick,
+.explore.riding #joystick,
+.explore.inEye #actions,
+.explore.riding #actions {
+  visibility: hidden;
+}
+.explore #game #lift {
+  background: var(--card);
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+}
+.explore #joystick {
+  background: #14384766;
+  border: 2px solid #efffff99;
+  width: 108px;
+  height: 108px;
+  bottom: calc(var(--safe) + 3px);
+  left: var(--pad);
+}
+.explore #actions {
+  bottom: calc(var(--safe) + 5px);
+  right: var(--pad);
+}
+.explore #edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 430px);
+  height: 100dvh;
+}
+.explore #edit #preview {
+  position: relative;
+  display: block;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 45%, transparent 26%, #03182138 84%);
+}
+.explore #preview > * {
+  position: absolute;
+  background: none;
+  pointer-events: none;
+  border-radius: 12px;
+  padding: 0;
+}
+.explore #preview #viewpad {
+  top: var(--high);
+  right: var(--pad);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+#viewpad button {
+  height: 42px;
+  width: 44px;
+  background: #0c2533db;
+  color: #dcf7f6;
+  border: 1px solid #658d9b88;
+}
+#orbitTip {
+  left: var(--pad);
+  top: calc(var(--high) + 12px);
+  color: #c8dce2;
+  font-size: 14px;
+}
+.explore #preview #toolTip {
+  bottom: var(--safe);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b2633e8;
+  width: max-content;
+  max-width: 90%;
+  padding: 12px 20px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: #d6fff6;
+}
+.explore #preview #toolTip.warning {
+  color: #ffcd78;
+}

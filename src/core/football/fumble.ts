@@ -53,7 +53,7 @@ export function jarLoose(s: Field, hitter: number, arm: boolean, random: () => n
     vz: arm ? 2.7 : 3.95,
   }
   s.passed = true
-  s.exchange = s.lob = false
+  s.exchange = false
   s.fend = -1
   p.move = 'pancake'
   p.action = p.cool = 0.97

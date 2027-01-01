@@ -1,0 +1,441 @@
+@media (max-width: 1160px) {
+  .explore #tools button kbd {
+    display: none;
+  }
+  .explore #tools button {
+    padding: 0 11px;
+    gap: 6px;
+  }
+}
+@media (max-width: 985px), (pointer: coarse) {
+  .explore {
+    --pad: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --high: max(12px, env(safe-area-inset-top));
+    --safe: max(12px, env(safe-area-inset-bottom));
+  }
+  .explore #tools button {
+    padding: 5px 8px;
+    min-width: 59px;
+    gap: 4px;
+    font-size: 12px;
+    flex-direction: column;
+    min-height: 56px;
+  }
+  .explore #tools button kbd {
+    display: none;
+  }
+  .explore #tools {
+    bottom: var(--safe);
+    gap: 5px;
+  }
+  .explore #assignment {
+    gap: 9px;
+    padding: 8px 14px 8px 8px;
+  }
+  .explore #missionTitle {
+    font-size: 18px;
+  }
+  .explore #missionGoal {
+    font-size: 13px;
+  }
+  .explore #orbitTip {
+    max-width: 160px;
+    top: var(--high);
+  }
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .explore #tools {
+    max-width: calc(100% - 248px);
+  }
+  .explore #actions {
+    top: auto;
+    display: flex;
+  }
+  .explore #tools button {
+    font-size: 11px;
+    min-width: 54px;
+    padding: 6px 8px;
+  }
+  .explore header .tools {
+    gap: 4px;
+  }
+  .explore #game header button {
+    width: 42px;
+  }
+  .explore #game #chart {
+    width: 49px;
+    min-width: 49px;
+    height: 52px;
+  }
+  .explore #chart span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .explore #assignment {
+    max-width: none;
+    width: auto;
+    right: var(--pad);
+    padding: 9px 11px 9px 9px;
+  }
+  .explore header {
+    top: calc(var(--high) + 82px);
+  }
+  .explore #tools {
+    max-width: calc(100% - 12px);
+    width: max-content;
+    gap: 4px;
+  }
+  .explore #game #tools button {
+    min-width: 0;
+    max-width: none;
+    min-height: 53px;
+    padding: 6px 8px;
+    font-size: 11px;
+    gap: 4px;
+    flex: 1;
+  }
+  .explore #game #tools button#jack {
+    min-width: 56px;
+  }
+  .explore #game #tools button .mark {
+    width: 20px;
+    height: 20px;
+  }
+  .explore.first #game #tools button#jack {
+    font-size: 17px;
+    flex-direction: row;
+    min-width: 156px;
+    min-height: 54px;
+  }
+  .explore #joystick,
+  .explore #actions {
+    bottom: calc(var(--safe) + 78px);
+  }
+  .explore #joystick {
+    width: 98px;
+    height: 98px;
+  }
+  .explore #response,
+  .explore #crossing {
+    bottom: calc(var(--safe) + 202px);
+    max-width: 93vw;
+    padding: 8px 12px;
+  }
+  .explore #response.problem {
+    width: 89vw;
+  }
+  .explore #toast {
+    bottom: calc(var(--safe) + 270px);
+  }
+  .explore #edit {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) min(51dvh, 423px);
+  }
+  .explore #panel {
+    border-radius: 22px 22px 0 0;
+  }
+  .explore #panel .body {
+    padding: 0 14px 8px;
+  }
+  .explore .benchTop {
+    padding: 10px 14px 3px;
+  }
+  .explore .benchTop h2 {
+    font-size: 21px;
+  }
+  .explore #benchGate,
+  .explore #benchGoal {
+    display: none;
+  }
+  .explore #panel footer {
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .explore #panel button {
+    font-size: 13px;
+  }
+  .explore #parts {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .explore #parts button {
+    min-height: 65px;
+    padding: 5px 2px;
+    gap: 1px;
+  }
+  .explore #parts button span {
+    font-size: 12px;
+  }
+  .explore #parts button.new:before {
+    top: 3px;
+    left: 4px;
+    font-size: 11px;
+    letter-spacing: -0.3px;
+  }
+  .explore #parts .piece {
+    width: 30px;
+    height: 30px;
+  }
+  .explore #meter {
+    margin: 4px 0 7px;
+  }
+  .explore #trayHead {
+    margin-top: 8px;
+  }
+  .explore #frameSizes {
+    margin: 6px 0 2px;
+  }
+  .explore #preview #toolTip {
+    bottom: 10px;
+    font-size: 13px;
+    width: max-content;
+    max-width: 92%;
+    padding: 8px 12px;
+  }
+  .explore #preview #orbitTip {
+    font-size: 12px;
+    max-width: 135px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .explore {
+    --safe: max(7px, env(safe-area-inset-bottom));
+    --high: max(7px, env(safe-area-inset-top));
+  }
+  .explore #assignment {
+    padding: 5px 10px 5px 5px;
+  }
+  .explore #game #chart {
+    height: 45px;
+  }
+  .explore #missionTitle {
+    font-size: 16px;
+  }
+  .explore #missionGoal {
+    font-size: 12px;
+  }
+  .explore #tools {
+    max-width: calc(100% - 199px);
+  }
+  .explore #tools button {
+    min-height: 49px;
+    font-size: 10px;
+    min-width: 46px;
+  }
+  .explore #joystick {
+    width: 84px;
+    height: 84px;
+  }
+  .explore #response,
+  .explore #crossing {
+    bottom: calc(var(--safe) + 61px);
+    padding: 7px 14px;
+  }
+  .explore #crossing {
+    display: flex;
+    gap: 11px;
+    max-width: 80vw;
+  }
+  .explore #crossing #enter {
+    margin: 0;
+    width: auto;
+    white-space: nowrap;
+  }
+  .explore #crossing b {
+    font-size: 16px;
+  }
+  .explore #edit {
+    grid-template-columns: 1fr min(47vw, 360px);
+    grid-template-rows: 1fr;
+  }
+  .explore #panel .body {
+    padding: 0 14px 8px;
+  }
+  .explore .benchTop {
+    padding: 7px 14px 2px;
+  }
+  .explore .benchTop h2 {
+    font-size: 19px;
+  }
+  .explore #benchGate,
+  .explore #benchGoal {
+    display: none;
+  }
+  .explore #parts {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .explore #parts button {
+    min-height: 62px;
+    gap: 0;
+    padding: 3px;
+  }
+  .explore #parts button.new:before {
+    top: 3px;
+    left: 4px;
+    font-size: 11px;
+    letter-spacing: -0.3px;
+  }
+  .explore #parts .piece {
+    width: 29px;
+    height: 29px;
+  }
+  .explore #parts button span {
+    font-size: 11px;
+  }
+  .explore #panel footer {
+    padding: 5px 10px var(--safe);
+  }
+  .explore #panel #save .mark {
+    display: none;
+  }
+  .explore #panel #fit {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  .explore #preview #toolTip {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ping i {
+    animation: none;
+  }
+}
+.explore.riding #tools #roam,
+.explore.riding #tools #order,
+.explore.riding #tools #whistle {
+  display: none;
+}
+.explore.inEye #tools #switch {
+  display: none;
+}
+.explore.busy #tools #sendCompanion {
+  display: none;
+}
+.explore.inEye #tools #eye span {
+  font-size: 0;
+}
+.explore.inEye #tools #eye span:after {
+  content: 'Back';
+  font-size: 14px;
+}
+@media (max-width: 359px), (max-height: 540px) and (max-width: 699px) and (orientation: landscape) {
+  .explore #panel #new .mark,
+  .explore #panel #fit .mark {
+    display: none;
+  }
+  .explore #panel .editActions > #new,
+  .explore #panel .editActions > #save {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .explore #game #tools button {
+    padding-inline: 4px;
+    font-size: 10.5px;
+  }
+  .explore #game #tools {
+    gap: 3px;
+  }
+  .explore #game #tools #jack {
+    min-width: 45px;
+  }
+  .explore #game #assignment {
+    padding-right: 7px;
+  }
+  .explore #missionTitle {
+    font-size: 16px;
+  }
+  .explore #missionGoal {
+    font-size: 12px;
+  }
+  .explore #panel #save .mark {
+    display: none;
+  }
+  .explore #panel #fit {
+    font-size: 13px;
+  }
+  .explore #game #tools #switch {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  #walkLink {
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+}
+@media (max-width: 650px) {
+  #walkLink {
+    display: none;
+  }
+}
+
+.explore #preview #pieceTools {
+  top: var(--high);
+  left: var(--pad);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+#pieceTools button {
+  background: #0c2533db;
+  color: #dcf7f6;
+  border: 1px solid #658d9b88;
+  font-size: 14px;
+  min-height: 44px;
+  gap: 5px;
+  padding: 0 12px;
+}
+#pieceTools button[aria-pressed='true'] {
+  background: #b6ffeb;
+  color: #093d40;
+  border-color: #defff7;
+}
+#pieceTools button[data-part='erase'][aria-pressed='true'] {
+  background: #ffe2e5;
+  color: #681526;
+  border-color: #ffedf0;
+}
+#pieceTools .piece,
+#pieceTools .mark {
+  width: 21px;
+  height: 21px;
+}
+#orbitTip {
+  top: calc(var(--high) + 57px);
+}
+@media (max-width: 930px) {
+  .explore #preview #pieceTools {
+    gap: 3px;
+    left: 8px;
+  }
+  .explore #preview #viewpad {
+    gap: 3px;
+    right: 8px;
+  }
+  #pieceTools button {
+    font-size: 13px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  #pieceTools .piece,
+  #pieceTools .mark {
+    width: 18px;
+    height: 18px;
+  }
+  #orbitTip {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  #pieceTools button .piece,
+  #pieceTools button .mark {
+    display: none;
+  }
+  #pieceTools button {
+    padding: 0 7px;
+  }
+}

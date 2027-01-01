@@ -1,0 +1,206 @@
+/* Keep the key check in the preview, even when the parts list scrolls. */
+.explore #preview #beakGuide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  left: 50%;
+  bottom: var(--safe);
+  transform: translateX(-50%);
+  max-width: 94%;
+  width: max-content;
+  padding: 7px 8px 7px 15px;
+  border: 1px solid #eab673;
+  border-radius: 17px;
+  color: #ffe1a2;
+  background: #132e39f7;
+  box-shadow: 0 4px 14px #030e182e;
+  font-size: 15px;
+  line-height: 1.25;
+}
+#beakGuide span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#beakGuide .mark {
+  color: var(--yellow);
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+.explore #beakGuide button {
+  pointer-events: auto;
+  white-space: nowrap;
+  background: #7af1ce;
+  color: #0d3c40;
+  box-shadow: 0 3px #32877b;
+  padding: 8px 13px;
+  min-height: 42px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.explore #preview:has(#beakGuide:not([hidden])) #toolTip:not(.warning),
+.explore #preview:has(#toolTip.warning) #beakGuide {
+  visibility: hidden;
+}
+.explore #preview #toolTip.high {
+  color: #ffdb97;
+  border: 1px solid #ffc374;
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .explore #preview #beakGuide {
+    font-size: 13px;
+    padding: 5px 6px 6px 10px;
+    gap: 6px;
+    bottom: 6px;
+  }
+  #beakGuide span {
+    gap: 6px;
+  }
+  .explore #beakGuide button {
+    padding: 6px 11px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+}
+
+/* When Pip recognizes a problem, coaching is optional. Let the game
+   move on if the player just watches. Only the advice button takes input. */
+#ownPlan {
+  position: absolute;
+  display: flex;
+  gap: clamp(9px, 2.5vw, 24px);
+  justify-content: space-between;
+  align-items: center;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--safe) + 12px);
+  max-width: calc(100% - 24px);
+  width: max-content;
+  overflow: hidden;
+  padding: 9px 9px 13px 20px;
+  border-radius: 21px;
+  background: #0c2634f5;
+  color: #fcfffc;
+  box-shadow: 0 6px 28px #082c3944;
+}
+#ownPlan b {
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+.explore #game #advise {
+  pointer-events: auto;
+  min-height: 46px;
+  flex-shrink: 0;
+  color: #103847;
+  background: var(--foam);
+  border-radius: 14px;
+  padding: 0 19px;
+  font-size: clamp(15px, 2vw, 18px);
+  box-shadow: 0 3px #419e91;
+}
+.explore #game #advise:is(:hover, :focus-visible) {
+  background: white;
+}
+#ownPlan i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--foam);
+  transform: scaleX(var(--left, 1));
+  transform-origin: left;
+}
+#network.changed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-color: #ffd36bc7;
+  box-shadow:
+    0 8px 32px #11344042,
+    inset 0 0 18px #ffc65e0c;
+}
+#networkView {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+#network.changed #networkLabel {
+  color: #f7fffb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#network.changed #networkLabel::before {
+  color: var(--yellow);
+  flex-shrink: 0;
+}
+#resultLine {
+  grid-row: 1;
+  grid-column: 2;
+  padding: 0 4px 5px;
+  color: var(--yellow);
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.1;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+#network.recalling #networkLabel {
+  font-size: clamp(15px, 1.45vw, 19px);
+}
+@media (min-width: 761px) and (min-height: 531px) {
+  #network:is(.changed, .recalling) {
+    width: min(41vw, 480px);
+  }
+}
+@media (max-width: 760px), (max-height: 530px) {
+  #network.changed #networkLabel {
+    font-size: 12px;
+    gap: 5px;
+    padding: 0 1px 3px;
+  }
+  #resultLine {
+    padding: 0 0 3px;
+    font-size: 14px;
+  }
+  #ownPlan {
+    gap: 12px;
+    padding: 7px 7px 11px 14px;
+    bottom: calc(var(--bottom) + 6px);
+  }
+  .explore #game #advise {
+    padding: 0 13px;
+    min-height: 44px;
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) {
+  #network:is(.changed, .recalling) {
+    width: min(42vw, 350px);
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) and (max-width: 648px) {
+  #network.changed #networkLabel {
+    display: none;
+  }
+  #resultLine {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #network.changed #resultLine {
+    animation: optionIn 0.26s ease-out;
+  }
+}
+
+#questionBubble,
+#networkLabel,
+#examples b {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #questionBubble {
+    max-width: calc(100vw - 24px);
+  }
+}

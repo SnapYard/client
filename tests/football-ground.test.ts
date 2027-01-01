@@ -146,7 +146,6 @@ function dived(o: { gap?: number; bot?: boolean; y?: number; picked?: boolean } 
     age: 0.9,
     duration: 1,
     loft: 0.6,
-    high: false,
   }
   for (let n = 0; n < 30 && s.flight; n++) {
     s.left -= dt

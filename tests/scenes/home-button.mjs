@@ -41,10 +41,12 @@ const seen = page =>
     if (!shows(button)) return null
     const a = button.getBoundingClientRect(),
       r = document.createRange()
-    r.selectNodeContents(button)
+    r.setStart(button, 0)
+    r.setEndAfter(button.querySelector('.word'))
     const inside = r.getBoundingClientRect()
     return {
       word: !!shows(button.querySelector('.word')),
+      key: shows(button.querySelector('kbd')) ? button.querySelector('kbd').textContent : '',
       armed: button.classList.contains('armed'),
       toast: shows(document.querySelector('.toast')) ? document.querySelector('.toast').textContent : '',
       wide: a.width,
@@ -132,7 +134,11 @@ export async function homeButton({ page, log }) {
         const s = await seen(p),
           // There is no room for it beside the height on the narrowest, and nobody goes from the air.
           none = what === 'in a flyer' && width < 355
-        say(none ? !s : s && !s.bad.length, `${what}, ${width} by ${height}${more}: it is there and covers nothing`, s)
+        say(
+          none ? !s : s && !s.bad.length && !s.key,
+          `${what}, ${width} by ${height}${more}: it is there, names no key and covers nothing`,
+          s,
+        )
         if (what === 'on foot') say(s?.word, 'and it has its word')
       })
     }
@@ -194,7 +200,11 @@ export async function homeButtonDesk({ page, log }) {
     await picture(page, `home-desk-${width}`)
     await company(page, async more => {
       const s = await seen(page)
-      say(s && !s.bad.length, `with a mouse, ${width} by ${height}${more}: it covers nothing`, s)
+      say(
+        s?.key === 'U' && !s.bad.length,
+        `with a mouse, ${width} by ${height}${more}: it has its letter and covers nothing`,
+        s,
+      )
     })
   }
   await page.setViewportSize({ width: 1280, height: 720 })
@@ -203,19 +213,76 @@ export async function homeButtonDesk({ page, log }) {
   await page.click('.go-home')
   await wait(300)
   const s = await seen(page)
-  say(s.armed && s.toast === 'Click Home again to go back to the start' && !s.bad.length, 'one click asks', s)
+  say(s.armed && s.toast === 'Press U again to go back to the start' && !s.bad.length, 'one click asks', s)
   await picture(page, 'home-desk-asks')
   say((await at(page)).left < 0.5, 'and leaves us where we are')
   await page.click('.go-home')
   await wait(2200)
   const now = await at(page)
   say(now.start < 0.3, 'the second goes back to the start', now)
+
+  // The letter, for the game holds the mouse of whoever plays.
+  await leave(page)
+  await wait(800)
+  await page.keyboard.press('u')
+  await wait(300)
+  const asks = await seen(page)
+  say(asks.armed && asks.toast === 'Press U again to go back to the start' && !asks.bad.length, 'U asks', asks)
+  await picture(page, 'home-desk-letter')
+  say((await at(page)).left < 0.5, 'and leaves us where we are')
+  await page.keyboard.press('u')
+  await wait(2200)
+  const there = await at(page)
+  say(there.start < 0.3, 'U again goes back to the start', there)
+  await page.evaluate(() => {
+    game.sim.character.gliding = true
+    dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyU', key: 'u' }))
+    dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyU', key: 'u' }))
+    game.sim.character.gliding = false
+  })
+  say((await page.textContent('.toast')) === 'Land first', 'refused in the air, with the same words as ever')
+  // It is there for a builder too, who loses no key for it.
+  await leave(page)
+  await wait(800)
+  await page.evaluate(() => {
+    game.setBuilding(true)
+    window.did = []
+    const own = game.together.do
+    game.together.do = function (a, ...more) {
+      window.did.push(a.do)
+      return own.call(this, a, ...more)
+    }
+  })
+  await frames(page, 4)
+  const builds = await seen(page)
+  say(builds?.key === 'U' && !builds.bad.length, 'while building the button shows its letter', builds)
+  await picture(page, 'home-desk-building')
+  await page.keyboard.press('y')
+  await page.keyboard.press('y')
+  await wait(1200)
+  const [did, stays] = [await page.evaluate(() => window.did), await at(page)]
+  say(`${did}` === 'redo,redo' && stays.left < 0.5, 'Y twice redoes twice and goes nowhere', [did, stays])
+  await page.evaluate(() => delete game.together.do)
+  await page.keyboard.press('u')
+  await wait(300)
+  await page.keyboard.press('u')
+  await wait(2200)
+  const back = [await at(page), await page.evaluate(() => game.building)]
+  say(back[0].start < 0.3 && !back[1], 'U twice ends the building and goes back to the start', back)
+  await page.keyboard.press('Escape')
+  await page.click('.turn button:text-is("Controls")')
+  await wait(300)
+  await picture(page, 'home-desk-keys')
+  say(await page.isVisible('.how .line:has-text("Back to the start") kbd:text-is("U")'), 'the page of keys lists it')
+  await page.click('.turn button:text-is("Settings")')
+  await wait(300)
+  await picture(page, 'home-desk-settings')
   await travel(page, 'training-ground')
   await page.click('.go')
   await wait(800)
   say(!(await seen(page)), 'a world for battles has none')
 }
-homeButtonDesk.long = 2
+homeButtonDesk.long = 3
 
 export const SCENES = { homeButton, homeButtonDesk }
 for (const s of Object.values(SCENES)) s.startsItself = true

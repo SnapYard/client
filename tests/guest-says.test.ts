@@ -1,3 +1,4 @@
+import { TEMPLE_RULES } from '../src/net/temple.ts'
 // Everything that a guest says to a host: the knock, where they stand and what their hands do, and what happens when the line is cut.
 import assert from 'node:assert/strict'
 import { mock, test } from 'node:test'
@@ -171,12 +172,12 @@ function door(name = 'Bo') {
   return { wire, said, met, look, tell: (m: unknown) => wire.hear(JSON.stringify(m)), closed: () => closed }
 }
 const { island } = visiting().sim.terrain
-const welcome = { k: 'welcome', id: 2, name: ' Bo\n2 ', island }
+const welcome = { k: 'welcome', heart: TEMPLE_RULES, id: 2, name: ' Bo\n2 ', island }
 
 test('a knock says who we are, and is over with a welcome', async () => {
   const d = door()
   assert.deepEqual(d.said, [
-    JSON.stringify({ k: 'hi', version: VERSION, works: WORKS_RULES, name: 'Bo', look: d.look }),
+    JSON.stringify({ k: 'hi', version: VERSION, heart: TEMPLE_RULES, works: WORKS_RULES, name: 'Bo', look: d.look }),
   ])
   // What is no answer is waited out.
   for (const text of ['', '{', 'null', '[5]', '{"k":"start"}', '{"k":"toString"}']) d.wire.hear(text)

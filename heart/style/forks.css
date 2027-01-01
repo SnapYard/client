@@ -1,0 +1,366 @@
+/* Two decisions at the end of the vault. Leave the floor and the four
+   signals visible. During an attempt the doors take over from the controls. */
+.explore.inHall :is(#tools, #actions, #joystick, #ping, #thought, #restart, #response, #recovery, #network) {
+  display: none !important;
+}
+#forks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: white;
+  --rail: min(720px, calc(100vw - 2 * var(--pad)));
+}
+#pathOptions {
+  position: absolute;
+  bottom: var(--safe);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--rail);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px clamp(8px, 2vw, 18px);
+}
+#pathOptions::before {
+  content: '';
+  position: absolute;
+  inset: -64px auto calc(-1 * var(--safe)) 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  background: linear-gradient(transparent, #031629ba 45%, #031629e0);
+}
+#pathQuestion {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-shadow: 0 1px 5px #031629;
+}
+.explore #game #pathOptions button {
+  pointer-events: auto;
+  background: linear-gradient(145deg, #163144fa, #081c2dfc);
+  box-shadow:
+    0 6px 0 #06172bba,
+    0 10px 24px #04172759;
+  border: 2px solid var(--tint);
+  white-space: normal;
+  text-align: left;
+  min-height: 84px;
+  padding: 12px 16px;
+  gap: 13px;
+  border-radius: 20px;
+  justify-content: flex-start;
+}
+#pathOptions svg {
+  width: 39px;
+  stroke: var(--tint);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#pathOptions button b {
+  font-size: 21px;
+  font-weight: 850;
+  color: var(--tint);
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+#pathOptions small {
+  font-size: 15px;
+  font-weight: 540;
+  display: block;
+  text-wrap: balance;
+  margin-top: 2px;
+}
+.gateTiming::before {
+  content: ' · ';
+}
+#pathOptions button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#pathOptions kbd {
+  margin-left: auto;
+  border: 1px solid #e7f8ff6b;
+  font:
+    700 14px ui-rounded,
+    system-ui;
+  opacity: 0.88;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.explore #game #pathOptions button:focus-visible,
+.explore #game #pathOptions button:enabled:hover {
+  background: #1c4258;
+  transform: translateY(-2px);
+}
+#keeperThought,
+#pathReport {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 16px #0313284a;
+  max-width: var(--rail);
+  width: max-content;
+  padding: 11px 19px;
+  font-size: 17px;
+  font-weight: 680;
+}
+#keeperThought {
+  line-height: 1.23;
+  background: #fffbee;
+  color: #152f40;
+  gap: 12px;
+}
+#keeperThought i {
+  display: flex;
+}
+#keeperThought div {
+  min-width: 0;
+  text-wrap: balance;
+}
+#keeperThought small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#keeperThought svg {
+  width: 43px;
+  height: 43px;
+}
+#keeperThought small {
+  display: block;
+  font-size: 13px;
+  font-weight: 850;
+  color: #09756c;
+}
+#keeperThought::before,
+#keeperThought::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  top: calc(100% + 4px);
+  left: calc(50% - 14px);
+  background: inherit;
+}
+#keeperThought::after {
+  top: calc(100% + 20px);
+  width: 7px;
+  height: 7px;
+  left: 50%;
+}
+#pathReport {
+  bottom: calc(var(--safe) + 6px);
+  text-align: center;
+  text-wrap: balance;
+  background: #0a1e31ed;
+  color: #fff6d7;
+}
+#forks.passed #pathReport {
+  color: #7affd7;
+}
+#forks.missed #pathReport {
+  color: #ffd7ad;
+}
+.explore.inHall #game #assignment {
+  max-width: min(27vw, 400px);
+}
+.explore.inHall #missionGoal {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#pathOptions,
+#pathReport {
+  z-index: 3;
+}
+.explore #game .watching #pathOptions button {
+  pointer-events: none;
+  opacity: 1;
+  background: #0a2330dd;
+  border-color: transparent;
+  box-shadow: none;
+}
+#forks.watching kbd {
+  display: none;
+}
+#keeperThought,
+#forks.missed:has(#pathOptions:not([hidden])) #pathReport {
+  top: var(--high);
+  bottom: auto;
+  max-width: min(41vw, 500px);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px), (max-height: 550px) {
+  .explore.inHall #game header .tools #invite {
+    display: none;
+  }
+  .explore.inHall #game header #train {
+    width: 44px;
+    padding-inline: 0;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .explore.inHall #game header #train span {
+    display: block;
+    font-size: 11px;
+    line-height: 1.1;
+  }
+  #keeperThought,
+  #pathReport {
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 15px;
+  }
+  #keeperThought svg {
+    width: 34px;
+    height: 34px;
+  }
+  .explore.inHall #missionTitle {
+    font-size: 16px;
+  }
+  .explore.inHall #missionGoal {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px), (max-height: 550px) {
+  .explore #game #pathOptions button {
+    min-height: 65px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    gap: 7px;
+  }
+  #pathOptions button b {
+    font-size: 17px;
+  }
+  #pathQuestion {
+    font-size: 15px;
+  }
+  #pathOptions small {
+    font-size: 13px;
+  }
+  #pathOptions svg {
+    width: 31px;
+  }
+}
+@media (max-width: 550px), (pointer: coarse) {
+  #pathOptions kbd {
+    display: none;
+  }
+}
+@media (max-width: 550px) {
+  .explore #game #pathOptions button {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 9px 4px;
+  }
+  #pathOptions button b {
+    font-size: 16px;
+  }
+  #pathOptions svg {
+    width: 27px;
+  }
+}
+@media (max-width: 370px) {
+  .explore #game #pathOptions button {
+    padding: 6px 3px;
+    line-height: 1.16;
+  }
+  #pathOptions button b {
+    font-size: 15px;
+  }
+  #pathOptions .gateTiming {
+    display: block;
+  }
+  #pathOptions .gateTiming::before {
+    content: none;
+  }
+  #pathQuestion {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .explore.inHall #game header {
+    top: calc(var(--high) + 8px);
+  }
+  .explore.inHall #game #assignment {
+    max-width: none;
+    right: calc(var(--pad) + 145px);
+    padding: 6px 8px;
+    gap: 7px;
+  }
+  #keeperThought,
+  #forks.missed:has(#pathOptions:not([hidden])) #pathReport {
+    top: calc(var(--high) + 82px);
+    max-width: min(88vw, 390px);
+  }
+}
+@media (max-width: 370px) and (orientation: portrait) {
+  .explore.inHall #missionTitle {
+    display: none;
+  }
+  #keeperThought,
+  #pathReport {
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .explore.inHall #game #assignment {
+    max-width: 27vw;
+  }
+  #keeperThought,
+  #forks.missed:has(#pathOptions:not([hidden])) #pathReport {
+    width: min(39vw, 350px);
+    padding: 7px 10px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  #keeperThought small {
+    display: none;
+  }
+  #keeperThought svg {
+    width: 24px;
+    height: 24px;
+  }
+  #keeperThought::before,
+  #keeperThought::after {
+    display: none;
+  }
+  #pathOptions {
+    width: min(96vw, 680px);
+    gap: 5px min(12vw, 132px);
+  }
+  #pathQuestion {
+    font-size: 14px;
+  }
+  .explore #game #pathOptions button {
+    min-height: 53px;
+    padding: 5px 9px;
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .inHall #assignment #missionTitle {
+    display: none;
+  }
+  .explore.inHall #game #assignment {
+    max-width: 27vw;
+    gap: 5px;
+    padding: 4px;
+  }
+  #keeperThought,
+  #forks.missed:has(#pathOptions:not([hidden])) #pathReport {
+    max-width: min(39vw, calc(100vw - 315px));
+  }
+}

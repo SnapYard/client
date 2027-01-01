@@ -3,7 +3,7 @@ import type { Sim } from '../core/sim.ts'
 import { destinationsOf } from '../core/destination.ts'
 import { isDry, leadsOut, type Island } from '../core/island.ts'
 import { COLORS } from '../core/heroes.ts'
-import { el } from './dom.ts'
+import { el, svg } from './dom.ts'
 import { icon } from './icons.ts'
 import { picture } from './islands.ts'
 import { Marks } from './map-marks.ts'
@@ -22,6 +22,34 @@ export class MapWindow {
   private land: HTMLCanvasElement | null = null
   private readonly frame: ReturnType<typeof chartOf>
   private size = 0
+  private course?: HTMLButtonElement
+  /** Whether the route is to be followed, whether something else comes first, and whether the player asked for it all the same. */
+  private wanted = false
+  private held = false
+  private chosen = false
+  get tracking() {
+    return !!this.course && this.wanted && (!this.held || this.chosen)
+  }
+  /** Whether the player chose the route here themselves. It is followed by default, and that is no more than an offer. */
+  get asked() {
+    return this.tracking && this.chosen
+  }
+  track(on: boolean) {
+    this.wanted = on
+    this.showCourse()
+  }
+  /** While `on`, nothing points to the route unless the player has chosen it here. */
+  hold(on: boolean) {
+    if (this.held === on) return
+    this.held = on
+    this.showCourse()
+  }
+  private showCourse() {
+    if (!this.course) return
+    const on = this.tracking
+    this.course.ariaPressed = String(on)
+    this.course.title = on ? 'Stop following this route' : 'Follow this route'
+  }
   private readonly pier = el(
     'button',
     { className: 'map-pier', hidden: true, onclick: () => this.onPier?.() },
@@ -47,6 +75,27 @@ export class MapWindow {
       el('b', { className: 'north', ariaLabel: 'North' }, 'N'),
       el('span', { className: 'meters' }, step + ' m'),
     )
+    const site = island.sanctuary
+    if (site) {
+      const pin = (this.course = el(
+        'button',
+        {
+          className: 'heart-course',
+          ariaLabel: 'Track ' + site.name,
+          onclick: () => {
+            const on = !this.tracking
+            this.chosen = true
+            this.track(on)
+          },
+        },
+        svg('<path d="M20 4 14 21 10 14 3 10Z" />', 16),
+        site.name,
+      ))
+      pin.style.left = 'min(' + (this.frame.x(site.at[0]) * 100) / SIDE + '%, 100% - var(--pin-half))'
+      pin.style.top = (this.frame.z(site.at[1] + 83) * 100) / SIDE + '%'
+      chart.append(pin)
+      this.track(!new URL(location.href).searchParams.has('pier'))
+    }
     chart.style.setProperty('--distance', (step * this.frame.scale * 100) / SIDE + '%')
     const legend = el(
       'div',

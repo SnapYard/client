@@ -197,6 +197,7 @@ export class Moving {
         this.worms.read(sim, word),
         this.people.read(host, word),
         eagles(sim),
+        sim.companionPose?.(word.all) ?? [],
       ],
       t = Math.round(sim.time * 1e4)
     if (word.all || rows.some(x => x.length)) {

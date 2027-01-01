@@ -13,6 +13,7 @@ import {
   type Up,
 } from '../messages.ts'
 import type { Wire } from '../wire.ts'
+import { TEMPLE_RULES } from '../temple.ts'
 import { sit, stand } from './seats.ts'
 import { wholeWorld } from './start.ts'
 import { visitor, type Visitor } from './visitor.ts'
@@ -24,7 +25,10 @@ const HELLO = 15,
 /** Who may come in, when they count as being here, and what is undone when they go. */
 export class Arrivals {
   private readonly host: Host
-  /** Wires that connected but have not finished joining yet, with the sim time they must finish by. */
+  /** Wires that connected but have not finished joining yet, with the time they must finish by. */
+  private get time() {
+    return this.host.side.temple ? this.host.clock : this.host.sim.time
+  }
   private readonly pending = new Map<Wire, number>()
   /** Those that were told why they cannot come in. The rest who never arrive took a place for nothing: see `Wire.late`. */
   private readonly turned = new WeakSet<Wire>()
@@ -45,7 +49,7 @@ export class Arrivals {
   answer(wire: Wire) {
     const { host } = this
     let guest: Visitor | null = null
-    this.pending.set(wire, host.sim.time + HELLO)
+    this.pending.set(wire, this.time + HELLO)
     wire.closed = () => {
       this.pending.delete(wire)
       if (guest) this.drop(guest)
@@ -58,14 +62,21 @@ export class Arrivals {
       const m = read<Up>(text)
       if (!m || !shallow(m)) return
       if (Array.isArray(m)) {
-        if (!guest?.ready || typeof m[0] !== 'number' || !Number.isFinite(m[0]) || m.length < 2) return
+        if (
+          host.side.temple?.inside ||
+          !guest?.ready ||
+          typeof m[0] !== 'number' ||
+          !Number.isFinite(m[0]) ||
+          m.length < 2
+        )
+          return
         const s = unpackStance(m, 1)
         if (s) stand(host, guest, m[0] / 1e4, s)
       } else if (guest) host.hear(guest, m)
       else if (m.k === 'hi' && !this.turned.has(wire)) {
         guest = this.admit(wire, m)
         if (!guest) this.turned.add(wire)
-        this.pending.set(wire, host.sim.time + (guest ? LOADING : 1))
+        this.pending.set(wire, this.time + (guest ? LOADING : 1))
       }
     }
   }
@@ -78,6 +89,7 @@ export class Arrivals {
     }
     if (Number.isInteger(m.version) && m.version > VERSION) host.side.outdated?.()
     if (m.version !== VERSION) return no(VERSIONS_MISMATCH)
+    if (host.side.temple && m.heart !== TEMPLE_RULES) return no(VERSIONS_MISMATCH)
     if (sim.engineering && m.works !== WORKS_RULES) return no(WORKS_MISMATCH)
     let id = 1
     while (guests.has(id)) id++
@@ -95,6 +107,7 @@ export class Arrivals {
     const { sim, line } = this.host
     line.tell(g, {
       k: 'welcome',
+      heart: sim.terrain.island.sanctuary ? TEMPLE_RULES : undefined,
       works: sim.engineering ? WORKS_RULES : undefined,
       id: g.who.id,
       name: g.who.name,
@@ -156,9 +169,9 @@ export class Arrivals {
   }
   /** Ends the lines of those who have taken too long to arrive. */
   overdue() {
-    const { sim, guests } = this.host
+    const { guests } = this.host
     for (const [w, by] of [...this.pending])
-      if (sim.time >= by) {
+      if (this.time >= by) {
         this.pending.delete(w)
         const g = [...guests.values()].find(x => x.wire === w)
         if (g || !this.turned.has(w)) w.late?.()
@@ -185,6 +198,7 @@ export class Arrivals {
     if (g.ready) sim.match?.leave(id)
     g.wire.close()
     if (g.ready) {
+      host.side.temple?.left(id)
       host.side.left(g.who)
       host.people()
     }

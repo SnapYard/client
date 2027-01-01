@@ -141,6 +141,8 @@ export const SCENES = {
         return {
           people: document.querySelector('.pals').textContent,
           games: shown('.opens'),
+          // Shown or not: the player is there already.
+          invites: document.querySelectorAll('.discord, a[href*="discord.gg"]').length,
           screen: shown(".tools [title^='Full screen']"),
           page: document.querySelector('.together').textContent,
         }
@@ -149,6 +151,7 @@ export const SCENES = {
         menu.people.startsWith('Players') &&
           !menu.games &&
           !menu.screen &&
+          !menu.invites &&
           /Players · 2 of/.test(menu.page) &&
           menu.page.includes('You lead') &&
           !/link|Leave party|Public/i.test(menu.page),

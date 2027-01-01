@@ -3,6 +3,7 @@ import { understood } from '../core/build/saving.ts'
 import { PART_BY_ID } from '../core/catalog.ts'
 import { ISLANDS } from '../core/island.ts'
 import { buildPit, stock } from '../core/pit.ts'
+import { risen } from '../core/sanctuary.ts'
 import { Sim } from '../core/sim.ts'
 import { CAR_SPOT, FLYER_SPOT, placer, startersOf } from '../core/starter.ts'
 import { Terrain } from '../core/terrain.ts'
@@ -14,7 +15,7 @@ export function furnish(sim: Sim) {
   kit.car(sim, ...CAR_SPOT)
   kit.flyer(sim, ...FLYER_SPOT)
   buildPit(sim)
-  const stocked = stock(sim),
+  const stocked = risen(sim, stock(sim)),
     put = placer(sim, -9.8, -7)
   for (const x of [0, 4]) {
     put('ramp-6x4', 'Yellow', x, 0, 6, 4)

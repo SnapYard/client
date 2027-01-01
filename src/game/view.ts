@@ -12,6 +12,7 @@ import { Clearance, type Needs as ClearanceNeeds } from './view/clearance.ts'
 import { Entrance, type Needs as EntranceNeeds } from './view/entrance.ts'
 import { Lens, type Needs as LensNeeds } from './view/lens.ts'
 import { LookoutView, takeLoad, Winches, type Needs as LookoutNeeds } from './view/lookout.ts'
+import { PetView } from './view/pet.ts'
 import { Passing } from './view/passing.ts'
 import { Roof, type Needs as RoofNeeds } from './view/roof.ts'
 import { beside, stately, wheel, type Needs as ShipNeeds } from './view/ship.ts'
@@ -35,6 +36,7 @@ type Needs = Readonly<
     | 'matching'
     | 'plan'
     | 'playing'
+    | 'sanctuary'
     | 'sim'
     | 'sling'
     | 'stage'
@@ -77,6 +79,7 @@ export class View {
   private helmUntil = 0
   private readonly helm = new Helm()
   private waterline = 0
+  readonly pet = new PetView()
   private cabExit: number | null = null
   menuAngle = 2.5
 
@@ -113,7 +116,7 @@ export class View {
     const { dressing, playing, workshop, board, sling, plan, above, sim, fly, figure } = this.game
     if (dressing.mirror) dressing.mirrorShot(c, dt)
     else if (!playing) menuShot(this, c)
-    else if (workshop?.camera(c, dt)) return true
+    else if (this.game.sanctuary?.traveler.homeCamera() || workshop?.camera(c, dt)) return true
     else if (board.on) board.shot(c)
     else if (sling.on) sling.shot(c)
     else if (plan.on) {
@@ -157,7 +160,7 @@ export class View {
       }
     }
     const { me, fly, ride, soar } = this.mount
-    if ((ride || soar) && this.game.clock - this.looked > 1.4) {
+    if (!me.saddle && (ride || soar) && this.game.clock - this.looked > 1.4) {
       const e = Math.atan2(Math.sin(me.yaw - this.game.yaw), Math.cos(me.yaw - this.game.yaw))
       this.game.yaw += e * (1 - Math.exp(-2.6 * dt))
       const aim = fly
@@ -178,7 +181,8 @@ export class View {
       : 0
     this.airy += (full - this.airy) * (1 - Math.exp(-2.5 * dt))
     const aside = this.winches.turn(this.game.clock - this.looked > 1.4 && !this.game.fly ? me.perch : null, dt)
-    _q.setFromEuler(_e.set(this.game.pitch, this.game.yaw + aside, 0, 'YXZ'))
+    this.pet.update(this.game, dt)
+    _q.setFromEuler(_e.set(this.pet.tilt(this.game.pitch), this.pet.pan(this.game.yaw) + aside, 0, 'YXZ'))
     const back = _v1.set(0, 0, 1).applyQuaternion(_q),
       side = _v2.set(1, 0, 0).applyQuaternion(_q)
     // A tall cage fills the short chase view. Look through the windshield until the seat clears the door.
@@ -199,8 +203,14 @@ export class View {
       this.waterline += (Number(swim) - this.waterline) * (1 - Math.exp(-dt * 9))
       const { passing } = this,
         carried = m || this.game.matching.manning ? null : fly ? 'eagle' : ride ? 'worm' : soar ? 'glider' : 'feet',
-        wish = this.chase(!!m, fly, ride, soar) * this.game.zoom
-      passing.step(carried, fly ? 2.6 : m?.marine.length ? 1.27 : 1.5 - this.waterline * 0.15, wish, this.distance, dt)
+        wish = (me.saddle ? 8.5 : this.chase(!!m, fly, ride, soar)) * this.game.zoom
+      passing.step(
+        carried,
+        me.saddle?.riding ? 0.69 : fly ? 2.6 : m?.marine.length ? 1.27 : 1.5 - this.waterline * 0.15,
+        wish,
+        this.distance,
+        dt,
+      )
       focus.y += passing.high
       // While it still passes over from a glider or a creature it does nothing else.
       const foot = passing.side === 1 && !me.swimming && !me.flying && !me.seat && !aboard(me)
@@ -215,7 +225,7 @@ export class View {
       }
       if (passing.side)
         focus.add(this.shoulder.over(focus, back, side, this.waterline, dt).multiplyScalar(passing.side))
-      let want = wish + passing.far
+      let want = this.pet.frame(focus, wish + passing.far)
       if (m?.marine.length && !m.aloft) want = beside(this.game, focus, back, this.room.under(focus, back, want))
       // Any other machine indoors is seen from under the roof too: the room's own, and whatever is really over its pilot.
       else if (m && roomAt(sim.terrain.rooms, me.pos))
@@ -274,7 +284,9 @@ export class View {
     c.quaternion.copy(_q)
     const perch = this.game.sim.character.perch
     if (!this.game.fly && perch?.riding) takeLoad(c, perch.since)
-    this.game.figure.root.visible = this.cabExit === null && (this.game.fly !== null || driving || this.distance > 0.8)
+    this.pet.compose(c)
+    this.game.figure.root.visible =
+      this.cabExit === null && !this.pet.behind(this.game) && (this.game.fly !== null || driving || this.distance > 0.8)
   }
   /** How many meters of a machine stand over the roof of a car, up to three. They would fill the middle of the view. */
   private towering() {

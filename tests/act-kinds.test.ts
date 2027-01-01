@@ -57,6 +57,27 @@ function driving() {
 
 /** One for each kind. What is missing here is a type error. */
 const KINDS: Record<Act['do'], () => void> = {
+  den() {
+    const { sim, who, ask, afar, b } = visit()
+    const home = { do: 'den', style: 'keep', x: 0, z: -19, turns: 0 } as const
+    assert.equal(ask(home), NO)
+    assert.equal(afar(home), NO)
+    who.id = 0
+    who.here = true
+    assert.ok(ask(home), 'the Heart has not returned yet')
+    sim.companion = () => {}
+    assert.ok(afar(home))
+    assert.ok(ask({ ...home, style: 'constructor' }))
+    assert.ok(ask({ ...home, turns: 4 }))
+    assert.equal(b.parts.size, 0)
+    assert.equal(ask(home), '')
+    assert.equal(b.parts.size, 138)
+    assert.ok(ask(home), 'another stamp in the same step')
+    sim.step()
+    assert.ok(ask(home))
+    assert.equal(ask({ do: 'undo' }), '')
+    assert.equal(b.parts.size, 0)
+  },
   place() {
     const { sim, b, ask, afar } = visit(),
       y = sim.terrain.heightAt(0, 0)

@@ -16,7 +16,10 @@ import { MatchHost } from './match.ts'
 import { RATE, type MeWire, type Someone, type Up } from './messages.ts'
 import type { Door } from './wire.ts'
 
+import type { Temple } from './temple.ts'
+
 export interface HostSide {
+  temple?: Temple
   /** Our own figure, name and clothes, and the seat we are in. */
   me(): { name: string; look: Look; stance: Stance; seat: Part | null }
   joined(who: Someone): void
@@ -116,6 +119,7 @@ export class Host {
       reports.forget()
       return
     }
+    if (this.side.temple?.inside) return
     reports.workshop()
     if (this.sim.football) {
       reports.football() // the players and the ball are all that moves there

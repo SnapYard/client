@@ -7,13 +7,26 @@ import { untouched } from './fresh.ts'
 import type { Game } from './game.ts'
 import { boards, DRIVE, PILOT } from './names.ts'
 import { ISLAND, keysWindow, map, ui, visit } from './page.ts'
-import { hasCopies, realms } from './realm.ts'
+import { hasCopies, playYard, realms } from './realm.ts'
 import { discover, found, halfway, keepHalfway, openHere, readKits, stored } from './store.ts'
 import { lifts } from './touch/aboard.ts'
 
 /** What this needs of the game. */
 type Needs = Readonly<
-  Pick<Game, 'board' | 'clock' | 'dressing' | 'driver' | 'fly' | 'homeward' | 'pilots' | 'playing' | 'sim' | 'voyage'>
+  Pick<
+    Game,
+    | 'board'
+    | 'clock'
+    | 'dressing'
+    | 'driver'
+    | 'fly'
+    | 'homeward'
+    | 'pilots'
+    | 'playing'
+    | 'sanctuary'
+    | 'sim'
+    | 'voyage'
+  >
 >
 
 /** What the browser keeps of it: how far they are, and then that it is over. */
@@ -42,6 +55,7 @@ export class FirstSteps {
 
   constructor(game: Needs) {
     this.g = game
+    if (playYard) return
     const who = welcome({
       island: ISLAND,
       visiting: !!visit,
@@ -52,6 +66,7 @@ export class FirstSteps {
     if (who === 'seen') discover(KEY)
     else if (who) {
       this.done = who
+      map.hold(true)
       ui.add(this.box.root)
     }
   }
@@ -93,6 +108,8 @@ export class FirstSteps {
   update() {
     if (!this.done) return
     const g = this.g
+    // One thing at a time: where there is to sail comes after these.
+    map.hold(this.teaching)
     if (g.clock > this.ends + FADE) return this.end()
     if (!g.playing) return this.box.hide()
     const m = g.driver.machine,
@@ -129,6 +146,7 @@ export class FirstSteps {
     for (const c of more) done.add(c)
     if (finished(done)) {
       discover(KEY)
+      map.hold(false)
       this.ends = this.g.clock + LINGERS
     } else if (more.length || !this.kept) this.keep()
     // Which name the button to get in has, for fingers.
@@ -156,6 +174,9 @@ export class FirstSteps {
     if (m) this.channel = lifts(this.g, m).main[0] ?? channelOf(m.pads[0])!
     return this.channel
   }
+  get teaching() {
+    return this.done !== null && this.ends === Infinity
+  }
   /** Whether something else has the screen. */
   private get hidden() {
     const g = this.g
@@ -169,6 +190,7 @@ export class FirstSteps {
       g.homeward.busy ||
       g.sim.courses.run ||
       g.voyage.atLookout ||
+      g.sanctuary?.awayFromYard ||
       (g.pilots && g.sim.character.perch) ||
       g.voyage.duty?.talking
     )
@@ -184,10 +206,12 @@ export class FirstSteps {
   private skip() {
     if (!this.done || this.ends <= this.g.clock) return
     discover(KEY)
+    map.hold(false)
     this.ends = this.g.clock
     this.box.fade()
   }
   private end() {
+    map.hold(false)
     this.done = null
     this.box.root.remove()
   }

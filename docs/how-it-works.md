@@ -16,7 +16,7 @@ A new feature gets a new file, named in plain words, and a line in the list belo
 
 - [Islands](features/islands.md): the opening screen, choosing an island, and what an island's file makes
 - [Pausing on an island](features/pausing.md): the menu over a paused game, and the way back
-- [Back to the start](features/back-to-the-start.md): the button and the key that take a player to where they began
+- [Back to the start](features/back-to-the-start.md): the button and the keys that take a player to where they began
 - [Map](features/map.md): what the map shows, and what draws it
 - [Gliding and riding](features/gliding-and-riding.md): gliders, Hoopworm Lookout and the giant eagle
 - [Timed runs](features/timed-runs.md): Ring Flight and Hoopworm Run, their gates and best times
@@ -68,6 +68,8 @@ A new feature gets a new file, named in plain words, and a line in the list belo
 - [Battles](features/battles.md): heroes, the horde, finding the way, and capture the flag
 - [Reading the game screen](features/reading-the-screen.md): what a battle shows on the screen
 - [Football](features/football.md): Blitz Bay's rules, players, clock, replays and crowd
+- [The Lost Heart](places/lost-heart.md) covers the route from Green Isle, the shared workbench and how a party crosses together.
+- [The companion on Green Isle](features/green-companion.md) covers Pip's behavior, homes and saved bodies after the last lift.
 - [Engineering challenges](features/engineering-challenges.md): the jobs of Rivet Works, their tests and their replays
 
 ## Playing with others

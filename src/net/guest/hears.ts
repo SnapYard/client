@@ -17,6 +17,8 @@ type Handlers = { [K in Kind]: (guest: Guest, m: Extract<Words, { k: K }>) => vo
  */
 const HEARS: Omit<Handlers, 'no' | 'welcome'> = {
   start: begin,
+  gate: ({ side }, m) => side.temple?.follow(m.turn),
+  temple: ({ side }, m) => side.temple?.fromOwner(m),
   world: (guest, m) => guest.changes.hear(m),
   people: (guest, m) => guest.meet(m.list),
   done: (guest, m) => guest.answered(m.n, reason(m.why)),

@@ -5,7 +5,7 @@ import { headroom } from '../../core/terrain/rooms.ts'
 import type { Game } from '../game.ts'
 
 /** What this needs of the game. */
-export type Needs = Readonly<Pick<Game, 'driver' | 'sim'>>
+export type Needs = Readonly<Pick<Game, 'driver' | 'sanctuary' | 'sim'>>
 
 const _idQ = new Quaternion()
 
@@ -14,6 +14,7 @@ export class Clearance {
   private readonly game: Needs
   readonly camBall: RAPIER.Ball
   readonly camFilter = (o: RAPIER.Collider) =>
+    !this.game.sanctuary?.traveler.owns(o) &&
     hides(this.game.sim.battle, o) &&
     (!this.game.driver.machine ||
       !this.game.driver.machine.groups.has(this.game.sim.build.byCollider.get(o.handle)?.group as never))

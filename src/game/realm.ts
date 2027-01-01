@@ -8,24 +8,30 @@ import { fromStored, toStored } from './stored.ts'
  * The first is what a browser kept before there were others: under the same key, in the same format, together with what belongs to the
  * player in every world. Nothing about it was changed, so a page from before works on it as ever, and sees nothing of the others.
  */
+/** Optional test entrance keeps island builds and the active world separate. */
+export const playYard =
+  import.meta.env?.DEV === true &&
+  typeof location !== 'undefined' &&
+  new URLSearchParams(location.search).get('pip') === '1'
+const prefix = playYard ? 'snapyard-preview-' : 'snapyard-'
 export const FIRST = 'first',
   /** How many worlds a player may make. */
   MOST = 4,
   /** What the first world is kept under, and the clothes, bar and settings that all of them share. */
-  SAVE = 'snapyard-3',
+  SAVE = prefix + '3',
   /** An island that could not be read, by its id, so that it is not lost under a new one. */
-  LOST = 'snapyard-lost-',
+  LOST = prefix + 'lost-',
   /** Which of the copies of an island last changed places with it, by the island's id, until another is put aside. */
-  SWAPPED = 'snapyard-swapped-',
+  SWAPPED = prefix + 'swapped-',
   /** An island as it stood before others came to it, by its id, and when they did: see before.ts. */
-  BEFORE = 'snapyard-before-',
-  VISIT = 'snapyard-visit'
+  BEFORE = prefix + 'before-',
+  VISIT = prefix + 'visit'
 /** Each world has a card of its own with its name, so that two tabs never write over one another's. */
-const CARD = 'snapyard-card-',
-  OTHER = 'snapyard-w-',
+const CARD = prefix + 'card-',
+  OTHER = prefix + 'w-',
   /** The world that is open: in this tab, and the last one in any for a tab that is new. */
-  OPEN = 'snapyard-world',
-  TRIAL = 'snapyard-trial',
+  OPEN = prefix + 'world',
+  TRIAL = prefix + 'trial',
   /** A new world needs so many characters free, or it would soon stop the others from being saved. Its islands take 113,000 before anything is built. */
   ROOM = 300_000
 /**
@@ -299,6 +305,11 @@ export function remove(id: string) {
     for (const start of id === FIRST ? [LOST, SWAPPED, BEFORE, VISIT] : [OTHER + id])
       for (const key of keysFrom(start)) localStorage.removeItem(key)
     if (id !== FIRST) localStorage.removeItem(CARD + id)
+    // Diary entries and den coordinates belong to this world. The Heart,
+    // lessons and shelf belong to the player, just like the wardrobe.
+    for (const key of keysFrom(playYard ? 'snapyard.heart.preview.1.' : 'snapyard.lost-heart.1.')) {
+      if (key.endsWith('.yard.' + id)) localStorage.removeItem(key)
+    }
   } catch {
     return false
   }

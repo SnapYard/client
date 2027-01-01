@@ -269,7 +269,7 @@ export function poseEmote(
   }
 }
 
-function seatJoints(b: Bones) {
+export function seatJoints(b: Bones) {
   for (let i = 0; i < JOINTS.length; i++) {
     const part = JOINTS[i]
     b[part].position.fromArray(BONES[part].at).sub(pivot).applyQuaternion(b.torso.quaternion).add(pivot)

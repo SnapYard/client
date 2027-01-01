@@ -1,0 +1,84 @@
+/* In the style of the doors on the pier. This covers WebGL initialization
+   and slow fetches. A warm trip from the courtyard to the stairs stays visible. */
+#loading {
+  z-index: 104;
+  background: radial-gradient(ellipse at 50% 37%, #105868 0%, #0a3748 31%, #061c30 77%);
+  font:
+    650 16px/1.35 ui-rounded,
+    'Avenir Next',
+    -apple-system,
+    sans-serif;
+  color: #9fe6e1;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+#loading .crest {
+  width: min(67vw, 64vh, 362px);
+  overflow: visible;
+}
+#loading strong {
+  font-size: clamp(28px, min(8vw, 8.7vh), 53px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #fff5d4;
+  font-weight: 900;
+  text-shadow:
+    0 3px 0 #4c3c25,
+    0 9px 21px #02102282;
+}
+#loading .spinner {
+  animation: loadingPointer 5s linear infinite;
+}
+#loading .ember {
+  animation: ember 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 8px #ff573560);
+}
+#carriage {
+  width: min(252px, 64vw);
+  height: 7px;
+  padding: 1px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #071a2c;
+  box-shadow: 0 1px #59898a;
+}
+#carriage i {
+  height: 100%;
+  width: 100%;
+  display: block;
+  background: linear-gradient(to right, #55d0be, #98ffec 85%, #fff1b8);
+  transform-origin: 0 0;
+  transform: scaleX(var(--done, 0.081));
+  transition: transform 0.22s ease-out;
+  border-radius: 9px;
+}
+@keyframes loadingPointer {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ember {
+  0%,
+  36%,
+  69%,
+  100% {
+    transform: scale(0.963);
+  }
+  11% {
+    transform: scale(1.065);
+  }
+  20% {
+    transform: scale(1);
+  }
+  24% {
+    transform: scale(1.042);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading .spinner,
+  #loading .ember {
+    animation: none;
+  }
+}

@@ -264,7 +264,7 @@ export function receive(s: Field, dt: number, random: () => number): Finish | nu
     else if (f.tip) remember(s, 'Tipped catch', best, f.tip.by)
     else if (dive) remember(s, 'Diving catch', best, opponent)
     else if (sideline === 'toes') remember(s, 'Toe tap', best, opponent)
-    else if (leap && (f.high || b.h > 2.48 || span > 1.62)) remember(s, 'High point', best, opponent)
+    else if (leap && (b.h > 2.48 || span > 1.62)) remember(s, 'High point', best, opponent)
     else if (span > 1.28 && p.y - s.spot > 11) remember(s, 'One-handed catch', best, opponent)
     else if (hands >= 2 || (hands > 0 && p.y >= s.line && s.down > 2)) remember(s, 'Contested catch', best, opponent)
     if (dive) return null

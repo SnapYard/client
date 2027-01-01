@@ -1,6 +1,6 @@
 {
-  "version": 22,
-  "mark": "c8056aa0d4fa83a1",
+  "version": 23,
+  "mark": "fbcd5d84c97cefe1",
   "pieces": [
     "antigravity",
     "antigravity-small",
@@ -351,6 +351,7 @@
     "pier",
     "plants",
     "road",
+    "sanctuary",
     "search",
     "sky",
     "soft",

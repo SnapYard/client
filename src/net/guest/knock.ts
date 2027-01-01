@@ -4,6 +4,7 @@ import { read } from '../checked.ts'
 import { fullToday } from '../full.ts'
 import { tidyPerson, VERSION, WORKS_MISMATCH, WORKS_RULES, type Down, type Up } from '../messages.ts'
 import type { Wire } from '../wire.ts'
+import { TEMPLE_RULES } from '../temple.ts'
 
 export interface Welcome {
   wire: Wire
@@ -42,13 +43,17 @@ export function knock(wire: Wire, name: string, look: Look, patience = 8000): Pr
           stop('Their island has something wrong with it')
           return
         }
+        if (m.island.sanctuary && m.heart !== TEMPLE_RULES)
+          return stop('Both players need the same Green Isle. Reload and try again.')
         if (m.island.engineering && m.works !== WORKS_RULES) return stop(WORKS_MISMATCH)
         clearTimeout(late)
         yes({ wire, id: m.id, name: tidyPerson(m.name), island: m.island })
       }
     }
     const hi = () =>
-      wire.send(JSON.stringify({ k: 'hi', version: VERSION, works: WORKS_RULES, name, look } satisfies Up))
+      wire.send(
+        JSON.stringify({ k: 'hi', version: VERSION, heart: TEMPLE_RULES, works: WORKS_RULES, name, look } satisfies Up),
+      )
     wire.gap = hi
     hi()
   })

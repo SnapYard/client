@@ -107,9 +107,20 @@ page.on('pageerror', e => errors.push(e.message))
 page.on('console', m => {
   // These cut the line on purpose.
   if (
-    ['online', 'duel', 'leaving'].includes(name) &&
+    ['online', 'duel', 'leaving', 'heartOnline'].includes(name) &&
     (m.text().startsWith('WebSocket connection to') || m.location().url === 'http://localhost:5192/list')
   )
+    return
+  // These two are refused a page on purpose, or have a download stop halfway, and the browser and the page say so.
+  if (
+    ['heartRefused', 'heartStall'].includes(name) &&
+    /^(Framing 'http:\/\/localhost:\d+\/' violates|Error: Nothing more came of (builder|portico) scenery)/.test(
+      m.text(),
+    )
+  )
+    return
+  // This one cuts off a download on purpose.
+  if (name === 'heartFar' && m.text() === 'Failed to load resource: net::ERR_FAILED' && /crown/.test(m.location().url))
     return
   // These two scenes take the graphics away on purpose, and the renderer says so.
   if (

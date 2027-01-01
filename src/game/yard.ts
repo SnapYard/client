@@ -1,5 +1,8 @@
 import * as THREE from 'three'
 import { HEROES } from '../core/heroes.ts'
+import { playYard } from './realm.ts'
+import { playDen } from './den.ts'
+import { ashoreFrom, fromTheShallows } from '../core/from-the-rock.ts'
 import { startOf } from '../core/homeward.ts'
 import { CAR_SPOT, FLYER_SPOT, freeSpot, startersOf } from '../core/starter.ts'
 import type { Engineering } from '../core/engineering.ts'
@@ -66,7 +69,7 @@ export class Yard {
       return
     }
     if (this.load()) return
-    const { at, yaw, pitch } = startOf(sim.terrain)
+    const { at, yaw, pitch } = playYard && sim.terrain.island.sanctuary ? playDen(sim) : startOf(sim.terrain)
     sim.character.teleport(at)
     this.game.yaw = sim.character.yaw = yaw
     this.game.pitch = pitch
@@ -74,11 +77,15 @@ export class Yard {
   }
   /** Puts up what was saved here. Whether there was anything. */
   private load() {
-    const { build, character } = this.game.sim
+    const { sim } = this.game,
+      { build, character } = sim
+    let moved: ReturnType<typeof putUp>['moved']
     try {
       const saved = here.build
       if (!saved || (Array.isArray(saved.parts) && !saved.parts.length)) return false
-      const { all, whole, stocked } = putUp(this.game.sim, here)
+      const put = putUp(sim, here),
+        { all, whole, stocked } = put
+      moved = put.moved
       if (!all) this.keepCopy()
       else if (!whole) this.putAside(false)
       this.stocked = stocked
@@ -91,10 +98,12 @@ export class Yard {
     try {
       const { at, yaw } = here
       if (Array.isArray(at) && at.length === 3 && at.every(Number.isFinite)) {
-        character.teleport(new THREE.Vector3(...(at as [number, number, number])))
+        const was = new THREE.Vector3(...(at as [number, number, number]))
+        character.teleport(ashoreFrom(sim, moved?.(was) ?? was))
         this.game.yaw = Number.isFinite(yaw) ? yaw! : 0
       }
       this.sitBack()
+      if (moved) ui.toast('There is a mountain at sea now. What you had there is on the water beside its pier', 12)
     } catch (e) {
       console.warn('Could not go back to where we were', e)
     }
@@ -131,6 +140,24 @@ export class Yard {
           p => p.def.seat && build.worldPose(p.links[0]).pos.distanceTo(character.pos) < 0.1,
         )
     if (seat?.def.seat) this.game.driver.enter(seat)
+  }
+  /** Sets down beside the turtle what is where it comes to rest. We are alone in our world then. */
+  clearShallows() {
+    const { sim, driver } = this.game,
+      { build, character } = sim,
+      was = character.pos.clone(),
+      found = fromTheShallows(sim, was)
+    if (!found) return
+    const { moved, me } = found
+    if (moved) {
+      const seat = driver.machine?.seat?.id
+      driver.leave(false)
+      build.load(moved.data)
+      character.teleport(moved.along(was))
+      const own = build.parts.get(seat ?? -1)
+      if (own?.def.seat) driver.enter(own)
+      ui.toast('A turtle rests behind the mountain now. What you had there is on the water beside it', 12)
+    } else if (me) character.teleport(me)
   }
   /** Puts a fresh car and flyer in whatever room the yard has left. */
   vehicles() {

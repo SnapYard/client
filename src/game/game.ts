@@ -27,6 +27,7 @@ import { type Drawn, drawnOn } from './drawn.ts'
 import { Dressing } from './dressing.ts'
 import { SandPilots } from './lookout.ts'
 import { Voyage } from './voyage.ts'
+import { VoyageGate } from './sanctuary.ts'
 import { Driver } from './driver.ts'
 import { FootballGame } from './football.ts'
 import { Fighting } from './fighting.ts'
@@ -102,6 +103,7 @@ export class Game {
   readonly builder: Builder
   readonly showroom: Showroom
   readonly kits: Kits
+  readonly sanctuary?: VoyageGate
   readonly voyage = new Voyage(this)
   readonly driver = new Driver(this)
   readonly toolbox = new Toolbox(this)
@@ -144,6 +146,8 @@ export class Game {
     const { scene } = this.stage,
       materials = partMaterials(assets)
     this.world = new WorldRenderer(sim, assets, scene)
+    if (sim.terrain.island.sanctuary)
+      this.sanctuary = new VoyageGate(this, sim.terrain.island.sanctuary, assets, materials)
     this.works = sim.engineering ? new Works(assets, this.stage, materials, sim) : null
     this.parts = new PartsRenderer(sim, assets, scene, materials)
     this.pilots = sim.worms.lookout ? new SandPilots(sim.worms.lookout) : null
@@ -176,6 +180,7 @@ export class Game {
       ...(this.war?.materials ?? []),
       ...(this.stadium?.view.materials ?? []),
       ...this.figure.materials,
+      ...(this.sanctuary?.traveler.materials ?? []),
     ])
     this.voyage.setup(assets)
     this.stage.setQuality(settings.quality, device.touch)
@@ -206,13 +211,14 @@ export class Game {
     ui.toast(text, seconds)
     return true
   }
-  setBuilding(on: boolean) {
+  /** `say` is whether a message tells of it. */
+  setBuilding(on: boolean, say = true) {
     if ((this.sim.engineering && on && !this.workshop?.jig) || on === this.building || this.driver.machine) return
     this.building = on
     if (!on) this.sim.character.drop()
     ui.building(on)
     sound.tick()
-    if (!device.touch && !this.sim.engineering) ui.toast(on ? 'Building' : 'Not building')
+    if (say && !device.touch && !this.sim.engineering) ui.toast(on ? 'Building' : 'Not building')
   }
   /** Opens or closes the map. You can keep moving with it open. */
   showMap(on = !map.isOpen) {
@@ -256,6 +262,7 @@ export class Game {
     this.playing = true
     ui.playing(true)
     this.workshop?.start()
+    this.sanctuary?.arrive()
     this.lock()
   }
   get inLobby() {
@@ -269,6 +276,7 @@ export class Game {
   get choosing() {
     const phase = this.sim.battle?.phase
     return (
+      !!this.sanctuary?.traveler.open ||
       !!this.workshop?.open ||
       !!this.stadium ||
       !!this.voyage.duty?.talking ||
@@ -287,7 +295,7 @@ export class Game {
     p?.catch?.(() => {})
   }
   pause(destination: 'controls' | 'home' = 'controls') {
-    if (!this.playing) return
+    if (!this.playing || this.sanctuary?.entering) return
     ui.wheel.close()
     this.emotes.stop()
     const still = photograph(this)
@@ -375,6 +383,7 @@ export class Game {
     if (!this.sim.battle) this.builder.ghost.hide()
   }
   frame(dt: number) {
+    if (this.sanctuary?.frame(dt)) return
     const { sim } = this
     if (this.showroom.active && !this.together.shared) {
       this.showroom.draw()

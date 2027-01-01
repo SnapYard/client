@@ -169,7 +169,7 @@ test('the tight end left open by split help on Post dig can catch the dig withou
     assert.ok(gap(1) < 3 && gap(5) < 3)
     assert.ok(gap(3) > 4)
     play.pass(0, 3)
-    assert.ok(s.flight && !s.flight.high)
+    assert.ok(s.flight)
     for (let frame = 0; s.flight && frame < 120; frame++) tick()
     assert.equal(s.catch?.who, 3)
     assert.ok(s.catch && s.catch.yard - s.spot > 10)

@@ -8,6 +8,7 @@
 //   npm run test:group -- blitz-bay    that group's tests, without a browser
 //   npm run test:group -- engine 1/2   the first half of them. GitHub runs every group at once, and the big ones in parts
 //   npm run scenes -- @blitz-bay       that group's scenes, in a real browser, one at a time
+// The tests of The Lost Heart lie with its code, in heart/tests, and are called `heart/brain` here. They are all in `lost-heart`.
 // A name that ends in * is every name that begins so. `paths` are the words in a file's path that make it the group's.
 import { readdirSync, readFileSync } from 'node:fs'
 
@@ -70,6 +71,7 @@ export const GROUPS = {
       saves-signing
       stance
       taken-away
+      temple
       together
       track
       version
@@ -86,6 +88,14 @@ export const GROUPS = {
       guest-*
       leaving
       lobby
+      lostHeart
+      heartVoyage
+      heartHome
+      heartWindows
+      heartPanel
+      heartAway
+      heartOnline
+      heartFriend
       online
       party
       partyfull
@@ -143,6 +153,13 @@ export const GROUPS = {
       'rigging',
       'ironclad',
       'voyage',
+      'sanctuary',
+      'shallows',
+      'cliff-faces',
+      'coast-chart',
+      'rock-pool',
+      'mooring',
+      'traveler',
       'volcano',
       'harbor',
       'haven',
@@ -175,13 +192,17 @@ export const GROUPS = {
       hoist-quest
       hoist-rail
       hoist-shared
+      mountain-today
       molds-board
       molds-checker
       molds-light-and-sound
       molds-pouring
       molds-solver
+      pip-keys
       pod
       quays
+      sanctuary
+      saves-mountain
       skyworks
       skyworks-sound
       stand
@@ -196,6 +217,17 @@ export const GROUPS = {
       eagle
       forge*
       harbor*
+      heartDoors
+      heartFar
+      heartFirst
+      heartPedestal
+      heartPhone
+      heartRefused
+      heartSail
+      heartSite
+      heartStall
+      heartStay
+      heartSwim
       ironclad
       phone-eagle
       skyworks*
@@ -340,15 +372,30 @@ export const GROUPS = {
       entrances
     `),
   },
+  'lost-heart': {
+    about:
+      'The Lost Heart: the adventure behind the copper doors. Its scenes are with those of Green Isle and `online`',
+    paths: ['^heart/', '^heart\\.html$'],
+    unit: words(`
+      heart/*
+    `),
+  },
 }
 
 const fits = (pattern, name) => (pattern.endsWith('*') ? name.startsWith(pattern.slice(0, -1)) : pattern === name)
-/** The test files of this folder, by name: `siege-match` is tests/siege-match.test.ts. */
-export const unitTests = () =>
-  readdirSync(new URL('.', import.meta.url))
-    .filter(f => f.endsWith('.test.ts'))
-    .map(f => f.slice(0, -'.test.ts'.length))
+const namesAt = (folder, end) =>
+  readdirSync(new URL(folder, import.meta.url))
+    .filter(f => f.endsWith(end))
+    .map(f => f.slice(0, -end.length))
     .sort()
+/** All the test files, by name: `siege-match` is tests/siege-match.test.ts, and `heart/brain` is heart/tests/brain.test.mjs. */
+export const unitTests = () => [
+  ...namesAt('.', '.test.ts'),
+  ...namesAt('../heart/tests/', '.test.mjs').map(n => `heart/${n}`),
+]
+/** Where the test file of such a name is. */
+export const fileOf = name =>
+  name.startsWith('heart/') ? `heart/tests/${name.slice('heart/'.length)}.test.mjs` : `tests/${name}.test.ts`
 /** The groups that list a name, if any do. */
 const listedIn = (kind, name) => Object.keys(GROUPS).filter(g => GROUPS[g][kind]?.some(p => fits(p, name)))
 /** The groups that a test file (`unit`) or a scene (`scenes`) belongs to. There should be one: the engine's, if nobody lists it. */
@@ -403,6 +450,8 @@ export function groupsFor(path, { scenes = [], world = worldOf } = {}) {
       /^islands\/([^/]+)\.json$/.exec(path)?.[1] ?? (path.startsWith('islands/destinations/') ? world(path) : '')
     return [...new Set(['engine', ...(id in GROUPS ? [id] : []), ...byPath(path)])]
   }
+  // Some of its files have a word of an island in their names, as `keeper` has.
+  if (GROUPS['lost-heart'].paths.some(p => new RegExp(p).test(path))) return ['lost-heart']
   if (!/^(src|relay|discord|accounts|places|blender|audio|public|tests|scripts)\//.test(path)) return []
   const test = /^tests\/(?:scenes\/)?([^/]+?)(?:\.test\.ts|\.mjs)$/.exec(path)?.[1]
   // A file beside the scenes may only help them, and then nobody lists its name because it is no scene's. It goes by its path.

@@ -1,0 +1,408 @@
+#bearing {
+  display: none;
+}
+.explore #panel {
+  background: #f4f8f6;
+  min-width: 0;
+  border: 0;
+  box-shadow: -8px 0 36px #10283219;
+  padding: 0;
+}
+.explore #panel .body {
+  padding: 0 22px 12px;
+  overflow-y: auto;
+}
+.benchTop {
+  padding: var(--high) 22px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.benchTop h2 {
+  margin: 1px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+.benchTop small {
+  font-size: 14px;
+  color: #36736f;
+  font-weight: 700;
+}
+.explore #panel button {
+  background: #e2ebe8;
+  color: var(--ink);
+}
+.explore #panel button[aria-pressed='true'] {
+  background: #126863;
+  color: white;
+  box-shadow: inset 0 0 0 1px #0c5955;
+}
+#soul {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#soul > span {
+  width: 23px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #e64b51;
+}
+#soul .mark {
+  fill: currentColor;
+}
+#soul button .mark {
+  fill: none;
+}
+#soul input {
+  flex: 1;
+  width: 0;
+  font-weight: 700;
+  font-size: 16px;
+  height: 42px;
+  padding: 6px 11px;
+  border: 1px solid #d3e0de;
+}
+#benchGoal {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 15px 0 12px;
+}
+#frameSizes {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 4px 0 12px;
+}
+#frameSizes button {
+  flex: 1;
+  padding: 6px 9px;
+}
+#trayHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#trayHead b {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+#usage {
+  font-size: 13px;
+  color: #396560;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#meter {
+  height: 5px;
+  overflow: hidden;
+  background: #d6e2e1;
+  border-radius: 6px;
+  margin: 8px 0 14px;
+}
+#meter i {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: #149b8f;
+  transition: width 0.16s;
+}
+.explore #parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  align-items: stretch;
+  margin: 0;
+}
+.explore #parts button {
+  position: relative;
+  min-height: 79px;
+  padding: 7px 3px;
+  border: 1px solid #d3dfde;
+  background: white;
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  border-radius: 14px;
+  text-align: center;
+}
+.piece {
+  display: block;
+  width: 37px;
+  height: 37px;
+}
+.explore #parts button span {
+  font-size: 13px;
+  line-height: 1.14;
+  padding: 2px 0;
+}
+.explore #parts button small {
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  font-size: 12px;
+  color: #577175;
+}
+.explore #parts button.new:before,
+#frameSizes button.new:after {
+  content: 'New';
+  font-size: 12px;
+  font-weight: 700;
+  color: #94500c;
+}
+.explore #parts button.new:before {
+  position: absolute;
+  top: 4px;
+  left: 7px;
+}
+#frameSizes button.new:after {
+  margin-left: 6px;
+}
+.explore #parts button.new[aria-pressed='true']:before,
+#frameSizes button.new[aria-pressed='true']:after {
+  color: #ffd27a;
+}
+.explore #parts button[aria-pressed='true'] {
+  background: #146965;
+  color: white;
+  box-shadow:
+    inset 0 0 0 2px #104a49,
+    0 3px 5px #26413927;
+  border-color: #0f554f;
+}
+.explore #parts button[aria-pressed='true'] small {
+  color: #abf5ea;
+}
+.explore #parts button.empty small {
+  color: #d86239;
+}
+#lengthRow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 8px;
+}
+#lengthRow input {
+  width: 100%;
+  accent-color: #158a7c;
+}
+#lengthRow label,
+#studs {
+  font-size: 13px;
+  font-weight: 700;
+}
+#studs {
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+}
+#numbers {
+  margin: 17px 0 4px;
+  color: #346861;
+  font-size: 14px;
+  font-weight: 700;
+}
+.explore #editHint {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.43;
+  color: #46666b;
+}
+.explore #editHint.needs {
+  color: #794223;
+}
+.explore #panel footer {
+  background: #f4f8f6;
+  padding: 11px 18px var(--safe);
+  border-top: 1px solid #d4dfdd;
+}
+.editActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.explore #panel button:has(> .mark:only-child):not(#fit):not(#save):not(#shelf):not(#new) {
+  width: 44px;
+  padding: 8px;
+}
+.explore #panel .editActions > #new,
+.explore #panel .editActions > #save {
+  padding-inline: 10px;
+  gap: 5px;
+}
+.explore #panel #new .mark,
+#bodies .shelfNew .mark {
+  width: 17px;
+  height: 17px;
+}
+.explore #panel #fit {
+  background: var(--yellow);
+  color: #412c13;
+  min-height: 48px;
+  border-bottom: 3px solid #d99b36;
+  flex: auto;
+  font-size: 15px;
+}
+.explore #panel #fit .mark {
+  fill: #eb4a47;
+  stroke: #eb4a47;
+}
+.explore #modal {
+  border-radius: 22px;
+  padding: 22px;
+  width: 435px;
+  max-width: 94vw;
+  background: #f3f9f7;
+}
+.explore #modal::backdrop {
+  background: #0d273a88;
+  backdrop-filter: blur(6px);
+}
+.explore #dialogTitle {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+#routeMap,
+#bodies {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+}
+#routeMap button,
+.archiveEntry {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  text-align: left;
+  white-space: normal;
+  padding: 12px;
+}
+#routeMap button b,
+#routeMap button small,
+#bodies button small {
+  display: block;
+}
+#routeMap button small,
+#bodies button small {
+  font-weight: 500;
+  font-size: 13px;
+  margin-top: 2px;
+}
+#routeMap button.here {
+  background: #d4f2e8;
+  color: #095b54;
+}
+#routeMap button.locked {
+  opacity: 0.72;
+}
+#routeMap em {
+  font-size: 12px;
+}
+.labReturn {
+  color: #156565;
+  pointer-events: auto;
+}
+#modal:has(#bodies) {
+  width: 535px;
+}
+.shelfStatus {
+  margin: 8px 0 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.shelfRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 68px 64px;
+  gap: 6px;
+  align-items: stretch;
+}
+#bodies button {
+  min-height: 46px;
+  min-width: 0;
+  margin: 0;
+  border-radius: 12px;
+}
+#bodies .shelfNew {
+  background: #d8f1e9;
+  color: #0c5e57;
+}
+#bodies .shelfRename,
+#bodies .shelfDelete {
+  display: flex;
+  flex-direction: column;
+  background: #e1efed;
+  color: #15525a;
+  font-size: 12px;
+  padding: 6px 0;
+  gap: 3px;
+  border-color: transparent;
+}
+#bodies .shelfDelete {
+  color: #9e3940;
+  background: #f7e9e7;
+}
+#bodies .deleteBody {
+  color: #fff;
+  background: #ae363f;
+  border-color: transparent;
+}
+.shelfRow .shelfEdit {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 12px;
+  border-radius: 14px;
+  background: #ddeee9;
+  gap: 8px;
+}
+.shelfEdit label,
+#bodies .shelfEdit input {
+  grid-column: 1 / -1;
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#bodies .shelfEdit input {
+  font-size: 16px;
+}
+#bodies .archiveEntry b,
+#bodies .archiveEntry small {
+  overflow-wrap: anywhere;
+}
+#bodies .archiveEntry {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px;
+  padding: 11px;
+  display: grid;
+}
+#bodies .archiveEntry small {
+  grid-column: 1;
+}
+.archiveEntry > div {
+  display: flex;
+  grid-row: 1/3;
+  grid-column: 2;
+}
+@media (max-width: 540px) {
+  .explore #modal:has(#bodies) {
+    padding: 14px;
+  }
+  #bodies .archiveEntry > div {
+    display: none;
+  }
+  #bodies .archiveEntry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shelfRow {
+    grid-template-columns: minmax(0, 1fr) 57px 54px;
+    gap: 4px;
+  }
+}
+.archiveEntry .piece {
+  width: 26px;
+  height: 26px;
+}

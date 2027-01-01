@@ -71,7 +71,6 @@ export function board(game: Football, id: number): Board {
       ...s.tiebreak,
       +game.newPlayers.has(id),
       +s.exchange,
-      +(s.lob && (visible(s.offense) || !!f)),
       s.moment ? HIGHLIGHTS.indexOf(s.moment.kind) : -1,
       s.moment?.star ?? -1,
       s.moment?.other ?? -1,
@@ -259,17 +258,17 @@ function validGame(v: number[], snap: number) {
     v[2] < snap ||
     !within(v[3], 0, 6000) ||
     v[6] < 0 ||
-    ![4, 5, 19, 20, 23, 27, 28, 29, 37].every(j => within(v[j], 0, 1)) ||
+    ![4, 5, 19, 20, 23, 27, 28, 36].every(j => within(v[j], 0, 1)) ||
     ![13, 14].every(j => Math.abs(v[j]) === 1) ||
     !within(v[15], 1, 4) ||
     !within(v[16], 0, 99) ||
     !within(v[17], v[16] + 1, 100) ||
     !within(v[18], 0, COUNT - 1) ||
     !within(v[21], -1, EVENTS.length - 1) ||
-    !within(v[34], -1, COUNT - 1) ||
-    (v[34] >= 0 && team(v[34]) === team(v[18])) ||
-    Math.abs(v[35]) !== 1 ||
-    Math.abs(v[36]) > INBOUNDS * 100
+    !within(v[33], -1, COUNT - 1) ||
+    (v[33] >= 0 && team(v[33]) === team(v[18])) ||
+    Math.abs(v[34]) !== 1 ||
+    Math.abs(v[35]) > INBOUNDS * 100
   )
     return false
   return true
@@ -278,7 +277,7 @@ function validGame(v: number[], snap: number) {
 export function accept(game: Football, id: number, b: Board) {
   if (
     !b ||
-    !ints(b.game, 38) ||
+    !ints(b.game, 37) ||
     !Array.isArray(b.seats) ||
     b.seats.length !== 4 ||
     !Array.isArray(b.shirts) ||
@@ -305,10 +304,10 @@ export function accept(game: Football, id: number, b: Board) {
   s.spot = v[16]
   s.line = v[17]
   s.carrier = v[18]
-  s.fend = v[34]
-  s.tuck = v[35]
-  s.hash = unpack(v[36])
-  s.out = !!v[37]
+  s.fend = v[33]
+  s.tuck = v[34]
+  s.hash = unpack(v[35])
+  s.out = !!v[36]
   if (s.kick) s.kick.side = s.hash
   s.passed = !!v[19]
   s.picked = !!v[20]
@@ -318,11 +317,10 @@ export function accept(game: Football, id: number, b: Board) {
   s.next = v[24]
   s.tiebreak = [v[25], v[26]]
   s.exchange = !!v[28]
-  s.lob = !!v[29]
-  if (v[30] !== -1) {
-    if (!HIGHLIGHTS[v[30]] || !within(v[31], 0, COUNT - 1) || !within(v[32], -1, COUNT - 1) || !within(v[33], 0, 2200))
+  if (v[29] !== -1) {
+    if (!HIGHLIGHTS[v[29]] || !within(v[30], 0, COUNT - 1) || !within(v[31], -1, COUNT - 1) || !within(v[32], 0, 2200))
       return false
-    s.moment = { kind: HIGHLIGHTS[v[30]], star: v[31], other: v[32], at: unpack(v[33]) }
+    s.moment = { kind: HIGHLIGHTS[v[29]], star: v[30], other: v[31], at: unpack(v[32]) }
   }
   const owners = new Set<number>()
   for (const [i, a] of b.seats.entries()) {
@@ -392,7 +390,6 @@ export function accept(game: Football, id: number, b: Board) {
       return false
     s.flight = {
       target,
-      high: tip ? false : s.lob,
       ...(target === qb(s) && !tip ? { away: true } : {}),
       ...(tip ? { tip: { by: b.pass[8], height: unpack(b.pass[9]) } } : {}),
       from: { x, y },

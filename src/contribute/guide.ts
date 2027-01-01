@@ -46,6 +46,7 @@ const external = (a: HTMLAnchorElement) => {
 for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-doc],a[data-repo]')) {
   a.href = __SOURCE__ + (a.dataset.doc ? '/blob/main/' + a.dataset.doc : a.dataset.repo)
 }
+document.querySelector<HTMLAnchorElement>('a[data-discord]')!.href = __DISCORD__
 for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]')) external(a)
 function chooseTools() {
   const linux = os.value === 'Linux'

@@ -26,10 +26,11 @@ function build() {
 export default defineConfig(({ command }) => ({
   base: './',
   plugins: [licenses(), places(), wardrobe(), keeping()],
-  // Where this version's source is, for the link that the license asks for.
+  // Where this version's source is, for the link that the license asks for, and where its players meet.
   define: {
     __BUILD__: JSON.stringify(command === 'serve' ? 'dev' : build()),
     __SOURCE__: JSON.stringify(about.repository.url.replace(/^git\+|\.git$/g, '')),
+    __DISCORD__: JSON.stringify(about.discord),
     __RECORDED__: JSON.stringify(recorded()),
   },
   // Polling, because macOS file events have silently stopped arriving and left old code being served.
@@ -44,6 +45,7 @@ export default defineConfig(({ command }) => ({
     assetsInlineLimit: name => (/\.woff2?$/.test(name) ? false : undefined),
     rolldownOptions: {
       input: {
+        heart: fileURLToPath(new URL('heart.html', import.meta.url)),
         game: fileURLToPath(new URL('index.html', import.meta.url)),
         connect: fileURLToPath(new URL('connect.html', import.meta.url)),
         contribute: fileURLToPath(new URL('contribute.html', import.meta.url)),

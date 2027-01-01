@@ -18,7 +18,6 @@ export function catchCue(s: Field, i: number) {
   if (!f || f.target !== i || f.away) return ''
   if (diveNow(s, i)) return 'Dive'
   if (!jumpNow(s, i)) return ''
-  if (f.high) return 'Jump'
   const t = Math.max(0, f.duration - f.age)
   for (const [n, d] of s.players.entries()) {
     if (team(n) === s.offense || d.move === 'down' || d.move === 'engaged' || d.move === 'spin' || d.move === 'pancake')

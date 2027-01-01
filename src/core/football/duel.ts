@@ -75,7 +75,6 @@ export function redirect(s: Field, i: number, b: Point & { h: number }) {
     target,
     age: 0,
     loft: 0.85 + b.h * 0.13,
-    high: false,
     tip: { by: i, height: b.h },
   }
   remember(s, 'Pass breakup', i, f.target)

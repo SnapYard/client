@@ -1,0 +1,258 @@
+@media (max-width: 890px) {
+  #brand,
+  kbd {
+    display: none;
+  }
+}
+@media (pointer: coarse), (max-width: 700px) {
+  :root {
+    --x: max(env(safe-area-inset-left), env(safe-area-inset-right), 8px);
+  }
+  .mobile {
+    display: flex;
+  }
+  #brand,
+  kbd,
+  #minor,
+  #jaw {
+    display: none;
+  }
+  #notes,
+  #perf {
+    top: calc(var(--top) + 48px);
+    padding: 6px 9px;
+    font-size: 12px;
+    line-height: 1.24;
+  }
+  #notes {
+    max-width: calc(100vw - 184px - 2 * var(--x));
+  }
+  #notes b {
+    font-size: 13px;
+  }
+  #perf {
+    min-width: 0;
+    max-width: 150px;
+    font-size: 11px;
+  }
+  #detail {
+    font-size: 11px;
+  }
+  button,
+  select {
+    padding: 6px 9px;
+    min-height: 42px;
+    font-size: 13px;
+  }
+  .row {
+    gap: 4px;
+  }
+  #tools {
+    bottom: var(--bottom);
+    max-width: calc(100% - 2 * var(--x) - 320px);
+  }
+  #toast {
+    bottom: calc(var(--bottom) + 117px);
+    font-size: 13px;
+  }
+  #switch {
+    padding-inline: 8px;
+  }
+  #panel button {
+    font-size: 14px;
+  }
+  #panel input,
+  #panel select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 640px) {
+  #tools {
+    bottom: calc(var(--bottom) + 159px);
+    max-width: calc(100vw - 2 * var(--x));
+  }
+  #notes {
+    max-width: calc(100vw - 2 * var(--x));
+    right: var(--x);
+  }
+  #perf {
+    bottom: calc(var(--bottom) + 128px);
+    top: auto;
+    white-space: normal;
+    width: auto;
+    text-align: center;
+    left: var(--x);
+    max-width: none;
+  }
+  #toast {
+    bottom: calc(var(--bottom) + 248px);
+  }
+  header button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  #help {
+    width: 31px;
+  }
+  #edit {
+    grid-template: 43% 57% / 1fr;
+  }
+  #panel {
+    border-left: none;
+    border-top: 1px solid #b8c6ca;
+  }
+  #panel .body {
+    padding: 4px 12px;
+  }
+  .body .row {
+    margin: 5px 0;
+  }
+  #bodySpec {
+    margin: 4px 0;
+  }
+  #preview span {
+    font-size: 11px;
+  }
+  #edit #preview {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  #preview strong {
+    font-size: 12px;
+  }
+}
+@media (max-width: 395px) {
+  header button {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  #help {
+    width: 28px;
+  }
+  header .row {
+    gap: 2px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --top: max(env(safe-area-inset-top), 4px);
+    --bottom: max(env(safe-area-inset-bottom), 6px);
+  }
+  #brand,
+  kbd,
+  #minor {
+    display: none;
+  }
+  #notes,
+  #perf {
+    font-size: 11px;
+    top: calc(var(--top) + 45px);
+    max-width: 50vw;
+  }
+  #detail {
+    display: none;
+  }
+  #tools button,
+  #tools select {
+    padding-inline: 8px;
+  }
+  #joystick {
+    width: 100px;
+    height: 100px;
+  }
+  #edit {
+    grid-template: 100% / 1fr 305px;
+  }
+  #edit #preview {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  #preview strong,
+  #preview span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  #brand {
+    display: none;
+  }
+  header {
+    gap: 2px;
+    left: 4px;
+    right: 4px;
+  }
+  header button {
+    padding: 4px 5px;
+    min-height: 40px;
+    font-size: 11px;
+  }
+  header nav,
+  header .tools {
+    gap: 2px;
+  }
+  #sound,
+  #invite {
+    font-size: 0;
+  }
+  body:not(.explore) #sound:after {
+    content: '♫';
+    font-size: 17px;
+  }
+  body:not(.explore) #sound[aria-pressed='false']:after {
+    content: 'Off';
+    font-size: 11px;
+  }
+  #sound {
+    min-width: 31px;
+  }
+  body:not(.explore) #invite:after {
+    content: 'Peers';
+    font-size: 11px;
+  }
+  #tools button,
+  #tools select {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #notes {
+    font-size: 11px;
+  }
+  #perf {
+    font-size: 10.5px;
+  }
+  #joystick {
+    width: 94px;
+    height: 94px;
+  }
+}
+@media (pointer: coarse) and (max-height: 490px) and (min-width: 550px) {
+  #tools {
+    max-width: calc(100vw - 2 * var(--x) - 243px);
+    bottom: var(--bottom);
+  }
+  #actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+  #actions button {
+    min-height: 46px;
+  }
+  #tools button,
+  #tools select {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #notes {
+    max-width: min(380px, 62vw);
+    right: auto;
+  }
+  #perf {
+    top: calc(var(--top) + 45px);
+    left: auto;
+    right: var(--x);
+    bottom: auto;
+    max-width: 151px;
+    white-space: pre-line;
+  }
+}

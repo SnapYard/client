@@ -16,6 +16,8 @@ function sighting() {
       builder: { snap: { action: 'place' } as { action: string } | null },
       eye: new Vector3(),
       stage: { camera },
+      // Nobody watches a companion.
+      view: { pet: { on: false } },
       sim: { character: {}, homeward: { here: false }, eagles: { nearest: () => ({ away: 60, eagle: game.eagle }) } },
       eagle: eagle as typeof eagle | null,
       pointOut: Game.prototype.pointOut,

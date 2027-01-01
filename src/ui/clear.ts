@@ -2,7 +2,7 @@
 
 /** What else may be on the page while somebody plays. */
 const FIXED =
-    '.sailing, .steps, .tools > *, .team, .rivals, .clock, .lift, .vitals, .hold, .purse, .dash, .coins, .boss, .mark, .tell, .tip, .skill, .pads .pad, .bar, .prompts, .downed, .plan .head, .plan .spot, .arc',
+    '.sailing, .steps, .tools > *, .team, .rivals, .clock, .lift, .vitals, .hold, .purse, .dash, .coins, .boss, .mark, .tell, .tip, .skill, .pads .pad, .bar, .prompts, .downed, .plan .head, .plan .spot, .arc, .pip-banner, .pip-home',
   /** Pixels between two things. */
   GAP = 8
 const seen = (e: Element) => {

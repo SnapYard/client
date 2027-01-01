@@ -55,6 +55,7 @@ function backToStart(events: UiEvents) {
       'span',
       {},
       'Back to the start',
+      el('kbd', { className: 'for-keys', textContent: 'U' }),
       el('kbd', { className: 'for-keys', textContent: 'Home' }),
       el('small', { textContent: 'Only you go. All that is built stays' }),
     ),

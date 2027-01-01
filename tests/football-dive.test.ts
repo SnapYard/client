@@ -22,7 +22,7 @@ function thrown(to: { x: number; y: number }, from: { x: number; y: number }, ti
   for (const [i, p] of s.players.entries()) Object.assign(p, { x: (i % 11) * 2 - 24, y: 4 + (i >= 11 ? 4 : 0) })
   const p = s.players[1],
     far = Math.hypot(to.x - from.x, to.y - from.y)
-  s.flight = { target: 1, from: { x: 0, y: 34 }, to, age: 0.8, duration: 1.2, loft: 1, high: false }
+  s.flight = { target: 1, from: { x: 0, y: 34 }, to, age: 0.8, duration: 1.2, loft: 1 }
   if (tipped) s.moment = { kind: 'Pass breakup', star: 12, other: 1, at: 2 }
   Object.assign(p, from, { vx: (6 * (to.x - from.x)) / far, vy: (6 * (to.y - from.y)) / far })
   return { s, snap, p }

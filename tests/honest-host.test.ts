@@ -52,6 +52,8 @@ const rows = (a: unknown, least: number) =>
   a === 0 || a === undefined || (Array.isArray(a) && a.every(r => numbers(r, least)))
 /** The same checks as in `src/net/guest/`, one for each kind of message, but that here a single thing refused is a fault. */
 const CHECKS: Checks = {
+  gate: m => Number.isSafeInteger(m.turn) && m.turn >= 0,
+  temple: m => Number.isSafeInteger(m.turn) && m.turn % 2 === 1 && !!m.data && typeof m.data === 'object',
   no: () => false, // nobody here has done anything to be turned away for
   welcome: m => Number.isInteger(m.id) && tidyPerson(m.name) === m.name,
   start: (m, sim, id) =>

@@ -1,6 +1,7 @@
 // The main menu: choosing an island, the windows that open from it, and how they fit every size of screen.
 import { ISLANDS } from '../../src/core/island.ts'
 import { KINDS, kindOf } from '../../src/ui/kinds.ts'
+import about from '../../package.json' with { type: 'json' }
 import { begin, wait } from './help.mjs'
 
 export const SCENES = {
@@ -98,6 +99,14 @@ export const SCENES = {
     await wait(500)
     await shot('1')
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    const invites = await page
+      .locator('.actions .discord, .legal a:text-is("Discord")')
+      .evaluateAll(all => all.map(a => [a.textContent, a.href, a.target, a.rel].join()))
+    log(
+      invites.length === 2 && invites.every(i => i === `Discord,${about.discord},_blank,noopener`) ? 'ok' : 'WRONG',
+      'Discord is beside Start and at the foot of the page, and opens in a tab of its own',
+      invites.join(' | '),
+    )
     // Phones and tablets, upright and on their side.
     for (const [width, height] of [
       [320, 568],
@@ -107,6 +116,7 @@ export const SCENES = {
       [390, 844],
       [844, 390],
       [768, 1024],
+      [1440, 810],
       [1000, 700],
       [1180, 820],
       [1366, 768],
@@ -126,6 +136,7 @@ export const SCENES = {
           '.adjust',
           '.go',
           '.control',
+          '.actions .discord',
           '.browse',
         ]) {
           const item = document.querySelector(q),
@@ -156,6 +167,25 @@ export const SCENES = {
         )
           issues.push('expected two columns')
         if (gap < 3) issues.push('only ' + gap + 'px below Start')
+        if (document.querySelector('.actions .discord').getBoundingClientRect().height < 44)
+          issues.push('the link to Discord is too low to tap')
+        // Neither beside Start nor at the foot of the page does anything lie on its neighbor or break over two lines.
+        for (const q of ['.island-copy p, .actions > *, .world-place > *, .rail-head, .social > *', '.legal div > *']) {
+          const all = [...document.querySelectorAll(q)].filter(e => e.getClientRects().length && e.offsetWidth)
+          for (const [i, e] of all.entries()) {
+            const a = e.getBoundingClientRect()
+            if (a.left < 0 || a.right > innerWidth) issues.push(e.textContent + ' is cut off')
+            const words = document.createRange()
+            words.selectNodeContents(e.lastChild)
+            if (e.matches('.control, .legal a') && words.getClientRects().length !== 1)
+              issues.push(e.textContent + ' is broken')
+            for (const o of all.slice(i + 1)) {
+              const b = o.getBoundingClientRect()
+              if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
+                issues.push(`${e.textContent} is on ${o.textContent}`)
+            }
+          }
+        }
         return issues
       })
       log(bad.length ? 'WRONG' : 'ok', `menu fits at ${width} by ${height}`, bad.join())

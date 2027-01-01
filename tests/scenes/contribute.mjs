@@ -1,5 +1,6 @@
 import { access, readFile } from 'node:fs/promises'
 import { unzipSync, strFromU8 } from 'three/examples/jsm/libs/fflate.module.js'
+import about from '../../package.json' with { type: 'json' }
 import { picture } from './help.mjs'
 
 /** What the foot of the page leads to, in the order it is read. */
@@ -13,6 +14,7 @@ const FOOT = [
   ['Change the engine', 'docs/changing-the-engine.md'],
   ['Project rules for AI', 'AGENTS.md'],
   ['Source code', ''],
+  ['Ask on Discord', about.discord],
 ]
 /** What is wrong with how the links at the foot of the page lie: cut off, broken over two lines or on top of each other. */
 const lies = page =>
@@ -62,7 +64,9 @@ export async function contribute({ page, log }) {
       .evaluateAll(all => all.map(a => [a.textContent, a.href, a.target, a.rel].join()))
   say(
     foot.join('\n') ===
-      FOOT.map(([name, doc]) => [name, source + (doc && '/blob/main/' + doc), '_blank', 'noopener'].join()).join('\n'),
+      FOOT.map(([name, to]) =>
+        [name, to.startsWith('https:') ? to : source + (to && '/blob/main/' + to), '_blank', 'noopener'].join(),
+      ).join('\n'),
     'the foot of the page leads to every guide ' + foot.length,
   )
   const lost = []

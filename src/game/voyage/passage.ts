@@ -29,6 +29,10 @@ export class Passage {
   get home() {
     return this.g.sim.terrain.piers.find(p => !p.land)
   }
+  /** Whether the shore that we come from is a destination's, so that the way is home. */
+  get homeward() {
+    return !!this.lastShore?.land
+  }
   /** The pier that somebody in the water or at a wheel is beside, within so many meters. */
   near(margin: number) {
     const g = this.g,
@@ -84,8 +88,8 @@ export class Passage {
     }
     return best
   }
-  /** Points the way over the sea, for a machine or an eagle's rider. */
-  guide(compass: Sailing, havens: Havens, land: Offshore | undefined, m: Machine | null) {
+  /** Points the way over the sea, for a machine or an eagle's rider. `mountain` points to the one at sea instead, where it may: see `point` in voyage.ts. */
+  guide(compass: Sailing, havens: Havens, land: Offshore | undefined, m: Machine | null, mountain = () => false) {
     const g = this.g,
       t = g.sim.terrain,
       c = g.sim.character,
@@ -93,6 +97,7 @@ export class Passage {
       back = this.home
     const boat = !!m?.marine.length
     if (!boat) {
+      if (mountain()) return
       if (Math.hypot(here.x, here.z) < 178) {
         this.destination = back && this.across(back)
         return
@@ -114,6 +119,7 @@ export class Passage {
     }
     const speed = Math.abs(m?.speed ?? 0)
     if (boat && havens.guide(compass, here, this.lastShore, this.destination, speed > 4)) return
+    if (boat && mountain()) return
     if (boat && speed > 4) this.destination = this.ahead(here, g.yaw, this.destination)
     this.destination ??= this.lastShore ? this.across(this.lastShore) : back
     // In the air it is the way they move that counts: they look about, and a machine may fly sideways.

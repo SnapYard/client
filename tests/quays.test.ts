@@ -132,6 +132,7 @@ test('F at a pier is a boat to sail at once, with whoever pressed it at its whee
   stand(home)
   assert.deepEqual(row(), ['F: Sail now', 'H: Build a boat', 'P: My builds'])
   assert.equal(voyage.use('U'), false, 'no plans were found')
+  assert.ok(!voyage.calls, 'so U is free for Home')
   post.slow = true
   assert.equal(voyage.use('F'), true)
   assert.deepEqual(log, ['launch'])
@@ -189,6 +190,23 @@ test('H is a raft on a jack, which F launches and boards, and a third boat has n
   ashore()
   voyage.use('H')
   assert.deepEqual(said.slice(-1), ['Move a boat to free up a berth'])
+})
+
+test('U belongs to the second found boat where she can be launched, and nowhere else', () => {
+  const { game, voyage, home, land, log, post, stand } = abroad(),
+    finds = (voyage as unknown as { finds: { taken: Set<string>; fleet: { key: string }[] } }).finds
+  for (const f of land.spec.finds ?? []) finds.taken.add(`${land.spec.id}/${f.id}`)
+  assert.ok(finds.fleet.some(b => b.key === 'U'))
+  assert.ok(!voyage.calls && !voyage.use('U'), 'nothing to do inland')
+  stand(home)
+  assert.ok(voyage.calls)
+  game.toolbox.held = {} as never
+  assert.ok(!voyage.calls && !voyage.use('U'), 'not with a piece in hand')
+  game.toolbox.held = null as never
+  post.slow = true
+  assert.equal(voyage.use('U'), true)
+  assert.deepEqual(log, ['launch'])
+  assert.ok(voyage.calls && voyage.use('U'), 'nor is it Home’s while she comes')
 })
 
 test('a swimmer climbs onto the pier, and whoever walked off is not put in the boat that comes', () => {

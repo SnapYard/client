@@ -1,7 +1,7 @@
 // The groups of tests by island, from the command line. tests/groups.mjs says what each line does.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { GROUPS, groupsFor, namesIn, troubles, unitTests } from './groups.mjs'
+import { fileOf, GROUPS, groupsFor, namesIn, troubles, unitTests } from './groups.mjs'
 import { SCENES } from './scenes.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url)),
@@ -58,7 +58,7 @@ if (what === 'list') {
     console.log(`  scenes: ${namesIn(g, 'scenes', scenes).join(' ')}`)
   }
 } else if (what === 'test' && rest.length && !unknown.length) {
-  const files = rest.flatMap(g => namesIn(g, 'unit', units)).map(n => `tests/${n}.test.ts`)
+  const files = rest.flatMap(g => namesIn(g, 'unit', units)).map(fileOf)
   console.log(`${rest.join(', ')}: ${files.length} test files${part && `, part ${part}`}`)
   // Asked for no file, Node would run every test there is.
   if (files.length)

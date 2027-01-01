@@ -180,8 +180,6 @@ export class Snap {
     const direction = away ? null : this.manual(w)
     this.improvised = !!direction
     s.flight = away ? { ...this.away.launch(struck), away } : spiral(s, w, this.paths[w], this.index[w], direction)
-    // After release this bit tells guests the height at the catch point.
-    s.lob = s.flight.high
     s.passed = true
     this.target = target
     this.depth = s.flight.to.y - s.spot

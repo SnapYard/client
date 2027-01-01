@@ -160,7 +160,6 @@ export const MOVES = [
 export type Move = (typeof MOVES)[number]
 export type Button = 'main' | 'burst' | 'skill' | 'yield'
 export interface Flight {
-  high: boolean
   target: number
   from: Point
   to: Point
@@ -263,7 +262,6 @@ export interface Field {
   wind: number
 
   moment: Moment | null
-  lob: boolean
   phase: Phase
   level: Level
   /** Never re-use input meant for an earlier play. */
@@ -404,7 +402,6 @@ export function empty(): Field {
     lane: 0,
     wind: 0,
     moment: null,
-    lob: false,
     level: 'medium',
     snap: 0,
     left: 0,
@@ -454,11 +451,11 @@ export function jumpNow(s: Field, i: number) {
   const time = f.duration - f.age
   if (time < 0.065) return false
   if (i === f.target) return !f.tip && !f.away && time <= jumpWindow && distance(p, f.to) < time * 12.1 + 2.2
-  return time <= (f.high ? 0.4 : 0.36) && distance(p, f.to) < 4.1
+  return time <= 0.36 && distance(p, f.to) < 4.1
 }
 export function diveNow(s: Field, i: number) {
   const f = s.flight
-  if (f?.target !== i || f.high || f.away) return false
+  if (f?.target !== i || f.away) return false
   const p = s.players[i],
     time = f.duration - f.age
   if (time > (f.tip ? 0.36 : diveWindow) || time < 0.065 || !available(p)) return false
@@ -474,7 +471,7 @@ export function diveNow(s: Field, i: number) {
 }
 export function ball(f: Flight) {
   const t = clamp(f.age / f.duration, 0, 1)
-  const end = f.tip ? 0 : f.away ? 0.2 : f.high ? 2.66 : 1.27
+  const end = f.tip ? 0 : f.away ? 0.2 : 1.27
   const start = f.tip?.height ?? 1.61
   return {
     x: f.from.x + (f.to.x - f.from.x) * t,
@@ -527,8 +524,7 @@ export function skillFor(s: Field, i: number) {
   if (loose(s) || (s.hold && (s.carrier === i || p.move === 'wrap'))) return ''
   if (p.move === 'engaged') return foe ? 'Swim' : 'Seal'
   if (s.flight) return foe ? 'Swat' : s.flight.target === i && !s.flight.away ? 'Dive' : ''
-  if (s.carrier === i)
-    return throwing(s, i) ? (s.exchange ? '' : 'Lob') : i === back(s) || i === qb(s) + 3 ? 'Truck' : 'Stiff arm'
+  if (s.carrier === i) return throwing(s, i) ? '' : i === back(s) || i === qb(s) + 3 ? 'Truck' : 'Stiff arm'
   if (foe) {
     if (s.passed) return 'Hard tackle'
     if (n <= 3) return 'Swim'

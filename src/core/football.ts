@@ -254,7 +254,6 @@ export class Football {
       s.wind = direction * Math.round(9 * Math.sin(0.149 * s.snap + 0.52) + 4 * Math.sin(0.547 * s.snap))
     }
     s.result = s.flight = s.moment = null
-    s.lob = false
     s.gain = 0
     s.fumble = s.hold = s.catch = s.mark = s.aside = null
     s.tipper = -1

@@ -1,5 +1,9 @@
-/* The directions around the finger that holds Throw. The numbers look like those over the receivers. */
+/* The directions to slide the finger that holds Throw, beside it. The numbers look like those over the receivers. */
 .bay-fan {
+  --left: env(safe-area-inset-left, 0px);
+  --top: env(safe-area-inset-top, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
   position: absolute;
   z-index: 3;
   width: 0;
@@ -10,7 +14,7 @@
   position: absolute;
   inset: calc(var(--u) * -106);
   border-radius: 50%;
-  background: radial-gradient(closest-side, #04182fe0 97.6%, #d3f5ffb0 98.2% 99.4%, transparent);
+  background: radial-gradient(closest-side, #04182fc4 97.6%, #d3f5ffb0 98.2% 99.4%, transparent);
   mask: conic-gradient(
     from calc(var(--from) + 0.5deg),
     transparent,
@@ -21,7 +25,7 @@
 .bay-fan i.picked {
   background: radial-gradient(closest-side, #0b6b66f0 20%, #22c9aaf0 97.6%, #d8fff5 98.2% 99.4%, transparent);
 }
-/* Where the finger came down. */
+/* It goes the way the finger goes. */
 .bay-fan::after {
   content: '';
   position: absolute;
@@ -29,6 +33,7 @@
   border-radius: 50%;
   background: linear-gradient(#ffeb76, #ffc223);
   box-shadow: 0 0 0 calc(var(--u) * 4) #04182f;
+  transform: translate(var(--x), var(--y));
 }
 .bay-fan b {
   --rim: #fff;
@@ -105,8 +110,30 @@
 .gridiron:has(.bay-fan:not([hidden])) .bay-coach:not(.bay-pressure) {
   visibility: hidden;
 }
-@media (max-width: 570px) {
+@media (max-width: 570px) and (max-aspect-ratio: 1/1) {
   .gridiron:has(.bay-fan:not([hidden])) .bay-pad .bay-coach {
-    bottom: calc(100% + 58px);
+    bottom: calc(100% + 134px);
+  }
+}
+/* Above the fan stands the passer here, so the warning goes beside it, and the fan reaches over the button for throwing away. */
+@media (max-width: 350px) {
+  .gridiron:has(.bay-fan:not([hidden])) .bay-pad .bay-coach.bay-pressure {
+    left: 0;
+    bottom: calc(100% + 74px);
+    width: 88px;
+    padding: 0.3em;
+    transform: none;
+    font-size: 14px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  .gridiron:has(.bay-fan:not([hidden])) .bay-switch {
+    visibility: hidden;
+  }
+}
+@media (max-width: 570px) and (min-aspect-ratio: 1/1) {
+  .gridiron:has(.bay-fan:not([hidden])) .bay-pad .bay-coach.bay-pressure {
+    left: 38%;
+    bottom: calc(100% - 16px);
   }
 }

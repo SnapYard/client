@@ -106,7 +106,7 @@ export class FootballHud {
     this.root.append(this.watch)
     this.root.append(this.page, this.keys, this.panel, this.clock, this.restoring)
     this.targets = new Targets(this.root, key)
-    this.fan = new Fan(this.root, this.main, this.targets, key)
+    this.fan = new Fan(this.root, this.main, this.pad, this.targets, key)
     this.root.onmousedown = e => {
       if ((e.target as Element).closest('button')) e.preventDefault()
     }
@@ -349,7 +349,6 @@ export class FootballHud {
       sub.textContent = skill
       this.special.ariaLabel = this.special.title = skill
     }
-    this.special.setAttribute('aria-pressed', String(skill === 'Lob' && s.lob))
     const wrap = main === 'Push' || main === 'Finish'
     const held = s.hold
     const drive =
@@ -385,7 +384,7 @@ export class FootballHud {
     const leap = !!drive || (main === 'Jump' ? cue === 'Jump' : jumpNow(s, n))
     const dive = cue === 'Dive'
     const f = s.flight
-    const routine = main === 'Jump' && f && !f.high && !f.tip && !cue && distance(f.from, f.to) <= shortPass
+    const routine = main === 'Jump' && f && !f.tip && !cue && distance(f.from, f.to) <= shortPass
     this.panel.classList.toggle('bay-automatic', !!routine || !!free)
     this.panel.classList.toggle('bay-catching', main === 'Jump')
     this.prompt.classList.toggle('bay-leap', leap || dive)
@@ -410,9 +409,7 @@ export class FootballHud {
           : rush
             ? 'Pressure! Throw now'
             : main === 'Throw'
-              ? s.lob
-                ? 'Lob on · Choose a target'
-                : words('Pass to a number · 1–5', 'Slide 1–5 · Tap throws away')
+              ? words('Pass to a number · 1–5', 'Slide 1–5 · Tap throws away')
               : main === 'Keep'
                 ? 'Auto handoff · Keep to run'
                 : main === 'Juke'
@@ -487,8 +484,8 @@ function flightTip(s: Field, n: number, main: string, leap: boolean, dive: boole
   if (p.move === 'jump' || p.move === 'swat') return 'In the air'
   if (dive) return 'Dive now!'
   if (main === 'Jump') {
-    if (leap) return f.high ? 'Jump now!' : 'Jump helps in traffic'
-    return f.high ? 'Jump on green' : 'Catch is automatic'
+    if (leap) return 'Jump helps in traffic'
+    return 'Catch is automatic'
   }
   if (main === 'Intercept') return leap ? 'Pick or swat!' : 'Break on the ball'
   return mayBlock(s, n) ? 'Lead the block' : 'Block once the ball is caught'

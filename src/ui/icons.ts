@@ -10,6 +10,7 @@ const paths = {
   timer: '<circle cx="12" cy="13.5" r="8.4"/><path d="M12 6V2m-3 0h6m3 5 2-2m-8 5v4l3 1"/>',
   trophy: '<path d="M6 4h12v5a6 6 0 0 1-12 0zM6 6H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 2v5m-5 1h10"/>',
   home: '<path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/>',
+  chat: '<path d="M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17h-7l-5 4.5V17H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4Z"/><path d="M8 10.5h.05M12 10.5h.05M16 10.5h.05" stroke-width="2.8"/>',
   link: '<path d="m10 14 4-4m-6.5 1L5 13.5a4 4 0 0 0 5.5 5.5l3-3M10.5 8l3-3A4 4 0 0 1 19 10.5L16.5 13"/>',
   emoteFX: '<circle cx="12" cy="12" r="9.5"/><path d="M8.7 9v1m6.6-1v1M7.9 14a4.8 4.8 0 0 0 8.2 0"/>',
   sound: '<path d="M3 9h4l5-4v14l-5-4H3zm13-1q4 4 0 8m3-11q6 7 0 14"/>',

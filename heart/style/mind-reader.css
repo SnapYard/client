@@ -1,0 +1,230 @@
+#mindReader {
+  font: inherit;
+  background: #0f2d3b;
+  color: white;
+  border-radius: 24px;
+  width: min(585px, 96vw);
+  padding: 22px;
+  max-height: 94dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  border: 1px solid #95fce753;
+}
+#mindReader::backdrop {
+  background: #071d2aa1;
+  backdrop-filter: blur(4px);
+}
+.mindHeading,
+.mindFooter,
+#tracingSteps {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mindHeading {
+  justify-content: space-between;
+}
+.mindHeading h2 {
+  margin: 0;
+  font-size: 24px;
+}
+#mindReader button {
+  color: #e9fffc;
+  background: #1c4858;
+  padding: 7px 11px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+#mindReader #backToWorld {
+  width: 44px;
+}
+#mindReader #replaceLesson {
+  background: var(--yellow);
+  color: #362a12;
+}
+#mindScene {
+  font-weight: 750;
+  font-size: 17px;
+  margin: 9px 0 16px;
+  color: var(--yellow);
+}
+#observed,
+#temperTrace {
+  padding: 12px;
+  background: #092534;
+  border-radius: 15px;
+}
+#mindDetail {
+  font-size: 15px;
+  color: #cff0ed;
+  margin: 15px 2px;
+  min-height: 40px;
+}
+.forkFeeling {
+  border-top: 1px solid #a6e4d42e;
+  margin-top: 8px;
+  padding-top: 9px;
+  text-align: center;
+  font-size: 14px;
+}
+.forkFeeling > div {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  gap: 9px;
+  align-items: center;
+  margin: 3px 0;
+  color: #cff0ed;
+  font-weight: 650;
+}
+.forkFeeling i {
+  display: grid;
+  position: relative;
+  height: 24px;
+  align-items: center;
+  background: linear-gradient(#64858f, #64858f) center / 100% 3px no-repeat;
+}
+.forkFeeling i::before {
+  content: '';
+  height: 14px;
+  width: 2px;
+  background: #c3e4eb;
+  justify-self: center;
+}
+.forkFeeling i .mark {
+  position: absolute;
+  left: var(--lean);
+  transform: translateX(-50%);
+  fill: #72f6d3;
+  color: #092534;
+}
+@media (orientation: landscape) and (max-height: 425px) and (min-width: 530px) {
+  #mindReader:has(.forkFeeling) {
+    width: min(692px, 96vw);
+    max-width: 96vw;
+    padding: 10px 14px;
+  }
+  #mindReader:has(.forkFeeling) #mindScene {
+    margin: 0 0 7px;
+  }
+  #observed:has(.forkFeeling) {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    align-items: center;
+    padding: 9px;
+    gap: 10px;
+  }
+  .forkFeeling {
+    margin: 0;
+    padding: 5px 0 5px 10px;
+    border-top: 0;
+    border-left: 1px solid #a6e4d42e;
+  }
+  .forkFeeling > div {
+    grid-template-columns: auto 1fr auto;
+    gap: 5px;
+    font-size: 13px;
+  }
+  #mindReader:has(.forkFeeling) #mindDetail {
+    min-height: 0;
+    margin: 9px 2px;
+  }
+}
+#exampleHistory:not(:empty) {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+  border-top: 1px solid #d4f5ff29;
+  padding-top: 15px;
+  color: #bcdee6;
+  font-size: 14px;
+}
+.mindFooter {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#temperTrace .wires {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  margin: 11px 0;
+}
+#tracingSteps button {
+  flex: 1;
+}
+#tracingSteps #quickTrace {
+  flex: 0 0 42px;
+  gap: 0;
+}
+#tracingSteps #quickTrace .mark {
+  width: 15px;
+}
+#tracingSteps #quickTrace .mark + .mark {
+  margin-left: -6px;
+}
+#mindReader #tracingSteps [aria-pressed='true'] {
+  background: var(--foam);
+  color: var(--ink);
+}
+#connection {
+  margin: 0;
+  color: #ffd778;
+  font-size: 15px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mindMap .pathLights {
+    opacity: 0.8;
+  }
+  .mindMap .pathLights path {
+    stroke-dashoffset: 10;
+    animation: pass 1.6s ease-in-out 2;
+  }
+  .mindMap .pathLights .out {
+    animation-delay: 0.45s;
+  }
+  .mindMap.learned .pathLights path {
+    animation: back 1.55s ease-in-out both;
+  }
+  .mindMap.learned .pathLights .in {
+    animation-delay: 0.38s;
+  }
+  #example:not([hidden]) #questionBubble,
+  #network:not([hidden]) {
+    animation: ask 0.22s ease-out;
+  }
+  #examples button {
+    animation: optionIn 0.24s ease-out;
+  }
+}
+@keyframes optionIn {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}
+@keyframes ask {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@keyframes pass {
+  0% {
+    stroke-dashoffset: 10;
+  }
+  54%,
+  100% {
+    stroke-dashoffset: -95;
+  }
+}
+@keyframes back {
+  0% {
+    stroke-dashoffset: -95;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 10;
+  }
+}

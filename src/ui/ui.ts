@@ -294,6 +294,9 @@ export class Ui {
     document.body.classList.add('finding', 'saving')
     this.saver.open(build, this.kits, was)
   }
+  heartTool(button: HTMLButtonElement) {
+    this.finder.heartTool(button)
+  }
   get finding() {
     return this.finder.finding
   }
@@ -435,6 +438,10 @@ export class Ui {
   /** Takes a message away if it is still the one that is up. */
   unsay(text: string) {
     if (this.toasting && this.note.textContent === text) this.hush()
+  }
+  /** Whether nothing on the page is to be pressed. */
+  still(on: boolean) {
+    this.root.inert = on
   }
   /** Whether a message is up. What only points something out waits for it, so as not to take its place. */
   get toasting() {

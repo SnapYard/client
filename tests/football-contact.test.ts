@@ -184,7 +184,7 @@ test('the inside guard helps at the hip and can drive the defender to the turf',
 test('a defender can tip a ball to a different receiver but never create a second chain of tips', () => {
   const s = field()
   s.carrier = 0
-  s.flight = { target: 1, from: at(0, 18), to: at(0, 41), age: 0.9, duration: 1, loft: 2, high: false }
+  s.flight = { target: 1, from: at(0, 18), to: at(0, 41), age: 0.9, duration: 1, loft: 2 }
   const b = ball(s.flight)
   Object.assign(s.players[19], { ...at(-0.3, b.y), move: 'swat' })
   Object.assign(s.players[3], at(2.33, b.y + 1.45))
@@ -206,7 +206,7 @@ test('body position changes pursuit and the second foot has to fit on both sidel
   const s = field(),
     w = s.players[1],
     d = s.players[19]
-  s.flight = { target: 1, from: at(0, 18), to: at(0, 41), age: 0.4, duration: 1, loft: 2, high: false }
+  s.flight = { target: 1, from: at(0, 18), to: at(0, 41), age: 0.4, duration: 1, loft: 2 }
   Object.assign(w, { x: 0, y: 36, vx: 2 })
   Object.assign(d, { x: width(s, 1, 19), y: 36, vx: -4 })
   s.players[15].x = -7

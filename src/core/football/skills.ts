@@ -45,10 +45,6 @@ export function technique(s: Field, i: number) {
   const p = s.players[i],
     kind = skillFor(s, i)
   if (!kind) return
-  if (kind === 'Lob') {
-    s.lob = !s.lob
-    return
-  }
   const toward = (x: number, y: number, speed: number) => {
     const vx = x - p.x,
       vy = y - p.y,

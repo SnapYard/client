@@ -188,7 +188,7 @@ export class Pair {
           s = g.field
         g.random = Math.random
         Object.assign(s, { flight: null, moment: null, fumble: null, hold: null, catch: null, mark: null, aside: null })
-        Object.assign(s, { result: null, tipper: -1, fend: -1, ended: false, passed: false, picked: false, lob: false })
+        Object.assign(s, { result: null, tipper: -1, fend: -1, ended: false, passed: false, picked: false })
         Object.assign(s, { gain: 0, unit: 'regular', calls: [0, 0], lane: 0, down: 1, wind: 0, hash: 0, ...field })
         s.line = field.line ?? Math.min(100, s.spot + 10)
         s.carrier = 11 * s.offense

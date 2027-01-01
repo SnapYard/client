@@ -46,7 +46,7 @@ function live(over: Partial<Field> = {}, roll = 0.5) {
 function pick(yard: number, vy: number, over: Partial<Field> = {}) {
   const play = live({ passed: true, ...over }),
     { s, run } = play
-  s.flight = { target: 1, from: at(0, 60), to: at(4, yard), duration: 1, age: 0.97, loft: 1, high: false }
+  s.flight = { target: 1, from: at(0, 60), to: at(4, yard), duration: 1, age: 0.97, loft: 1 }
   const d = s.players[18]
   Object.assign(d, { x: 4, y: yard, vy })
   animation(d, 'jump', 0.26)
@@ -175,7 +175,7 @@ test('7-2-1: the computer runs a pass out of its end zone only with room in fron
   ] as const) {
     const { s, run } = live({ passed: true })
     s.seats[2].owner = -1
-    s.flight = { target: 1, from: at(0, 60), to: at(4, yard), duration: 1, age: 0.97, loft: 1, high: false }
+    s.flight = { target: 1, from: at(0, 60), to: at(4, yard), duration: 1, age: 0.97, loft: 1 }
     Object.assign(s.players[18], { x: 4, y: yard })
     animation(s.players[18], 'jump', 0.26)
     if (near) Object.assign(s.players[2], { x: 8, y: yard - 2 })
@@ -341,7 +341,7 @@ function escort(y: number, to = at(2, 45), over: Partial<Field> = {}) {
     { s, snap } = play
   s.seats[1].owner = 2
   s.seats[1].attack = 3
-  s.flight = { target: 1, from: at(0, 18), to, duration: 1.2, age: 0.3, loft: 1, high: false }
+  s.flight = { target: 1, from: at(0, 18), to, duration: 1.2, age: 0.3, loft: 1 }
   Object.assign(s.players[1], to)
   Object.assign(s.players[3], { x: 3, y })
   Object.assign(s.players[18], { x: 3, y: y + 1.5 })
@@ -454,18 +454,17 @@ test('7-2-1: a runner driven back into his own end zone is down where his advanc
 
 test('8-7-1: no throw goes backward, so one that falls is always an incomplete pass', () => {
   for (const back of [0.5, -0.3, -1.5, -4])
-    for (const lob of [false, true])
-      for (const x of [-9, 6]) {
-        const { s, snap } = live({ lob })
-        Object.assign(s.players[0], { x: 0, y: 18 })
-        Object.assign(s.players[5], { x, y: 18 + back })
-        s.left -= dt
-        snap.step(dt)
-        const from = s.players[0].y
-        snap.pass(0, 5)
-        assert.ok(s.flight)
-        assert.ok(s.flight.to.y > from, `${s.flight.to.y - from} from ${back}`)
-      }
+    for (const x of [-9, 6]) {
+      const { s, snap } = live()
+      Object.assign(s.players[0], { x: 0, y: 18 })
+      Object.assign(s.players[5], { x, y: 18 + back })
+      s.left -= dt
+      snap.step(dt)
+      const from = s.players[0].y
+      snap.pass(0, 5)
+      assert.ok(s.flight)
+      assert.ok(s.flight.to.y > from, `${s.flight.to.y - from} from ${back}`)
+    }
 })
 
 /** Plays the whistle through the scorer's table: the offense's and the defense's sheet. */
@@ -555,9 +554,7 @@ test('8-3-1: a lineman told to climb or pull stays within a yard of the line unt
         for (let i = 6; i < 11; i++) {
           s.passed = passed
           s.flight =
-            passed && call === 8
-              ? { target: 1, from: at(0, 18), to: at(4, 50), duration: 1, age: 0.1, loft: 1, high: false }
-              : null
+            passed && call === 8 ? { target: 1, from: at(0, 18), to: at(4, 50), duration: 1, age: 0.1, loft: 1 } : null
           s.seats[1].attack = i
           Object.assign(s.players[i], { x: change === 5 ? -2.4 : 2.4, y: 24 })
           const free = call !== 8 || passed

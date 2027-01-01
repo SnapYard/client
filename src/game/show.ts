@@ -13,6 +13,7 @@ import type { Game } from './game.ts'
 import { Knocks } from './knocks.ts'
 import { ISLAND, keysWindow, map, sound, tags, ui, visit, wardrobe } from './page.ts'
 import { realms } from './realm.ts'
+import { playYard } from './realm.ts'
 import { notSaved, openHere, overtaken } from './store.ts'
 import { ahead } from '../render/ahead.ts'
 
@@ -42,6 +43,7 @@ type Needs = Readonly<
     | 'pointOut'
     | 'save'
     | 'sight'
+    | 'sanctuary'
     | 'sim'
     | 'sling'
     | 'stage'
@@ -213,6 +215,7 @@ export class Show {
       told = this.dark > 3
     // One that stays away is drawn on another surface meanwhile.
     if (stage.interrupted) stage.recover()
+    if (!stage.interrupted && this.game.sanctuary?.traveler.drawBench()) return
     stage.render(dt)
     this.dark = stage.interrupted ? this.dark + dt : 0
     if (this.dark > 3 && !ui.toasting) ui.toast('The picture has stopped. Reload the game to bring it back', 6)
@@ -335,7 +338,7 @@ export class Show {
     if (c.perch) this.warned = true
     if (close > 0.45 && !up && !this.warned && !sim.worms.lookout?.called && !this.game.voyage.atLookout)
       this.warned = this.game.pointOut('Something huge is moving under the sand')
-    if (!this.spotted && this.game.playing && !m) {
+    if (!playYard && !this.spotted && this.game.playing && !m && !this.game.view.pet.on && !c.saddle) {
       const { away, eagle } = sim.eagles.nearest(this.game.eye)
       if (c.roost) this.spotted = true
       else if (eagle && away < 110) {

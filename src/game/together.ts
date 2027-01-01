@@ -46,6 +46,7 @@ type Needs = Readonly<
     | 'people'
     | 'pitch'
     | 'playing'
+    | 'sanctuary'
     | 'save'
     | 'sim'
     | 'start'
@@ -226,30 +227,32 @@ export class Together {
   private announce() {
     if (!this.public_ || !this.door) return
     const { battle: b, match: m, football: f } = this.game.sim,
-      busy = f
-        ? f.field.phase === 'lobby'
-          ? 'Picking teams'
-          : f.field.phase === 'over'
-            ? 'Between games'
-            : 'Playing'
-        : b
-          ? b.phase === 'lobby'
-            ? 'About to start'
-            : b.phase === 'wave' || b.phase === 'rest'
-              ? b.contest
-                ? 'Playing'
-                : `Wave ${Math.max(1, b.round)} of ${b.spec.waves}`
-              : b.phase === 'play'
-                ? 'Playing'
-                : 'Between games'
-          : m
-            ? {
-                lobby: 'About to start',
-                build: `Building, round ${m.round}`,
-                play: `Round ${m.round}`,
-                over: 'Between rounds',
-              }[m.phase]
-            : 'Building',
+      busy = this.game.sanctuary?.temple.inside
+        ? 'The Lost Heart'
+        : f
+          ? f.field.phase === 'lobby'
+            ? 'Picking teams'
+            : f.field.phase === 'over'
+              ? 'Between games'
+              : 'Playing'
+          : b
+            ? b.phase === 'lobby'
+              ? 'About to start'
+              : b.phase === 'wave' || b.phase === 'rest'
+                ? b.contest
+                  ? 'Playing'
+                  : `Wave ${Math.max(1, b.round)} of ${b.spec.waves}`
+                : b.phase === 'play'
+                  ? 'Playing'
+                  : 'Between games'
+            : m
+              ? {
+                  lobby: 'About to start',
+                  build: `Building, round ${m.round}`,
+                  play: `Round ${m.round}`,
+                  over: 'Between rounds',
+                }[m.phase]
+              : 'Building',
       text = JSON.stringify({ i: ISLAND.id, n: ISLAND.name.slice(0, 24), h: page.name, s: busy, v: VERSION })
     if (text === this.said) return
     this.said = text
@@ -291,6 +294,7 @@ export class Together {
     this.link = band?.link ?? `${location.origin}${location.pathname}?join=${code}`
     ui.shared = true
     this.host = new Host(this.game.sim, door, {
+      temple: this.game.sanctuary?.temple,
       me: () => ({
         name: page.name || 'Player 1',
         look: wardrobe.look,
@@ -364,6 +368,7 @@ export class Together {
   visit(w: Welcome) {
     w.wire.trouble = cut => this.cutOff(cut)
     this.guest = new Guest(w, this.game.sim, {
+      temple: this.game.sanctuary?.temple,
       me: () => ({ stance: this.posture(), seat: this.game.driver.machine?.seat ?? null }),
       joined: (p, first) => this.arrived(p, first),
       left: p => this.gone(p),
@@ -385,6 +390,7 @@ export class Together {
   }
   /** The page has something to say in place of the game. */
   stop() {
+    this.game.sanctuary?.closeVisit()
     this.over = true
     this.game.pause()
   }
@@ -420,13 +426,30 @@ export class Together {
       hero.attack = hero.alt = hero.help = false
     }
     if (this.game.driver.machine) this.game.driver.machine.controls = { ...IDLE }
+    this.game.sanctuary?.temple.unseen(dt)
     this.advance(dt)
     if ((this.game.saveIn -= dt) < 0) {
       this.game.saveIn = 12
       this.game.save()
     }
   }
+  /** The sea is paused while a separate physics world is running. Keep the same wire and lobby alive. */
+  ashore(dt: number) {
+    this.host?.tick(dt)
+    if (this.going && (this.noteIn -= dt) < 0) {
+      this.noteIn = 60
+      goesOn(this.going)
+    }
+    if (this.public_) this.announce()
+  }
+  /** Used by Invite after the gate. A guest never opens a second game. */
+  async templeInvite() {
+    if (FRAMED || this.guest) return ''
+    if (!this.host) await this.openIsland()
+    return this.link
+  }
   advance(dt: number) {
+    if (this.game.sanctuary?.temple.inside) return this.ashore(dt)
     this.game.idle = false
     this.host?.steer()
     this.game.sim.advance(Math.min(dt, 0.1))

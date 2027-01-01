@@ -45,9 +45,8 @@ A well-timed jump buys height and a dive trades height for horizontal reach.
 Defenders in position to play the ball or the receiver's hands make a contested catch harder.
 A clean open catch in reach needs no button or dice roll.
 On a quick route the quarterback shortens the lead if teammates are in the way.
-An open lob of up to 16 yards still arcs over the line and comes down to hand height.
-Longer or covered lobs stay high.
-The host shares that catch height with guests.
+Every pass comes down to hand height.
+A route that goes deep gets a higher arc by itself.
 An early Jump or Dive during the green cue schedules takeoff on the last stride.
 A deflection cancels that move.
 A trailing defender has to be close enough to reach the receiver before the tuck.
@@ -203,10 +202,17 @@ A player who joins during a down can take a bot's place immediately.
 An empty place goes back to a bot when its player leaves.
 `src/game/football.ts` handles controls and presentation.
 It uses `src/ui/football.ts` for teams, diagrams and touch buttons and `src/render/football.ts` for the stadium, crowd, kit and cameras.
-With fingers, holding Throw opens five directions around the finger, three forward and two back, and an arrow at each receiver's number shows the same one.
+With fingers, holding Throw opens five directions in a wheel, three forward and two back, and an arrow at each receiver's number shows the same one.
+They are numbered in order round the wheel: 1, 2 and 3 in front from left to right, then 4 behind on the right and 5 behind on the left.
+The button stands in from the corner, with at least 40 pixels from its rim to every edge, so that the thumb can slide every way.
+Burst is outside it, in the corner, and the skill of the moment is inside it, in the same places in every phase (`src/ui/style/football-thumb.css`).
+On a phone only 320 pixels wide the button keeps 24 pixels from the side, because the wheel needs the width.
+The wheel opens beside the finger, toward the middle of the screen, so that the thumb covers no number and none is squeezed into the corner.
+Which way a number lies from the middle of the wheel is the way to slide, from wherever the finger came down, and the knob in the middle goes along with the finger.
 Letting go on a number throws to that receiver, and a tap, or a slide that comes back to the middle, throws the ball away.
 The Space key still throws to the first read.
-`src/ui/football/fan.ts` has the directions as a list, and the `footballFan` scene tries them on six sizes of screen.
+`src/ui/football/fan.ts` has the directions as a list, and `middle` there says where the wheel goes.
+The `footballFan` scene tries them on thirteen sizes of screen, with and without a notch.
 The stadium loads on football islands only.
 Rebuild the model from `blender/stadium.py` and `blender/gridiron.py` with `node blender/build.mjs stadium`.
 

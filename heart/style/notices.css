@@ -1,0 +1,125 @@
+/* Only four pieces are available on the first visit. */
+@media (min-width: 900px) and (min-height: 625px) {
+  .explore #parts:has(> :nth-child(4):last-child) {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .explore #parts:has(> :nth-child(4):last-child) .piece {
+    width: clamp(38px, 6vh, 60px);
+    height: clamp(38px, 6vh, 60px);
+  }
+  .explore #parts:has(> :nth-child(4):last-child) button span {
+    font-size: 15px;
+  }
+}
+@media (hover: hover) {
+  .explore #parts button:hover:not([aria-pressed='true']) {
+    border-color: #168478;
+    background: #effdfa;
+    box-shadow: 0 2px 4px #19363014;
+  }
+}
+
+#loading.exitCard {
+  overflow-y: auto;
+  padding: 16px;
+  justify-content: safe center;
+}
+#loading.exitCard .crest {
+  width: min(62vw, 51vh, 296px);
+  flex-shrink: 0;
+}
+#loading.exitCard p {
+  margin: 2px 0 10px;
+  max-width: 35ch;
+  color: #c2e9ee;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+#loading.exitCard .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+#loading.exitCard button {
+  min-height: 48px;
+  padding: 11px 19px;
+  font-size: 16px;
+}
+#loading.exitCard button:focus-visible {
+  outline: 3px solid #73eddc;
+  outline-offset: 4px;
+}
+@media (max-height: 460px) {
+  #loading.exitCard .crest {
+    width: min(44vw, 37vh);
+  }
+  #loading.exitCard {
+    gap: 6px;
+  }
+  #loading.exitCard strong {
+    font-size: 26px;
+  }
+  #loading.exitCard p {
+    margin: 2px 0 5px;
+    max-width: 51ch;
+    font-size: 14px;
+  }
+}
+
+#loading.exitCard .row > button {
+  background: #f5faf9;
+  color: #123844;
+  box-shadow: 0 4px #a0bfbb;
+}
+#loading.exitCard .row > .primary {
+  background: #ffcb60;
+  color: #342517;
+  box-shadow: 0 4px #b97532;
+}
+.explore.visiting #assignment:has(#chart:not([hidden])) {
+  padding-left: 6px;
+}
+.explore.visiting #routeMap button[disabled]:not(.locked) {
+  opacity: 1;
+  cursor: default;
+}
+.explore.visiting .fieldAtlas .siteMark.solved,
+.explore.visiting .fieldAtlas .siteMark.chosen {
+  opacity: 1;
+}
+
+/* Match Green Isle's free look. Keep all clicks on the scene or the real controls. */
+#aimPoint {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1.5px #102e3abd,
+    0 1px 6px #03131b88;
+  pointer-events: none;
+}
+#mouseTip {
+  position: absolute;
+  top: calc(var(--high) + 52px);
+  right: var(--pad);
+  background: var(--card);
+  padding: 6px 11px;
+  color: #effffc;
+  border-radius: 10px;
+  white-space: pre;
+  pointer-events: none;
+  font-size: 12px;
+  font-weight: 650;
+}
+@media (max-width: 730px), (max-height: 470px) {
+  #mouseTip {
+    display: none;
+  }
+}

@@ -234,8 +234,8 @@ export function guide(spec: FootballSpec) {
     how(
       'Pass.',
       words(
-        'Press 1–5 to pick a target. Space throws to the gold route. F toggles Lob.',
-        'Hold Throw, slide the way the arrow at a receiver points and let go, or tap a numbered receiver. A tap on Throw throws the ball away. Tap Lob for a high pass.',
+        'Press 1–5 to pick a target. Space throws to the gold route.',
+        'Hold Throw, slide the way the arrow at a receiver points and let go, or tap a numbered receiver. A tap on Throw throws the ball away.',
       ) +
         ' Throw before crossing the blue line. Nobody open? ' +
         words('Press X', 'Tap Throw away') +
@@ -248,7 +248,7 @@ export function guide(spec: FootballSpec) {
         'Tap Call pass. Let go of the stick to track the ball.',
       ) +
         ' Open short passes are automatic. ' +
-        words('Jump with Space or dive with F.', 'Tap Jump for a high ball or Dive for one just out of reach.') +
+        words('Jump with Space or dive with F.', 'Tap Jump in traffic or Dive for a ball just out of reach.') +
         ' After a diving catch, move to get up before anybody touches you.',
     ),
     how(

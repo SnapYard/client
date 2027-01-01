@@ -107,3 +107,20 @@ test('the world that is open here cannot be deleted from here, whoever asks', ()
   assert.deepEqual([...kept], was)
   assert.match(said.join(), /nothing was changed/)
 })
+
+test('deleting a world retires that den for each run but keeps Pip, the chosen body and the other homes', () => {
+  const root = 'snapyard.lost-heart.1'
+  const shared = [
+    root,
+    root + '.runs',
+    root + '.travel.42',
+    root + '.play.1-2-3',
+    root + '.travel.42.yard.first',
+    root + '.travel.42.yard.' + ids[1],
+  ]
+  const own = [root + '.travel.42.yard.' + ids[0], root + '.play.1-2-3.travel.43.yard.' + ids[0]]
+  for (const key of [...shared, ...own]) kept.set(key, 'saved: ' + key)
+  assert.ok(realm.remove(ids[0]))
+  for (const key of own) assert.equal(kept.has(key), false)
+  for (const key of shared) assert.equal(kept.get(key), 'saved: ' + key)
+})

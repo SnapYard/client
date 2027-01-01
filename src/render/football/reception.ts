@@ -95,11 +95,10 @@ export function liveReach(s: Field, caught = 0): Reach | undefined {
       p = s.players[i]
     const left = f.duration - f.age
     if (left > 0.28 || distance(p, f.to) > 4.25 || p.move === 'down') return
-    if (f.high && p.move !== 'jump') return
     const b = ball(f)
     const eta = clamp(left - 0.047, 0, 0.24)
     const kind = style(s, i),
-      height = kind === 'overhead' ? meets(f) : Math.min(b.h, f.high ? 2.71 : 1.76)
+      height = kind === 'overhead' ? meets(f) : Math.min(b.h, 1.76)
     return { ...mark(f, 0, i, kind, height), age: stop - eta }
   }
   const i = s.carrier,

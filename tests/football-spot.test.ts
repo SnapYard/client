@@ -104,7 +104,7 @@ function takeaway(how: 'picked' | 'recovered' | 'recovered back', over: Partial<
     s.picked = false
     s.carrier = 0
     s.catch = null
-    s.flight = { target: 1, from: { x: 0, y: 60 }, to: { x: 4, y }, duration: 1, age: 0.97, loft: 1, high: false }
+    s.flight = { target: 1, from: { x: 0, y: 60 }, to: { x: 4, y }, duration: 1, age: 0.97, loft: 1 }
   }
   Object.assign(s.players[who], {
     x: 4,

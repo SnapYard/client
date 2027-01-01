@@ -117,7 +117,7 @@ export class Touch {
       this.pads.hide()
       return
     }
-    if (g.workshop) prompts = []
+    if (g.workshop || g.sim.character.saddle) prompts = []
     const says = new Map(prompts),
       out: Pad[] = b ? fight(g) : m ? this.aboard.buttons(m) : match?.phase === 'play' ? shoot(g) : walk(g, says)
     for (const [k, t] of prompts) out.push(...chip(g, k, t))
@@ -125,7 +125,7 @@ export class Touch {
     if (b?.phase === 'rest' && !g.plan.open && !b.me && !g.fighting.me!.down)
       out.push({ ...key(g, 'Enter', 'Start now'), kind: 'chip' })
     const c = g.sim.character,
-      rides = reins(c) || c.gliding,
+      rides = (reins(c) && !c.saddle) || c.gliding,
       wheel = out.some(p => p.kind === 'wheel'),
       lifted = !!m && !out.some(p => p.kind === 'main'),
       steering = g.matching.manning || wheel || lifted ? 'none' : rides ? 'anywhere' : 'left'
@@ -153,7 +153,13 @@ export class Touch {
               : c.perch
                 ? 'Drag left or right to steer'
                 : 'Drag to steer: up dives, down climbs'
-            : m || c.swimming || g.view.lookout.watching || g.voyage.duty?.guiding || learned.has('look')
+            : m ||
+                c.saddle ||
+                g.view.pet.on ||
+                c.swimming ||
+                g.view.lookout.watching ||
+                g.voyage.duty?.guiding ||
+                learned.has('look')
               ? ''
               : 'Drag to look around',
     )

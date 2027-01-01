@@ -90,7 +90,11 @@ export const faceShows = (l: Look) => (itemOf('head', l.head[0])?.cover ?? 0) < 
 
 /** Everything to draw for a look, once hats have flattened hair and armor has covered shirts. Each hand comes in the shape that suits
  * what it holds, or in both for a figure that goes on to change them. */
-export function worn(a: Assets, l: Look, bothHands = false): Worn[] {
+export function worn(
+  a: { figure: Assets['figure']; wardrobe: Pick<Assets['wardrobe'], 'get'> },
+  l: Look,
+  bothHands = false,
+): Worn[] {
   const out: Worn[] = [],
     cover = itemOf('head', l.head[0])?.cover ?? 0,
     shirt = shirtOf(l)

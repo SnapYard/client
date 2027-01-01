@@ -83,7 +83,7 @@ function aim(s: Field): Flight {
     }
     const to = at(side * (SIDE + WIDE), clamp(y, s.spot + PAST, Math.min(q.y + RANGE, LENGTH + 8)))
     const d = distance(from, to)
-    return { target: qb(s), from, to, age: 0, duration: 0.155 + d / 27, loft: 2.2 + 0.07 * d, high: false }
+    return { target: qb(s), from, to, age: 0, duration: 0.155 + d / 27, loft: 2.2 + 0.07 * d }
   }
   const near = flight(Math.sign(q.x) || 1)
   // From the middle of the field either sideline will do. Take the far one only if somebody is near that and nobody near this.
