@@ -117,9 +117,11 @@ const messages: Record<string, () => string> = {
   edit: () =>
     practice
       ? `I’m practicing locally. In islands/island.json, change only Green Isle’s “about” text to “${sample}”. Keep the island ID and terrain unchanged. Show me the one-line difference and tell me where to look in the menu. Don’t commit or publish.`
-      : `My idea for Snapyard is “${idea.value.trim() || '[describe one change here]'}”. Read the project rules. Check for an earlier practice edit and help me set it aside safely. Explain the smallest change and how I can test it, then wait for my go-ahead before editing. Keep everything local.`,
+      : `I’d like to try this in Snapyard.\n\n${idea.value.trim() || '[describe one change here]'}\n\nRead docs/skills/snapyard-contributor/SKILL.md and the project rules. Preserve my other edits. Find a working example we can reuse. Explain the smallest playable change, one thing that could go wrong and how you’ll test it. Wait for my go-ahead before editing. Then build it, playtest it, fix any failures in our change and repeat the same checks. Show me the result and the diff. Keep everything local.`,
   test: () =>
-    'Review just our Snapyard changes against AGENTS.md. Format our edits, run npm run check and npm run build. Run the matching browser scene through npm run scenes -- menu or the relevant scene for this change. Look at the pictures. Tell me what passed, any failures and what I should try myself. Do not publish anything.',
+    practice
+      ? 'Check that our only practice edit is the sentence in islands/island.json. Show me where it appears on the menu and how to start Green Isle. Leave everything local.'
+      : 'Use the Snapyard contributor skill and docs/playtesting.md. Check our exact change in the game, including a likely mistake and a retry. Run the relevant simulation and browser scene. Inspect the pictures. Tell me what failed, what you fixed and what happened on the same test afterward. Before a pull request run npm run check and npm run build. List skipped checks and what I should try myself. Do not publish anything.',
   review: () =>
     'Help me review my real change. List the files I should include and flag anything unrelated or private. Draft a short commit summary and a pull request using .github/pull_request_template.md. Explain the benefit for players. Include only tests actually run. Leave personal checks for me. Don’t commit, push or submit.',
 }
@@ -149,6 +151,7 @@ function setMode(local: boolean) {
   for (const b of all('.practice')) b.hidden = !practice
   for (const b of all('.own')) b.hidden = practice
   document.querySelector('[data-message=edit] p')!.textContent = messages.edit()
+  document.querySelector('[data-message=test] p')!.textContent = messages.test()
 }
 for (const b of all('[data-mode]')) b.onclick = () => setMode(b.dataset.mode === 'practice')
 get('caption').textContent = green.about + '.'

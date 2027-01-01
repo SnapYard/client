@@ -8,6 +8,8 @@ What makes a large pull request easy to accept is how it is made. It does one th
 
 **New to GitHub or working with an AI tool?** Choose **Contribute** on the opening screen for a guided first change. The [local guide](http://localhost:5188/contribute.html) runs alongside the game after `npm run dev`. It includes a practice edit, prompts for your assistant and a downloadable [skill](docs/skills/snapyard-contributor/SKILL.md). Keep practice edits local and send a pull request for a change you would like in the game.
 
+**Ready to playtest?** Run `node scripts/playtest.ts --help` in the game folder. [Playtest a contribution](docs/playtesting.md) shows how to try the change, reproduce a failure and check a fix with or without an AI helper.
+
 ## Do I need Blender?
 
 Only to add or change a model. The built models are in the repository, and no test or check starts Blender.

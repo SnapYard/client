@@ -1,4 +1,4 @@
 interface:
   display_name: "Snapyard Contributor"
-  short_description: "From a Snapyard idea to a tested pull request"
-  default_prompt: "Use $snapyard-contributor to guide me through my first Snapyard change, from setup to a pull request draft."
+  short_description: "Build and playtest a Snapyard idea with the real game"
+  default_prompt: "Use $snapyard-contributor to help me build one playable change, try it in the game, and show me what worked and what still needs testing."

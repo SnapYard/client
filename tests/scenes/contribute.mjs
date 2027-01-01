@@ -121,6 +121,7 @@ export async function contribute({ page, log }) {
   say((await guide.evaluate(() => navigator.clipboard.readText())).includes('AGENTS.md'), 'can copy a setup prompt')
   await guide.click('#next')
   await guide.click('[data-view="after"]')
+  const practiceTest = await guide.textContent('[data-message=test] p')
   say(
     (await guide.innerText('#edit .prompt p')).includes((await guide.innerText('#caption')).slice(0, -1)),
     'practice preview agrees with the edit prompt',
@@ -129,6 +130,18 @@ export async function contribute({ page, log }) {
   await guide.click('[data-mode="own"]')
   await guide.fill('#idea', 'Find a flying machine by typing aircraft')
   say((await guide.innerText('#edit .prompt p')).includes('typing aircraft'), 'can personalize the change')
+  await guide.click('#next')
+  const ownTest = await guide.innerText('[data-message=test] p')
+  say(ownTest !== practiceTest, 'a real change gets its own playtest prompt')
+  await guide.click('[data-message=test] button')
+  say((await guide.evaluate(() => navigator.clipboard.readText())) === ownTest, 'copies the current playtest prompt')
+  await guide.click('#prev')
+  await guide.click('[data-mode="practice"]')
+  say(
+    (await guide.textContent('[data-message=test] p')) === practiceTest,
+    'going back to practice restores the local check',
+  )
+  await guide.click('[data-mode="own"]')
   await guide.click('#next')
   await guide.click('#next')
   say(
