@@ -1,6 +1,7 @@
 // Coming back, waiting for somebody who is cut off, and staying out.
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { type AddressInfo, connect, createServer } from 'node:net'
+import { test, type TestContext } from 'node:test'
 import { WebSocket as Socket } from 'ws'
 import { CLOSED } from '../relay/server.ts'
 import { startLook } from '../src/core/look.ts'
@@ -53,14 +54,38 @@ test('whoever comes while the host is cut off waits for them', async t => {
   await coming
   back.terminate()
 })
+/** A door before a relay, with a port that stays ours all the time. Shut, it hangs up on whoever calls, and counts them. */
+async function doorTo(t: TestContext, port: number) {
+  const door = { open: false, turned: 0, url: '' },
+    server = createServer(a => {
+      a.on('error', () => {})
+      t.after(() => a.destroy())
+      if (!door.open) {
+        door.turned++
+        a.destroy()
+        return
+      }
+      const b = connect(port, '127.0.0.1')
+      b.on('error', () => a.destroy())
+      t.after(() => b.destroy())
+      a.pipe(b).pipe(a)
+    })
+  await new Promise<void>(done => server.listen(0, '127.0.0.1', done))
+  t.after(() => server.close())
+  door.url = `ws://127.0.0.1:${(server.address() as AddressInfo).port}`
+  return door
+}
 test('a relay that is away for some seconds is called again', async t => {
-  const { r, url } = await relay(t),
-    port = r.port
-  await r.stop()
-  const world = open(url)
-  await new Promise(done => setTimeout(done, 2500))
-  await relay(t, { port })
-  assert.ok((await world).code)
+  const { r } = await relay(t),
+    door = await doorTo(t, r.port)
+  let code = ''
+  const world = open(door.url).then(w => (code = w.code))
+  // It is called again and again, however long that takes, and nobody has a world before it is back.
+  await Promise.race([until(() => door.turned >= 3, 'the third call', 30_000), world])
+  assert.deepEqual([door.turned >= 3, code, r.worlds.size], [true, '', 0])
+  door.open = true
+  assert.ok(await world)
+  assert.equal(r.worlds.size, 1)
 })
 test('the game waits its turn when it has come back too often, and is let in again by itself', async t => {
   const was = { ...COMEBACKS.seat }

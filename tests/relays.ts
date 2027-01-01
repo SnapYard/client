@@ -13,6 +13,22 @@ export const until = async (what: () => unknown, why: string, ms = 6000) => {
     await new Promise(r => setTimeout(r, 5))
   }
 }
+/**
+ * Holds every wait of exactly so many milliseconds, which no clock then ends: `end` does, when the test says so. So a test can see
+ * that something waits, and for how long, without waiting itself. Choose lengths that nothing else uses.
+ */
+export function held(t: TestContext, ...lengths: number[]) {
+  const real = globalThis.setTimeout,
+    waits: { ms: number; end(): void }[] = []
+  t.mock.method(globalThis, 'setTimeout', ((does: () => void, ms?: number, ...more: []) => {
+    if (!lengths.includes(ms!)) return real(does, ms, ...more)
+    // Clearing it, as whoever began it may, has to be possible. Its own end is far beyond the test's.
+    const timer = real(() => {}, 1e9).unref()
+    waits.push({ ms: ms!, end: does })
+    return timer
+  }) as typeof setTimeout)
+  return waits
+}
 export async function relay(t: TestContext, some: Partial<Options> = {}) {
   const r = await serve({ port: 0, host: '127.0.0.1', ...some })
   t.after(() => r.stop())

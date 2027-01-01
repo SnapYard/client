@@ -118,14 +118,33 @@ test('between two machines you get the one within reach, or the one you point at
   assert.equal(seatFor(sim, me), null)
 })
 
-test('looking for a seat costs next to nothing', () => {
+test('looking for a seat costs next to nothing: each piece once, and one look past what is in between', t => {
   const sim = flat(),
-    { from } = barge(sim),
-    me = from(2.1, 4)
-  for (let i = 0; i < 300; i++) seatFor(sim, me)
-  const t = performance.now()
-  for (let i = 0; i < 300; i++) seatFor(sim, me)
-  const ms = (performance.now() - t) / 300
-  console.log(`  ${ms.toFixed(3)} ms`)
-  assert.ok(ms < 0.5)
+    { seat, from } = barge(sim),
+    far = launch(sim, buildBuggy(sim, 0, 0).seat, false)
+  carry(far, 60, 250)
+  run(sim, 2)
+  const pieces = sim.vehicles.machines.find(m => m.seat!.id === seat)!.parts.size,
+    poses = t.mock.method(sim.build, 'worldPose').mock,
+    rays = t.mock.method(sim.build.physics, 'castRay').mock,
+    /** What one look from there takes: where so many pieces are, and so many rays. */
+    look = (at: Vector3) => {
+      poses.resetCalls()
+      rays.resetCalls()
+      const found = seatFor(sim, at),
+        took = [poses.callCount(), rays.callCount()]
+      return { found, took }
+    }
+  assert.ok(sim.vehicles.machines.length === 2 && pieces > 20)
+  // Two more are the two seats: a machine that is far away costs no more than that.
+  const near = look(from(2.1, 4)),
+    away = look(from(40, 0))
+  console.log(`  ${pieces} pieces: ${near.took} beside them, ${away.took} far from both`)
+  assert.equal(near.found, seat)
+  assert.ok(near.took[0] <= pieces + 2 && near.took[1] <= 1, `${near.took} for ${pieces} pieces`)
+  assert.equal(away.found, null)
+  assert.ok(away.took[0] <= 2 && away.took[1] === 0, `${away.took} from far away`)
+  const t0 = performance.now()
+  for (let i = 0; i < 300; i++) seatFor(sim, from(2.1, 4))
+  console.log(`  ${((performance.now() - t0) / 300).toFixed(3)} ms`)
 })

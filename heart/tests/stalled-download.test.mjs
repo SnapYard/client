@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
+import { comes } from '../../tests/patience.ts'
 import { stream, received, warm, SILENCE } from '../client/scenery.mjs'
 
 const whole = new TextEncoder().encode('one room, with all that is in it'),
@@ -46,20 +47,15 @@ function begin(t, answer) {
   })
   return asked
 }
-// The computer's own clock, taken before a test puts its own in its place.
-const really = globalThis.setTimeout
 /**
  * Waits for a download that has all its pieces to come to an end. A room is unpacked off this thread, and no clock of a
- * test drives that: a slower computer is not done with it by the time a fast one is.
+ * test drives that: however long it takes, this hears of it.
  */
-async function ended(o) {
-  for (let n = 0; !o.done && n < 400; n++) await new Promise(done => really(done, 5))
-  return o
-}
+const ended = o => comes(o.over, 'the end of a download that has all its pieces')
 /** What became of a download, without waiting for it. */
 function outcome(promise) {
-  const o = { done: false, value: undefined, error: undefined }
-  promise.then(
+  const o = { done: false, value: undefined, error: undefined, over: undefined }
+  o.over = promise.then(
     value => Object.assign(o, { done: true, value }),
     error => Object.assign(o, { done: true, error }),
   )
@@ -139,8 +135,9 @@ test('The players’ figure that stalls is an error that can be caught, and a se
   assert.ok(figure.error)
   assert.equal(asked.length, 3)
   dead = false
-  const again = loadFigure()
+  const again = outcome(loadFigure())
   await pass(t, 5)
-  await again
+  await ended(again)
+  assert.equal(again.error, undefined)
   assert.equal(asked.length, 4)
 })

@@ -147,16 +147,21 @@ test('losing pads has consequences, and none of them can float away', () => {
   }
 })
 
-test('sixteen pads cost little, and a parked machine nothing', () => {
-  /** Milliseconds a step, the least of some batches: anything else is the computer doing other things. */
+test('sixteen pads cost little, and a parked machine nothing', t => {
+  /** What a step takes: rays down, heights of the land, and where pieces are. They are what a pad spends its time on. */
   const cost = (sim: Sim) => {
-    const all: number[] = []
-    for (let i = 0; i < 12; i++) {
-      const t = performance.now()
-      for (let k = 0; k < 120; k++) sim.step()
-      all.push((performance.now() - t) / 120)
-    }
-    return Math.min(...all)
+    const { physics } = sim.build,
+      asked = [
+        t.mock.method(physics, 'castRayAndGetNormal').mock,
+        t.mock.method(sim.terrain, 'heightAt').mock,
+        t.mock.method(sim.build, 'worldPose').mock,
+      ],
+      from = performance.now()
+    for (let k = 0; k < 120; k++) sim.step()
+    const ms = (performance.now() - from) / 120,
+      [rays, heights, poses] = asked.map(m => m.callCount() / 120)
+    for (const m of asked) m.restore()
+    return { rays, heights, poses, ms }
   }
   const made = (n: number) => {
     const sim = flat(),
@@ -167,7 +172,6 @@ test('sixteen pads cost little, and a parked machine nothing', () => {
   }
   const four = made(4),
     sixteen = made(16)
-  cost(four.sim)
   const c4 = cost(four.sim),
     c16 = cost(sixteen.sim)
   four.r.leave()
@@ -178,9 +182,18 @@ test('sixteen pads cost little, and a parked machine nothing', () => {
   car.c.throttle = 0.2
   run(drive, 2)
   const wheels = cost(drive)
-  console.log(
-    `  ms a step: 4 pads ${c4.toFixed(3)}, 16 pads ${c16.toFixed(3)}, parked ${parked.toFixed(3)}, a buggy driving ${wheels.toFixed(3)}`,
-  )
+  for (const [what, c] of Object.entries({ '4 pads': c4, '16 pads': c16, parked, 'a buggy driving': wheels }))
+    console.log(`  ${what}: ${c.rays} rays, ${c.heights} heights, ${c.poses} poses, ${c.ms.toFixed(3)} ms a step`)
   assert.ok(four.r.body().isSleeping())
-  assert.ok(c16 - parked < 0.4 && c4 - parked < 0.2)
+  // One ray for each pad, the land under it, on its four sides and at five places ahead, and where it is, twice.
+  for (const [n, c] of [
+    [4, c4],
+    [16, c16],
+  ] as const) {
+    assert.ok(c.rays > 0 && c.rays <= n, `${c.rays} rays for ${n} pads`)
+    assert.ok(c.heights > 0 && c.heights <= 10 * n, `${c.heights} heights for ${n} pads`)
+    assert.ok(c.poses <= 2 * n + 1, `${c.poses} poses for ${n} pads`)
+  }
+  assert.deepEqual([parked.rays, parked.heights], [0, 0], 'a parked one feels for nothing')
+  assert.ok(parked.poses <= 1, `${parked.poses} poses`)
 })

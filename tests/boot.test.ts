@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
 import { test } from 'node:test'
-import { find, fresh, press, settle } from './page.ts'
+import { failing, find, fresh, press } from './page.ts'
 
 // The page as it starts, with a game that cannot: everything round `main.ts` is only pretended, but not what it says.
 const stub = `data:text/javascript,${encodeURIComponent(`
@@ -43,10 +43,8 @@ registerHooks({
 Object.assign(globalThis, { requestAnimationFrame: (f: () => void) => setTimeout(f) })
 
 test('a game that cannot start says why for as long as the page is there, with a way to try again', async t => {
-  t.mock.method(console, 'error', () => {})
   const root = fresh()
-  await import('../src/main.ts')
-  for (let i = 0; i < 100 && !root.textContent; i++) await settle()
+  await failing(t, () => import('../src/main.ts'))
   assert.ok(root.textContent.includes('No picture can be drawn here'), `it says: ${root.textContent}`)
   const again = find(root, 'a', 'Try again') as HTMLAnchorElement
   assert.equal(again.href, location.href)

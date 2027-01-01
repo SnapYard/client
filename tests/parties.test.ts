@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 import { WebSocket as Socket } from 'ws'
+import { DEFAULTS } from '../relay/options.ts'
 import { CLOSED, type Options } from '../relay/server.ts'
 import { joinParty, type PartyLine } from '../src/net/party.ts'
 import { call, directory, open } from '../src/net/relay.ts'
 import type { Door, Wire } from '../src/net/wire.ts'
-import { raw, relay, until } from './relays.ts'
+import { held, raw, relay, until } from './relays.ts'
 
 const LINK = 'k7m2p9q4r8s3t6v5w2x7y4z9',
   who = (n: number) => `browser-${n}`,
@@ -164,7 +165,11 @@ test('when the leader leaves, whoever has been there longest leads, on the same 
   assert.equal(r.parties.size, 1)
 })
 test('a leader who closes the page is waited for a moment, and one who is cut off for longer', async t => {
-  const { r, url, come } = await party(t, { brief: 200, grace: 900 }),
+  const brief = 20_011,
+    grace = 90_017,
+    waits = held(t, brief, grace),
+    { r, url, come } = await party(t, { brief, grace }),
+    /** How long they are waited for, and that nobody else leads until that is over. */
     gone = async (last: string) => {
       const link = last === 'z' ? LINK : LINK.replace('k', 'j'),
         s = new Socket(url)
@@ -173,16 +178,19 @@ test('a leader who closes the page is waited for a moment, and one who is cut of
       await new Promise(done => s.once('message', done))
       const b = await come(2, link)
       assert.ok(!leads(b))
-      const at = performance.now()
+      waits.length = 0
       if (last) s.send(last)
       s.close()
+      await until(() => waits.length, 'the relay to wait for them')
+      await directory(url) // the relay has answered since, and would have told them by now
+      assert.deepEqual([waits.length, leads(b)], [1, false])
+      waits[0].end()
       await until(() => leads(b), 'the next to lead')
-      return performance.now() - at
+      return waits[0].ms
     }
-  const closed = await gone('z'),
-    cut = await gone('')
-  assert.ok(closed >= 190 && closed < 800, `${closed}`)
-  assert.ok(cut >= 890, `${cut}`)
+  assert.equal(await gone('z'), brief)
+  assert.equal(await gone(''), grace)
+  assert.ok(DEFAULTS.brief < DEFAULTS.grace)
   assert.equal(r.parties.size, 2)
 })
 test('a leader who never opens a world is given up, so that the others are not left waiting', async t => {

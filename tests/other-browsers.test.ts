@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { registerHooks } from 'node:module'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { fresh, settle } from './page.ts'
+import { failing, fresh } from './page.ts'
 
 // What only browsers other than desktop Chrome do: what each of them lacks is taken away here, or put in its place.
 Object.assign(globalThis, { __BUILD__: 'test' })
@@ -89,13 +89,11 @@ test('the address of the hidden world’s clock lasts until its worker has begun
 })
 
 test('where WebAssembly is switched off, as an iPhone in Lockdown Mode does, it is said in plain words', async t => {
-  t.mock.method(console, 'error', () => {})
   const root = fresh(),
     wasm = WebAssembly
   Object.assign(globalThis, { requestAnimationFrame: (f: () => void) => setTimeout(f), WebAssembly: undefined })
   try {
-    await import('../src/main.ts')
-    for (let i = 0; i < 100 && !root.textContent; i++) await settle()
+    await failing(t, () => import('../src/main.ts'))
   } finally {
     Object.assign(globalThis, { WebAssembly: wasm })
   }

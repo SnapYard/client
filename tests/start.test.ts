@@ -1,9 +1,9 @@
 // A game that cannot start: what the page says, and the way on from there.
 import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
-import { test } from 'node:test'
+import { test, type TestContext } from 'node:test'
 import { BUSY } from '../src/render/surface.ts'
-import { find, fresh, press, settle } from './page.ts'
+import { failing, find, fresh, press } from './page.ts'
 
 const js = (code: string) => `data:text/javascript,${encodeURIComponent(code)}`,
   no = js(`export const loadAssets = 0, Game = 0, band = null, keptReady = async () => {}, device = {}
@@ -42,16 +42,14 @@ registerHooks({
       : next(s, c),
 })
 /** Opens the page, which fails, with this on it. */
-async function opens(nth: number, ...on: HTMLElement[]) {
+async function opens(t: TestContext, nth: number, ...on: HTMLElement[]) {
   const ui = fresh(...on)
-  await import(`../src/main.ts?${nth}`)
-  for (let i = 0; i < 10; i++) await settle()
+  await failing(t, () => import(`../src/main.ts?${nth}`))
   return ui
 }
 
 test('a game that cannot start says why for as long as it takes, with a way to try again', async t => {
-  t.mock.method(console, 'error', () => {})
-  const ui = await opens(1)
+  const ui = await opens(t, 1)
   assert.match(ui.textContent, /could not start/)
   assert.match(ui.textContent, /A model did not come/)
   let again = 0
@@ -60,15 +58,13 @@ test('a game that cannot start says why for as long as it takes, with a way to t
   assert.equal(again, 1)
 })
 test('a browser that cannot draw the game is told so in plain words', async t => {
-  t.mock.method(console, 'error', () => {})
   Object.assign(globalThis, { trouble: 'THREE.WebGLRenderer: Error creating WebGL context.' })
-  const ui = await opens(3)
+  const ui = await opens(t, 3)
   assert.match(ui.textContent, /This browser can’t draw the game/)
   assert.doesNotMatch(ui.textContent, /THREE/)
   Object.assign(globalThis, { trouble: undefined })
 })
 test('a device that has no room for the picture is told what to do, whichever browser words it', async t => {
-  t.mock.method(console, 'error', () => {})
   let nth = 4
   for (const trouble of [
     BUSY,
@@ -76,7 +72,7 @@ test('a device that has no room for the picture is told what to do, whichever br
     "Cannot read properties of null (reading 'precision')",
   ]) {
     Object.assign(globalThis, { trouble })
-    const ui = await opens(nth++)
+    const ui = await opens(t, nth++)
     assert.match(
       ui.textContent,
       /could not start.*no room to draw the game right now. Close your other tabs and apps, then try again/,
@@ -87,7 +83,6 @@ test('a device that has no room for the picture is told what to do, whichever br
   Object.assign(globalThis, { trouble: undefined })
 })
 test('files that did not arrive are said in plain words, whatever the browser calls it', async t => {
-  t.mock.method(console, 'error', () => {})
   let nth = 10
   for (const trouble of [
     'Failed to fetch',
@@ -98,18 +93,17 @@ test('files that did not arrive are said in plain words, whatever the browser ca
     'Importing a module script failed.',
   ]) {
     Object.assign(globalThis, { trouble })
-    const ui = await opens(nth++)
+    const ui = await opens(t, nth++)
     assert.match(ui.textContent, /files did not arrive. Check your connection/, trouble)
     assert.ok(!ui.textContent.includes(trouble))
   }
   Object.assign(globalThis, { trouble: undefined })
 })
 test('a page that already says why there is no game goes on saying it', async t => {
-  t.mock.method(console, 'error', () => {})
   const box = Object.assign(document.createElement('div'), {
       className: 'joining tray',
       textContent: 'This island has closed',
     }),
-    ui = await opens(2, box)
+    ui = await opens(t, 2, box)
   assert.equal(ui.textContent, 'This island has closed')
 })

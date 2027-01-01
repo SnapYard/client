@@ -1,5 +1,8 @@
 /** Just enough of a web page to run windows from src/ui in Node: elements, focus, keys, clicks and dialogs. Nothing is laid out or drawn. Import it before anything from src/ui. */
 
+import type { TestContext } from 'node:test'
+import { comes } from './patience.ts'
+
 type Listener = (e: Happening) => void
 interface Happening {
   type: string
@@ -321,4 +324,15 @@ export function type(into: Element, text: string) {
 export const focused = () => page.activeElement as unknown as HTMLElement
 export const find = (root: Element, selector: string, text = '') =>
   [...root.querySelectorAll<HTMLElement>(selector)].find(e => e.textContent.includes(text))!
-export const settle = () => new Promise(done => setTimeout(done, 5))
+/**
+ * Everything that was due has happened: what waits for an answer that is there, and an event that comes a moment later. Nothing in
+ * here takes time, so that is when the computer next turns to something new, however slow it is.
+ */
+export const settle = () => new Promise(done => setImmediate(done))
+/** A start of the game that is about to fail. It tells programmers first, and then the page has what it has to say. */
+export async function failing(t: TestContext, start: () => Promise<unknown>) {
+  const told = new Promise<void>(done => void t.mock.method(console, 'error', () => done()))
+  await start()
+  await comes(told, 'a start that fails')
+  await settle()
+}

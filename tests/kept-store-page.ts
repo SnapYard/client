@@ -3,8 +3,24 @@
 import { registerHooks } from 'node:module'
 import { keptName } from '../src/kept.ts'
 import type { Page } from '../src/kept-store.ts'
+import { comes } from './patience.ts'
 
 export type Way = 'refuse' | 'hang'
+/** What has begun and is not over: a store that opens or does something, and the bytes of an answer that are read. */
+const going = new Set<Promise<unknown>>()
+function goes<T>(p: Promise<T>) {
+  const on = p.then(
+    () => void going.delete(on),
+    () => void going.delete(on),
+  )
+  going.add(on)
+  return p
+}
+// Node reads and unsqueezes these in its own time, and the store does both while nobody waits for it.
+const { arrayBuffer } = Response.prototype
+Response.prototype.arrayBuffer = function () {
+  return goes(arrayBuffer.call(this))
+}
 /** A store as a browser has them, as far as the game uses one. It can be told to refuse, or never to answer. */
 export class Shelf {
   readonly held = new Map<string, { body: Uint8Array; headers: [string, string][] }>()
@@ -17,7 +33,7 @@ export class Shelf {
     const way = this.fail[what]
     if (way === 'hang') return new Promise(() => {})
     if (way === 'refuse') return Promise.reject(new DOMException('No room', 'QuotaExceededError'))
-    return Promise.resolve().then(then)
+    return goes(Promise.resolve().then(then))
   }
   match(url: string) {
     return this.go('match', url, () => {
@@ -54,19 +70,21 @@ export class Shelves {
   opening?: Way
   /** How long it takes to open, in milliseconds. */
   lag = 0
-  async open(name: string) {
+  open(name: string) {
     this.opens++
-    if (this.opening === 'hang') return new Promise<Shelf>(() => {})
+    return this.opening === 'hang' ? new Promise<Shelf>(() => {}) : goes(this.opened(name))
+  }
+  private async opened(name: string) {
     if (this.opening === 'refuse') throw new DOMException('Not here', 'SecurityError')
     if (this.lag) await new Promise(done => setTimeout(done, this.lag))
     if (!this.all.has(name)) this.all.set(name, new Shelf())
     return this.all.get(name)!
   }
   keys() {
-    return Promise.resolve([...this.all.keys()])
+    return goes(Promise.resolve([...this.all.keys()]))
   }
   delete(name: string) {
-    return Promise.resolve(this.all.delete(name))
+    return goes(Promise.resolve(this.all.delete(name)))
   }
 }
 
@@ -108,8 +126,14 @@ export const HERE = 'https://snapyard.test/play/?party=abc',
   A = full('parts/a.glb'),
   B = full('b.light'),
   text = (bytes: ArrayBuffer) => new TextDecoder().decode(bytes),
-  /** Everything that was begun has had its turn. */
-  settle = () => new Promise(done => setTimeout(done, 5))
+  /** Everything that was begun is over, and so is what came of it. What is told to hang is not waited for. */
+  settle = async () => {
+    do {
+      await comes(Promise.all(going), 'the end of what the store does')
+      // Whoever waited for it goes on before the computer turns to something new, and may begin the next thing.
+      await new Promise(done => setImmediate(done))
+    } while (going.size)
+  }
 
 /** A line that has these files, by address in full, and remembers what it was asked, as it was asked, and how. */
 export function line(files: Record<string, string>, answer = (body: string) => new Response(body)) {

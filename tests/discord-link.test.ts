@@ -15,7 +15,7 @@ import { linkSettings } from '../discord/link/settings.ts'
 import { Links } from '../discord/link/store.ts'
 import { APP, HOME, pretend, TOKEN } from './discord/pretend.ts'
 import { PROJECT, pretendGoogle } from './discord/pretend-google.ts'
-import { until } from './relays.ts'
+import { held, until } from './relays.ts'
 
 const SITE = 'https://snapyard.org',
   BACK = `${SITE}/connect.html`,
@@ -310,31 +310,37 @@ test('nobody can change what belongs to somebody else, and only our own pages ma
   for (const path of ['/', '/discord', '/discord/links.json', '/status']) assert.equal(await ask(path), 404, path)
 })
 test('a request that is begun and never finished holds no place for long, and none at all without a token', async t => {
-  const { g, b } = await yard(t)
-  PATIENCE.body = 300
-  t.after(() => (PATIENCE.body = 3000))
-  /** Says how long its request is, sends one letter of it, and waits. Gives what came back, and when the line closed. */
-  const stall = (token: string) =>
-    new Promise<{ status: number; ms: number }>(done => {
-      const began = performance.now(),
-        s = dial(b.connecting.port, '127.0.0.1')
-      let heard = ''
-      s.on('data', d => (heard += String(d)))
-      s.on('error', () => {})
-      s.on('close', () =>
-        done({ status: Number(/^HTTP\/1\.1 (\d+)/.exec(heard)?.[1] ?? 0), ms: performance.now() - began }),
-      )
-      s.write(
-        `POST /discord/me HTTP/1.1\r\nhost: x\r\norigin: ${SITE}\r\nauthorization: Bearer ${token}\r\n` +
-          'x-forwarded-for: 203.0.113.9\r\ncontent-type: application/json\r\ncontent-length: 10\r\n\r\n{',
-      )
-    })
-  const stranger = await stall('nothing')
-  assert.equal(stranger.status, 401, 'told at once')
-  assert.ok(stranger.ms < 250, `and the line closed at once: ${stranger.ms}`)
-  const known = await stall(g.token('ann'))
-  assert.ok(known.ms >= 250 && known.ms < 2000, `somebody we know is waited for a little: ${known.ms}`)
-  assert.equal(known.status, 0)
+  const { g, b } = await yard(t),
+    usual = PATIENCE.body,
+    waits = held(t, (PATIENCE.body = 30_011))
+  t.after(() => (PATIENCE.body = usual))
+  assert.ok(usual <= 5000, 'a few seconds, and no more')
+  /** Says how long its request is, sends one letter of it, and waits. What came back, and whether the line has closed. */
+  const stall = (token: string) => {
+    const s = dial(b.connecting.port, '127.0.0.1'),
+      line = { heard: '', closed: false }
+    t.after(() => s.destroy())
+    s.on('data', d => (line.heard += String(d)))
+    s.on('error', () => {})
+    s.on('close', () => (line.closed = true))
+    s.write(
+      `POST /discord/me HTTP/1.1\r\nhost: x\r\norigin: ${SITE}\r\nauthorization: Bearer ${token}\r\n` +
+        'x-forwarded-for: 203.0.113.9\r\ncontent-type: application/json\r\ncontent-length: 10\r\n\r\n{',
+    )
+    return line
+  }
+  const stranger = stall('nothing')
+  await until(() => stranger.closed || waits.length, 'the line of a stranger to close')
+  assert.match(stranger.heard, /^HTTP\/1\.1 401/, 'told so')
+  // Node would close the line by itself some seconds later. This says that the answer already ends it.
+  assert.match(stranger.heard, /\r\nconnection: close\r\n/i)
+  assert.equal(waits.length, 0, 'and nothing more of it is waited for')
+  const known = stall(g.token('ann'))
+  await until(() => waits.length, 'somebody we know to be waited for')
+  assert.deepEqual([waits.length, known], [1, { heard: '', closed: false }])
+  waits[0].end()
+  await until(() => known.closed, 'the line to close when that is over')
+  assert.equal(known.heard, '')
 })
 test('one Discord goes with one account: the last that somebody proved', async t => {
   const { connect, b, file } = await yard(t),

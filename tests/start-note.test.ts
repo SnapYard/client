@@ -39,7 +39,7 @@ test('trouble with the graphics at a start goes with the next report, until one 
     words.value = 'It did not start'
     words.oninput!(new Event('input') as InputEvent)
     find(w, 'button', 'Send').click()
-    for (let i = 0; i < 10; i++) await settle()
+    await settle()
   }
   await send()
   assert.match(sent[0].errors[0], /^\d{4}-\d\d-\d\dT\d\d:\d\dZ Graphics at the start: full lost$/)

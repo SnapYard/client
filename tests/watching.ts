@@ -119,7 +119,8 @@ export async function watching(first: Reply, at: number) {
       createElementNS: (_: string, tag: string) => new Thing(tag, room),
       addEventListener: (type: string, does: Listener) => void own.set(type, does),
     },
-    settle = () => new Promise(done => setTimeout(done, 5)),
+    // Its answers are there at once, so whatever the page makes of one is done before the computer turns to something new.
+    settle = () => new Promise(done => setImmediate(done)),
     zone = { timeZone: 'UTC' }
   class Clock extends Date {
     constructor(...some: [number?]) {

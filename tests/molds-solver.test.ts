@@ -79,13 +79,13 @@ test('the forge’s floor can be poured in one way only, and it is the one in th
       ['i', 'Teal', 4],
     ],
   )
-  const began = performance.now(),
-    { found, sure } = split(
-      7,
-      7,
-      molds.map(({ cell, cells }) => ({ cell, cells })),
-    )
-  assert.ok(performance.now() - began < 250, 'well under a second')
+  const { found, sure, steps } = split(
+    7,
+    7,
+    molds.map(({ cell, cells }) => ({ cell, cells })),
+  )
+  // It always goes on from the cell with the fewest ways, so it tries little more than it places.
+  assert.ok(steps <= 2 * molds.length, `${steps} tries for ${molds.length} molds`)
   assert.ok(sure && found.length === 1)
   assert.deepEqual(
     found[0].map(k => letters[k]),
@@ -94,12 +94,15 @@ test('the forge’s floor can be poured in one way only, and it is the one in th
   assert.deepEqual(provePuzzle(spec), [])
   // With no patience at all it says so, and never passes.
   assert.match(proveMolds(spec, 'puzzle', 3).join(), /takes too long to prove/)
-  // Any board of seven by seven is settled in far less than a second.
+  // Any board of seven by seven is settled in as few.
   let seed = 5
   const any = (n: number) => (seed = (seed * 48271) % 2147483647) % n,
-    start = performance.now()
-  for (let i = 0; i < 40; i++) assert.ok(split(7, 7, cut(7, 7, any)).sure)
-  assert.ok(performance.now() - start < 1000, `forty of them took ${performance.now() - start} ms`)
+    tries = Array.from({ length: 40 }, () => {
+      const { sure, steps } = split(7, 7, cut(7, 7, any))
+      return sure ? steps : Infinity
+    })
+  // The hardest of these takes 27. Going on from just any bare cell takes 49 and more.
+  assert.ok(Math.max(...tries) <= 40, `tries for each of forty: ${tries}`)
 })
 
 /** A little one, two studs to a cell, from its lines. */
