@@ -91,6 +91,8 @@ export const GROUPS = {
       lostHeart
       heartVoyage
       heartHome
+      heartWay
+      heartWayPhone
       heartWindows
       heartPanel
       heartAway

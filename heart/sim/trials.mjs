@@ -81,7 +81,7 @@ export const trays = [
     scales: 3,
     add: ['coil'],
     limits: { brick: 124, mini: 6, stride: 8, eye: 4, jaw: 1, ballast: 8, fin: 4, wing: 8, seat: 4, coil: 1 },
-    hint: 'The spark’s way is low and only fits a small body. The keeper’s way is taller, behind a gate. They open it for a friend who asked for their help at the falling bridge. Then fly a coil to the socket.',
+    hint: 'The spark’s way is low and only fits a small body, such as your Tiny Scout. My bodies in Build keeps it. The keeper’s way is taller, behind a gate. They open it for a friend who asked for their help at the falling bridge. Then fly a coil to the socket.',
   },
 ]
 export const gateLabel = k => String(k.gate) + (k.phase || '')
@@ -395,7 +395,7 @@ export function inspectFit(d, stage, { a = anatomy(d), riders = 0, lane = false,
   const stance = support(a)
   const footing = supportTip(stance)
   const hanging = a.legs.filter(b => !a.soles.includes(b))
-  if (footing) return mark(footing, hanging.length ? hanging : a.legs)
+  if (footing) return mark(footing, stance.buried === 'wings' ? a.wings : hanging.length ? hanging : a.legs)
   const sight = stage === 0 && !lane ? scoutSight(d, a) : sightIssue(a)
   if (sight)
     return mark(

@@ -6,6 +6,7 @@ import { doors } from './trials.mjs'
 import { Expedition } from './expedition.mjs'
 import { copy, signature, ease } from './parts.mjs'
 import { limits } from './trials.mjs'
+import { behindEdge } from './grounds.mjs'
 import { buildWalker, controls, still, walk, walkerSample } from './player.mjs'
 import { makeRoom } from './elbow-room.mjs'
 import { returnLift, visitorLookout, cradleZ, toLift, boardLift } from './return-lift.mjs'
@@ -263,7 +264,8 @@ export class Island extends Expedition {
         continue
       }
       if (v.marker && this.t - v.marker.at > 3.5) v.marker = null
-      walk(v.walker, v.walker.landing ? boardLift(v.walker) : frozen || this.bench?.editor === v.id ? still() : v.input)
+      const held = frozen || this.bench?.editor === v.id
+      walk(v.walker, v.walker.landing ? boardLift(v.walker) : held ? still() : behindEdge(this.opened, p, v.input))
     }
     super.step()
     for (const m of this.members.values())

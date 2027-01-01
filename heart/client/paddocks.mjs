@@ -19,7 +19,7 @@ import { edge, plastic, alloy } from './sculpt.mjs'
 import { rotation, TAU } from '../sim/math.mjs'
 import { ease } from '../sim/parts.mjs'
 import { gears, gearYaw } from '../sim/course.mjs'
-import { masonry, shutters, offsetFor, slideFor, islandBounds } from '../sim/grounds.mjs'
+import { bridgePitch, masonry, shutters, offsetFor, slideFor, islandBounds } from '../sim/grounds.mjs'
 import { landmarks as L, doors, objective } from '../sim/trials.mjs'
 const gold = 0xffb245,
   brass = 0xb77537,
@@ -128,6 +128,8 @@ export class Paddocks {
           span.visible = false
           this.viaduct = Array.from({ length: 24 }, () => {
             const section = span.clone()
+            section.rotation.x = bridgePitch
+            section.scale.z = 1 / Math.cos(bridgePitch)
             set.root.add(section)
             return section
           })

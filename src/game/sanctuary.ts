@@ -6,6 +6,7 @@ import { mooring } from '../render/mooring.ts'
 import type { Assets } from '../render/assets.ts'
 import type { MaterialSet } from '../render/parts/finishes.ts'
 import { playYard } from './realm.ts'
+import { heartNews } from './heart-news.ts'
 import { Traveler, type Needs as TravelerNeeds } from './traveler.ts'
 import { Vector3 } from 'three'
 import { slip } from '../core/terrain/offshore.ts'
@@ -444,6 +445,7 @@ export class VoyageGate {
       this.mountain.update(this.g.sim.time, this.entering ? progress * progress * (3 - 2 * progress) : 0, this.g.eye)
     }
     this.traveler.show()
+    heartNews(this.g, this.traveler, dt)
     return this.inside
   }
 }

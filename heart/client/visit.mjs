@@ -6,6 +6,7 @@ import { workbench } from './workbench.mjs'
 import { icon } from './marks.mjs'
 import { atlas } from './atlas.mjs'
 import { kit, hasSight, gateLabel } from '../sim/trials.mjs'
+import { wayHome } from './signposts.mjs'
 import { returnLift } from '../sim/return-lift.mjs'
 import { peer, tint } from './peers.mjs'
 
@@ -175,7 +176,9 @@ export function visit(app, control) {
           : peer(l, i.bench.editor) + ' is building'
         : c.pilot
           ? 'Watching ' + hero.who.name + ' · ' + (tap ? 'Tap' : 'Click') + ' to point'
-          : peer(l, l.id) + ' · ' + (tap ? 'Tap' : 'Click') + ' to point',
+          : i.room === 'titan' && app.ashore
+            ? wayHome(tap, true)
+            : peer(l, l.id) + ' · ' + (tap ? 'Tap' : 'Click') + ' to point',
     )
   }
   return {

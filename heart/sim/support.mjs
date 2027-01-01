@@ -1,12 +1,15 @@
 import { clamp, ease, len, mix } from './parts.mjs'
 
+/** Wings are as low as anything on the body, so raising them is what helps. */
+const lowWings = a => a.wings.some(b => (b.y - 0.5) * a.u <= a.low + 1e-6)
+
 // Project the center of mass onto the actual support polygon, in studs.
 // Only feet that can touch without the belly hitting the ground participate.
 // Compute once at a change in load. There are at most eight contacts.
 export function support(a, extra = []) {
   const feet = a.soles
   const lowest = feet.reduce((v, b) => Math.max(v, b.n - b.y), 0)
-  if (!feet.length) return { buried: true, unstable: true, stress: 2, x: 0, z: 0 }
+  if (!feet.length) return { buried: lowWings(a) ? 'wings' : 'belly', unstable: true, stress: 2, x: 0, z: 0 }
   let x = a.cm.x * a.mass,
     z = a.cm.z * a.mass,
     mass = a.mass,
@@ -53,6 +56,7 @@ export function support(a, extra = []) {
 }
 export function supportTip(s) {
   if (!s?.unstable) return ''
+  if (s.buried === 'wings') return 'The wings hang below the feet. Raise them or fit longer legs.'
   if (s.buried) return 'The belly reaches the floor before the feet. Lower the joints or lengthen the legs.'
   if (s.alone) return 'One foot takes all the weight. Move it under the body or add a leg on the other side.'
   if (Math.abs(s.x) > Math.abs(s.z)) return 'Both sides need support. Put a foot under the heavy side.'

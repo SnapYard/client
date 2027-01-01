@@ -12,6 +12,7 @@ import { SHORE } from '../core/edge.ts'
 import { BEAT } from '../core/emotes.ts'
 import { WATER_LEVEL } from '../core/water.ts'
 import './traveler.css'
+import { knowsHeart } from './heart-news.ts'
 import { Panel, type Needs as PanelNeeds } from './pip/station.ts'
 import { ruby } from './pip/tools.ts'
 import { el } from '../ui/dom.ts'
@@ -122,6 +123,10 @@ export class Traveler {
   }
   get open() {
     return this.sheet.open
+  }
+  /** The name of a companion that is home and whose Heart opens at a press now, or nothing. */
+  get home() {
+    return this.button.hidden || this.open || this.friend?.riding ? undefined : this.book?.who.name
   }
   safePlace() {
     const start = this.friend?.riding && this.friend.home
@@ -473,6 +478,7 @@ export class Traveler {
   menu(fromPieces = false) {
     const { g, friend, book } = this
     if (!friend || !book || this.guest || (!fromPieces && !this.available()) || this.open) return
+    knowsHeart()
     g.input.releasePointer()
     g.input.keys.clear()
     g.input.buttons.fill(false)

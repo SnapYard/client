@@ -3,7 +3,6 @@ import { Reflector } from 'three/addons/objects/Reflector.js'
 import { Batch, pose, round, flat } from './mesh.mjs'
 import { at } from '../sim/math.mjs'
 import { stoneTop } from '../sim/headland.mjs'
-import { liftY } from '../sim/return-lift.mjs'
 import { Scutes } from './scutes.mjs'
 import { Guardian } from './guardian.mjs'
 import { Tailwater } from './tailwater.mjs'
@@ -309,8 +308,9 @@ export class Room {
       pose(this.deck, crest.p, crest.q)
       if (this.shaft) {
         this.frames[0].visible = !riding
+        // The garden rides the last half meter up with the platform. Kept where it ends
+        // up, its lawn would lie over the platform as a dark bar until both are level.
         this.upperDeck.visible = s.t >= 4.275
-        this.upperDeck.position.y = riding ? -liftY(s.t) : 0
         this.waterline.visible = s.t >= 3.61
         for (const mesh of this.frames.slice(1)) mesh.visible = this.waterline.visible
         if (riding) {

@@ -5,7 +5,7 @@ import { gaitStep } from './creature.mjs'
 import { dt, G, stairHeight } from './course.mjs'
 import { advance, ramp, stride, copyPad, bootPose } from './stride.mjs'
 import { dir, angMix, at } from './math.mjs'
-import { stairs, startStep, tread } from './grounds.mjs'
+import { slopeAt, stairs, startStep, tread } from './grounds.mjs'
 import { footwork } from './footwork.mjs'
 import { body, boot } from './figure.mjs'
 
@@ -136,7 +136,10 @@ export function walk(w, v) {
   const turn = (w.angular = ramp(w.angular || 0, clamp(delta * 15, -5.86, 5.86), 41))
   w.yaw = wrap(w.yaw + turn * dt)
   w.travel += speed * dt
-  const grounded = !w.flying && Math.abs(velocity.y) < 0.055
+  // Going up and down with the canyon's bridge is neither a jump nor a fall.
+  const slope = w.treads && !w.flying ? slopeAt(p.z, w.height(p.x, p.y - 0.21, p.z)) : null
+  const grounded =
+    !w.flying && (slope == null ? Math.abs(velocity.y) < 0.055 : Math.abs(velocity.y + velocity.z * slope) < 0.2)
   // Moving over a stair can give the collider a vertical speed even with
   // a supporting boot. Accept a real jump here, never at the apex.
   const stepSupport = !w.flying && w.stepY != null
@@ -235,6 +238,8 @@ export function walk(w, v) {
   }
   w.airTime = flight ? w.airTime + dt : 0
   let vy = kick ? 5.7 : velocity.y
+  // Follow the slope, and take off what gravity would add: nobody slides down it, standing or walking.
+  if (slope != null && !flight && !kick) vy = G * dt - vz * slope - clamp((height - 0.002) * 12, 0, 0.6)
   // A capsule catches on vertical lips above its center of curvature. A
   // short look-ahead lifts the front foot over walkable treads. Probe at
   // boot height and obey the next actual step, including a moving bridge.

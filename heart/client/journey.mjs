@@ -28,6 +28,7 @@ import { span } from '../sim/span.mjs'
 import { workbench } from './workbench.mjs'
 import { icon } from './marks.mjs'
 import { announce } from './new-parts.mjs'
+import { smallBody, wayHome } from './signposts.mjs'
 import { angles } from '../sim/math.mjs'
 import { done, kit, gateLabel, objective, objectivePoint, hasSight } from '../sim/trials.mjs'
 
@@ -73,7 +74,9 @@ export function journey(app) {
   control('sound', 'sound', '', '', 'Sound')
   pointers(app)
   if (app.visiting) return visit(app, control)
+  const byTouch = () => matchMedia('(pointer:coarse)').matches || innerWidth < 700
   let lastStamp = '',
+    told = '',
     waitingUntil = 0,
     awaitingScout = false
   const look = mode => {
@@ -197,7 +200,7 @@ export function journey(app) {
     if (l.info.garden) return yard.help()
     if (l.info.echoWalk) return pier.help()
     const info = l.info,
-      touch = matchMedia('(pointer:coarse)').matches || innerWidth < 700
+      touch = byTouch()
     dialog(
       app,
       'Training your companion',
@@ -298,8 +301,8 @@ export function journey(app) {
     text(
       'missionGoal',
       end
-        ? info.people.some(m => m.echo)
-          ? 'Look for your earlier builds on deck.'
+        ? app.ashore
+          ? wayHome(byTouch())
           : 'Your companion woke the island.'
         : info.cleared
           ? rollout[i] + '.'
@@ -377,6 +380,11 @@ export function journey(app) {
       if (l.info.arrival) {
         const intro = s.t < returnLift.wide && app.cam.wide
         body.classList.toggle('hush', intro)
+        // Once the ending has been seen to its end, and not over it.
+        if (!intro && s.t >= returnLift.wide && told !== s.epoch && app.ashore) {
+          told = s.epoch
+          app.toast('You woke the island! ' + wayHome(byTouch()), 9000)
+        }
         if (s.t < returnLift.clear) {
           app.input.clear()
           return
@@ -506,7 +514,7 @@ export function journey(app) {
             ? 'The keeper opens the gate. Bring the spark to the cradle.'
             : b.path === 'vent'
               ? 'The keeper opens this gate only for a friend from the bridge.'
-              : brief[4],
+              : smallBody(app.book, own(app).design) || brief[4],
         )
       const pocket = innerWidth < 760 || matchMedia('(pointer: coarse)').matches
       const sig = [

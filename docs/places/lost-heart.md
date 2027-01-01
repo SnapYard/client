@@ -61,6 +61,20 @@ Left and right feet take turns on every body: `heart/sim/stride.mjs` never lifts
 What the player does with the camera is followed at once.
 Wings have no weight against a person, so `heart/sim/elbow-room.mjs` says how far to the side a friend stands, and Pip draws the wings in when someone is beside them.
 
+## What the player is told
+
+`heart/client/signposts.mjs` has the lines beside the gate map that say what to do next.
+
+- In the vault, a body too big for the spark's way is told to open **Build**, then **My bodies**, and choose the small body that is saved there. That is the one that fetched the key, by the name the player gave it, or else another one that can fetch the spark.
+- Once the ending is over, the island says how to leave: **Esc** or a tap for the map, then **Back to the pier**. A visitor is told of **Leave visit**.
+- Back on Green Isle, `src/game/heart-news.ts` says once that **I** or the heart button opens the companion's Heart. Whoever has opened it is not told.
+
+## Landing and the bridge in Sky Canyon
+
+A flyer keeps the heading of its approach as it comes down. If a wing tip or a low brick reaches the ledge first, the body settles level until its feet are down: see `setDown` in `heart/sim/instinct.mjs` and `rest` in `heart/sim/creature.mjs`.
+A body whose wings hang below its feet is told so in the jack.
+The bridge that comes up afterwards is one even slope. Nobody steps off a ledge while it is still rising: see `slopeAt` and `behindEdge` in `heart/sim/grounds.mjs`.
+
 ## The friend in the vault
 
 In the Silent Vault there are two ways to the spark.

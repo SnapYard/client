@@ -118,6 +118,12 @@ function socketTip({ wings, trim }) {
     ? 'The high socket needs lift. Try longer wings or a lighter body.'
     : 'Short wings can’t climb to the socket. Fit a long wing on each side.'
 }
+/** Come down onto a spot with the heading of the approach. Turning to look at
+ * something right below never ends, and the bank of that turn holds the feet up. */
+function setDown({ pet, brain }, spot, pace) {
+  brain.bearing ??= pet.heading
+  return { ...face(pet, spot, 0, pace, brain.bearing), down: true }
+}
 function soar(w, m) {
   const { pet: a, brain: b } = m,
     p = a.rb.translation()
@@ -246,6 +252,8 @@ function soar(w, m) {
       )
     return cmd
   }
+  if (stopped(m, p) && b.airborne && near < touchdown)
+    return notify(w, m, 'I made it over, but my feet never touched down. Fit longer legs or raise my lowest parts.')
   if (stopped(m, p))
     return notify(
       w,
@@ -265,20 +273,17 @@ function soar(w, m) {
   }
   if (glide) {
     think(m, 'Gliding')
-    const cmd = face(a, b.pad || dest)
+    const pad = b.pad || dest
+    if (dist(p, pad) < 2.08) return setDown(m, pad, 1)
+    const cmd = face(a, pad)
     cmd.up = p.z > -66
     cmd.runway = cmd.up
-    cmd.down = dist(p, b.pad || dest) < 2.08
     return cmd
   }
   think(m, near < 4 ? 'Landing' : 'Climbing over the gorge')
   const cmd = flyTo(a, dest, level + a.a.stance + 2.4)
   cmd.runway = p.z > -66
-  if (near < 2.4) {
-    cmd.up = false
-    cmd.down = true
-  }
-  return cmd
+  return near < 2.4 ? { ...setDown(m, dest, 0.5), altitude: cmd.altitude } : cmd
 }
 export function task(w, m) {
   mind(m, 'task')

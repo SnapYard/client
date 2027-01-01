@@ -3,6 +3,7 @@ import { forkZ } from './lock-layout.mjs'
 
 import { doors, done, limits, stops } from './trials.mjs'
 import { still, walk } from './player.mjs'
+import { behindEdge } from './grounds.mjs'
 import { moveBody, gaitStep, sleep } from './creature.mjs'
 import { uphold } from './pedestal.mjs'
 import { dt, rotateGears } from './course.mjs'
@@ -325,7 +326,7 @@ export class Expedition extends ExpeditionCrew {
               ? still()
               : this.pier
                 ? walkTogether(m)
-                : m.input,
+                : behindEdge(this.opened, m.walker.body.translation(), m.input),
         )
       const cmd = this.locks
         ? inHall(this, m)

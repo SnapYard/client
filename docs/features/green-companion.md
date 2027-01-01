@@ -9,6 +9,7 @@ A guest can see the companion without opening that archive.
 ## Rebuilding, teaching and putting away
 
 The owner opens the Heart with **I** or the heart button.
+The first time back on Green Isle after the adventure, the game says so once.
 **Pieces → Heart Brick** and **Rebuild** enter the shared stud editor.
 Both workshops use the same placement, rotation, support and kit checks.
 There is one Heart and up to 128 pieces.

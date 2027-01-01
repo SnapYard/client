@@ -256,7 +256,9 @@ function balance(an, rot, wanted, speed, turn, fly) {
   // Alternate the recovery side. A single socket has no opposite foot
   // to absorb the angular momentum when its sole hits the ground.
   const pogo = a.soles.length === 1 && !a.wings.length ? ease(0.12, 0.76, effort) : 0
-  const trim = a.trim ? ease(0.02, 0.34, an.air) : 0
+  // Uneven lift tilts a body in the air. Once it rests on a low corner the
+  // wings carry nothing, so let it settle level and get its feet down.
+  const trim = a.trim ? ease(0.02, 0.34, an.air) * (1 - ease(0.15, 0.5, an.rest)) : 0
   // Reach toward the real mouth, including one mounted off the centerline.
   // At full bend the chassis can tip four degrees, never extend the teeth.
   const mouth = an.crouch > 0.35 * a.u && a.jaw ? gripOffset(a.jaw) : null

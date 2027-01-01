@@ -57,6 +57,7 @@ export function createAnimal(R, world, design, p, yaw = 0) {
     air: 0,
     contacts: 0,
     takeoff: 0,
+    rest: 0,
     speed: 0,
     effort: 0,
     wingPower: 0,
@@ -94,7 +95,7 @@ export function moveBody(an, p, yaw = 0) {
   an.heading = yaw
   an.crouch = 0
   an.takeoff = 0
-  an.air = 0
+  an.air = an.rest = 0
   an.flare = 0
   an.contacts = 0
   an.speed = 0
@@ -301,11 +302,15 @@ export function gaitStep(an, cmd) {
     limit = mix(3.7, 6.9, clamp(a.lift, 0, 1))
     grip = clamp(a.lift * 7, 0, 5)
   }
+  // Told to come down, yet hardly sinking: a wing tip or a low brick is on the
+  // ground and no foot is. Once it has settled it stays so until it is sent up or on.
+  const held = !an.onFloor && an.air > 0.2 && Math.abs(v.y) < 0.9
+  an.rest = down && (held || an.rest > 0.15) ? an.rest + dt : 0
   // Open the wing at takeoff and fold it once the feet have taken weight.
   // A short unloaded interval between footfalls must not make a runner flap.
   if (a.wings.length) {
-    const resting = !up && (an.onFloor || (an.air < 0.055 && an.fold > 0.7))
-    an.fold = mix(an.fold, resting ? 1 : 0, resting ? 0.038 : 0.115)
+    const folded = !up && (an.onFloor || (an.air < 0.055 && an.fold > 0.7))
+    an.fold = mix(an.fold, folded ? 1 : 0, folded ? 0.038 : 0.115)
   }
   // A short pair gives one visible kick, then holds a glide.
   const effort = a.lift > 0.85 ? (up ? 1 : 0.602) : 0.145 + 0.776 * (1 - ease(0.148, 0.344, an.air))

@@ -4,6 +4,7 @@ import { friendGate } from './friend-gate.mjs'
 import { span, spanEngine } from './span.mjs'
 import { doors, stairs } from './trials.mjs'
 import { xyz, ease } from './parts.mjs'
+import { rotation } from './math.mjs'
 import { staticWorld, surfaces } from './course.mjs'
 
 // The three open gate silhouettes repeat on the back of the waking island.
@@ -30,6 +31,22 @@ export function islandBounds() {
 
 export { stairs }
 export const bridgeTop = z => 4.8 + 4.8 * Math.min(1, Math.max(0, (-z - 66) / 43))
+/** How far the canyon's bridge climbs in a meter. Every section lies at this slope, so that there is no edge to trip over. */
+export const bridgeSlope = 4.8 / 43
+export const bridgePitch = Math.atan(bridgeSlope)
+/** The slope of the bridge under somebody, level in the last meter before it, and null away from it or while it is not up. */
+export const slopeAt = (z, ground) => {
+  if (ground == null || z > -65 || z < -110 || Math.abs(ground - bridgeTop(z)) > 0.02) return null
+  return z < -66 && z > -109 ? bridgeSlope : 0
+}
+/** Nobody steps off a ledge while the canyon's bridge is still on its way up: it would toss them about. */
+export function behindEdge(opened, p, v) {
+  const far = p.z < -87
+  const edge = far ? p.z > -109.95 && p.z < -107.5 : p.z < -65.05 && p.z > -67.5
+  if (!(opened[2] > 0 && opened[2] < 1) || !edge || p.y < bridgeTop(far ? -109 : -66) + 0.4) return v
+  const ahead = -(v.z * Math.cos(v.yaw) - v.x * Math.sin(v.yaw))
+  return ahead * (far ? -1 : 1) > 0 ? { ...v, x: 0, z: 0 } : v
+}
 export const drainWidth = 1.14
 export const drainHeight = 0.75
 export const wallWidth = 32
@@ -141,11 +158,13 @@ export function shutters() {
     blocks.push({
       gate: 3,
       x: 0,
-      y: bridgeTop(z) - 0.28,
+      y: bridgeTop(z) - 0.28 / Math.cos(bridgePitch),
       z,
       w: 8,
       h: 0.56,
-      d: 43 / 24 + 0.015,
+      // Long enough for the tilted ends to leave no crack at a ledge.
+      d: (43 / 24 + 0.07) / Math.cos(bridgePitch),
+      pitch: bridgePitch,
       type: 'drawbridge',
       i,
     })
@@ -205,7 +224,11 @@ export function buildGrounds(R, world) {
   const course = staticWorld(R, world, 'complex', false, masonry())
   course.span = spanEngine(R, world)
   course.moving = shutters().map(b => {
-    const rb = world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(b.x, b.y, b.z))
+    const rb = world.createRigidBody(
+      R.RigidBodyDesc.kinematicPositionBased()
+        .setTranslation(b.x, b.y, b.z)
+        .setRotation(rotation(0, b.pitch ?? 0)),
+    )
     world.createCollider(R.ColliderDesc.cuboid(b.w * 0.5, b.h * 0.5, b.d * 0.5).setFriction(0.55), rb)
     return { b, rb }
   })

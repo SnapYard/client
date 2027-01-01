@@ -79,11 +79,12 @@ const eager = () => {
     },
   })
 }
-// Whoever plays a scene has seen the box of first steps and has been told where there is to sail or ride, so neither is in a picture
+// Whoever plays a scene has seen the box of first steps and has been told where there is to sail or ride and how a Heart opens, so none of it is in a picture
 // or covers anything: `newcomer` in scenes.mjs asks for both.
 const settled = () => {
   if (!location.protocol.startsWith('http')) return
-  for (const what of ['first-steps', 'voyage', 'trek']) localStorage.setItem(`snapyard-found-${what}`, 'yes')
+  for (const what of ['first-steps', 'voyage', 'trek', 'pip-heart'])
+    localStorage.setItem(`snapyard-found-${what}`, 'yes')
 }
 // Every page of every player gets them: scenes open more browsers for those who join.
 {

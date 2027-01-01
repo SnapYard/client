@@ -2,6 +2,7 @@ import * as T from 'three'
 import { $ } from './input.mjs'
 
 import { icon } from './marks.mjs'
+import { bridgeTop } from '../sim/grounds.mjs'
 
 function control(id, pic, caption, hotkey = '', title = caption) {
   const b = $(id)
@@ -36,7 +37,7 @@ const bound = new T.Box3(),
 function pointSurface(ray, boxes) {
   let distance = Infinity,
     floor = null
-  for (const { x, y, z, w, h, d } of boxes) {
+  for (const { x, y, z, w, h, d, pitch } of boxes) {
     bound.min.set(x - w / 2, y - h / 2, z - d / 2)
     bound.max.set(x + w / 2, y + h / 2, z + d / 2)
     if (bound.containsPoint(ray.origin) || !ray.intersectBox(bound, contact)) continue
@@ -44,6 +45,7 @@ function pointSurface(ray, boxes) {
     if (range >= distance) continue
     distance = range
     floor = ray.direction.y < 0 && Math.abs(contact.y - bound.max.y) < 1e-5 ? contact.clone() : null
+    if (floor && pitch) floor.y += bridgeTop(floor.z) - bridgeTop(z)
   }
   return { distance, floor }
 }
