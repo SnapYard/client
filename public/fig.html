@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b36">
+<title>Fig learns • A tiny neural pet</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e39;--muted:#accaca;--paper:#fff9e8;--mint:#75edce;--gold:#ffce5a}
+html,body{margin:0;color:var(--paper);background:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;font-weight:620}
+body{min-height:100svh;display:grid;grid-template-columns:62fr 38fr}
+button{appearance:none;cursor:pointer;touch-action:manipulation;font:inherit;color:inherit;white-space:nowrap;background:none;border:0;padding:0}
+button:hover{filter:brightness(1.06)}button:active{transform:translateY(2px)}
+button:focus-visible,summary:focus-visible{outline:3px solid #fc6352;outline-offset:3px}
+button,summary{transition:filter .18s,transform .18s}
+h1,h2,p{margin:0}svg{vertical-align:middle}
+main{display:flex;flex-direction:column;min-width:0;background:var(--paper);color:var(--ink)}
+.stage{position:relative;flex:auto;overflow:hidden;isolation:isolate;min-height:275px}
+#world{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+h1{font-size:clamp(32px,4.6vw,80px);font-weight:960;letter-spacing:-.068em;line-height:1.15}
+.brand{position:absolute;top:4%;left:5.3%;display:flex;align-items:center;gap:10px}
+.brand svg{width:clamp(30px,3.6vw,65px);height:auto;fill:#e64d3a}
+#replay{display:flex;align-items:center;gap:.42em;border-radius:2em;min-height:42px;background:#fff9e8;color:var(--ink);padding:.66em 1.12em;position:absolute;right:4.5%;top:5.2%;font-size:clamp(13px,1.3vw,28px);font-weight:850;box-shadow:0 3px 0 #132e3c30}
+#replay svg, #reset svg{width:1.2em}
+#verdict{position:absolute;bottom:5.2%;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--paper);background:#102b36f7;border-radius:25px;padding:.57em 1.1em; font-size:clamp(14px,1.6vw,28px);letter-spacing:-.02em;line-height:1.2;box-shadow:0 4px 0 #102b3626}
+.controls{display:flex;align-items:center;gap:1.2vw;padding:clamp(17px,2.4vw,48px) 4.5% clamp(21px,2.6vw,56px)}
+.controls b{font-size:clamp(17px,1.7vw,32px);font-weight:880;letter-spacing:-.04em}
+.teach{display:flex;justify-content:center;align-items:center;gap:.42em;font-weight:850;letter-spacing:-.02em;font-size:clamp(16px,1.65vw,34px);border-radius:15px;min-height:50px;padding:.74em 1em;flex:1;background:var(--gold);box-shadow:0 4px #df9838}
+.teach svg{width:1.35em;height:1.35em}
+#friend{background:var(--mint);box-shadow:0 4px #389d91}
+aside{overflow:hidden;padding:clamp(22px,3vw,60px) 8.1%;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.25vh,36px)}
+header,.strip{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:clamp(26px,2.65vw,55px);font-weight:890;letter-spacing:-.047em}
+#reset{display:flex;align-items:center;gap:.36em;font-size:clamp(14px,1.08vw,24px);padding:12px 1px;color:var(--muted)}
+#net{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.network{width:100%;position:relative;aspect-ratio:1.58;margin:0 -1.6%;max-height:43svh}
+.network button{position:absolute;left:1.6%;height:21%;width:31%;text-align:left;padding-left:3.2%;font-size:clamp(13px,1.18vw,25px);border-radius:10px;background:#1d424a;color:#e8f8fa;border:1px solid #426167;font-weight:730;letter-spacing:-.02em}
+.network button[aria-pressed=true]{background:#28534f;border-color:#5ac3b0;color:var(--mint)}
+.network button[aria-pressed=true]::after{content:"✓";position:absolute;right:7%}
+#roll{top:10%}#wave{top:39.5%}#rain{top:69%}
+.caption,details,p.note{color:var(--muted);font-size:clamp(14px,1.14vw,24px);line-height:1.46;font-weight:540}
+.strip{font-weight:780;letter-spacing:-.027em;font-size:clamp(17px,1.55vw,32px)}
+#prob{font-size:clamp(23px,2.3vw,46px);color:var(--mint);font-variant-numeric:tabular-nums}
+.gauge{height:clamp(10px,1.1vw,20px);background:#2d4f59;border-radius:10px;position:relative;margin:.55em 0 .7em}
+#meter{height:100%;border-radius:10px;background:var(--mint);transition:width .48s ease}
+.gauge:after,#last{position:absolute;content:"";top:-17%;height:134%;width:3px;border-radius:2px;background:#102b36;left:50%}
+#last{background:var(--paper);display:none}
+#readout{min-height:2.92em}
+details{border-top:1px solid #ffffff29;padding-top:1.05em}
+summary{cursor:pointer;color:#e7f7ef;font-weight:750;list-style:none}
+summary::after{content:"+";float:right;font-weight:880}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0}
+#diff{color:var(--gold)}
+@media(max-aspect-ratio: 8/7), (max-width:780px){
+body{display:block}
+.stage{height:clamp(260px,80vw,56svh);min-height:0}
+.controls{gap:10px;padding:14px 5% 18px}
+.controls b{display:none}
+.teach{font-size:clamp(16px,3.8vw,22px);border-radius:12px}
+aside{padding:13px 6% 24px;gap:8px}
+.network{width:100%;max-width:530px;height:clamp(175px,54vw,28svh);margin:0 auto;align-self:center}
+.network button{left:0;height:22%;width:32%;font-size:clamp(13px,3.3vw,17px);min-height:36px}
+h2{font-size:25px}.caption,p.note,details{font-size:14px}
+#verdict{font-size:clamp(13px,3.7vw,19px)}
+#readout{min-height:0}
+.brand{gap:6px}#replay{top:4%;min-height:36px}
+}
+@media(min-aspect-ratio: 8/7) and (min-width:781px) and (max-height:535px){aside{padding:10px 5%;gap:5px}.network{max-height:40svh}.caption,details,p.note{font-size:12px}h2{font-size:22px}details{padding-top:6px}.controls{padding:11px 4% 15px}.teach{padding:.45em}.controls b{display:none}#reset{padding:9px 0}#readout{min-height:0}}
+@media(max-width:350px){.teach{padding:.55em;font-size:15px}.network button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:570px) and (max-height:745px){.stage{height:40svh}.network{height:24svh}aside{padding-top:7px;gap:4px}.controls{padding:9px 5% 13px}.teach{min-height:44px;padding:.55em 1em}#reset{padding:7px 0}#readout{font-size:13px}details{padding-top:8px}}
+[hidden]{display:none!important}
+:root{color-scheme:dark}
+.brand,#verdict{pointer-events:none}
+#verdict{max-width:97%;text-align:center}
+#replay[disabled]{display:none}
+#reset{min-height:44px}
+aside{padding-inline:7%;gap:clamp(11px,2.1svh,31px)}
+#cueTip{font-size:clamp(14px,1.15vw,22px);color:#d7eeeb}
+#cueTip b{color:var(--mint)}
+.network{aspect-ratio:1.82;min-height:178px;max-height:38svh;margin:0 auto}
+.network button{width:35.5%;left:0;transform:translateY(-50%);min-height:44px;height:23%;display:flex;gap:.22em;align-items:center;justify-content:space-between;padding:0 2%;font-size:clamp(13px,1.14vw,23px);border-radius:12px}
+.network button:active{transform:translateY(calc(-50% + 2px))}
+#roll{top:20.5%}#wave{top:50%}#rain{top:79.5%}
+.network button[aria-pressed=true]::after{content:none}
+.network button[aria-pressed=true]{background:#254c4b}
+.knob{--travel:1.14em;background:#526e76;color:#fff;border-radius:2em;height:1.45em;width:2.86em;flex-shrink:0;position:relative;pointer-events:none}
+.knob::before,.knob::after{position:absolute;top:50%;transform:translateY(-50%)}
+.knob::before{content:"Off";font-size:.76em;right:.32em;font-weight:880;line-height:1}
+.knob::after{content:"";width:1.01em;height:1.01em;background:#fff;border-radius:50%;left:.23em;transition:left .16s ease-out}
+[aria-pressed=true] .knob{background:var(--mint);color:var(--ink)}
+[aria-pressed=true] .knob::before{content:"On";left:.42em;right:auto}
+[aria-pressed=true] .knob::after{background:#153a40;left:1.63em}
+#net{pointer-events:auto;touch-action:manipulation}
+details{padding-top:.74em;font-size:clamp(14px,1.1vw,21px)}
+summary{line-height:1.45;list-style:none;min-height:30px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+#guide summary{font-size:1.12em;letter-spacing:-.02em;font-weight:845}
+#guide ol{padding:0;margin:10px 0 3px;display:grid;gap:.55em;list-style:none;counter-reset:step;line-height:1.38}
+#guide li{display:flex;align-items:flex-start;gap:.65em;color:#d4e6e8}
+#guide li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;flex-shrink:0;width:1.52em;height:1.52em;background:#234c54;color:var(--mint);font-weight:900;font-size:.91em;border-radius:50%}
+#guide b{color:var(--paper);font-weight:800}
+#guide .ball{color:var(--gold)}#guide .hello{color:var(--mint)}
+#guide[open]{border:0;padding-top:0}
+#readout{line-height:1.36;min-height:0}
+#inspect{width:100%;min-height:48px;display:flex;align-items:center;text-align:left;justify-content:space-between;border-radius:11px;padding:.67em .85em;white-space:normal;gap:.5em;font-size:clamp(14px,1.06vw,22px);line-height:1.4;background:#193c46}
+#inspect:hover,.network button:hover{box-shadow:inset 0 0 0 1px var(--mint)}
+#inspect::after{content:"›";margin-left:auto;color:var(--mint);font-size:1.55em;line-height:1}
+#inspect b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold);display:block}
+#inspect span{font-weight:740;display:block}#inspect .key{font-size:.9em;color:#afcfce}
+#guide + details{margin-top:-3px}
+dialog{border:1px solid #396269;padding:0;border-radius:20px;color:var(--paper);background:#102e38;width:min(96vw,550px);max-height:90svh;overscroll-behavior:contain;font-size:16px}
+dialog::backdrop{background:#031b26ad;backdrop-filter:blur(4px)}
+dialog header{position:sticky;top:0;background:#102e38;z-index:1;padding:16px 20px 10px}
+dialog h2{font-size:24px}
+dialog button{font-size:15px;background:#28505a;padding:0 .95em;border-radius:9px;min-height:44px}
+dialog p{color:#cbe4e2;font-size:14px;line-height:1.45;padding:0 20px 14px}
+table{font-variant-numeric:tabular-nums;width:100%;border-spacing:0;font-size:clamp(13px,3.6vw,16px)}
+th,td{text-align:right;padding:.46em .77em;border-bottom:1px solid #fff1;white-space:nowrap}
+th:first-child{text-align:left;padding-left:20px}td:last-child,th:last-child{padding-right:20px}
+td{font-weight:600}thead th{position:sticky;top:70px;background:#224754;color:#b7eae1}
+tbody tr[data-current]{background:#2a514e;color:var(--gold)}
+tbody tr[data-flash] td:last-child{color:var(--mint)}
+dialog footer{padding:14px 20px 19px;font-size:14px;color:#d2e3df;font-weight:500}
+@media(min-width:781px) and (min-aspect-ratio:8/7){
+main{position:sticky;top:0;height:100svh;min-height:335px}
+aside{padding-block:clamp(15px,3vh,40px)}
+.network{max-height:clamp(178px,34svh,370px)}
+}
+@media(min-width:781px) and (max-width:1050px) and (min-aspect-ratio:8/7){
+body{grid-template-columns:58fr 42fr}.network button{font-size:12.5px}.controls b{display:none}aside{padding-inline:5.2%}
+}
+@media(max-aspect-ratio:8/7),(max-width:780px){
+.network{height:clamp(168px,48vw,245px);min-height:168px;margin:0 auto}
+.network button{font-size:clamp(12px,3.5vw,16px);width:35.5%;padding:0 1.7%}
+aside{padding:11px 5% 22px;gap:8px;max-width:680px;margin:auto}
+#guide ol{margin-top:.34em;gap:.42em}
+#guide li{line-height:1.4}
+#inspect{padding:.62em .85em}
+#inspect .key{font-size:.86em}
+details{padding-top:.6em}
+#guide + details{margin-top:0}
+}
+@media(max-height:730px) and (min-aspect-ratio:8/7) and (min-width:781px){
+aside{padding-block:12px;gap:8px}details{font-size:14px}
+#inspect{padding:.44em .8em}.network{max-height:31svh}
+}
+@media(max-width:370px){
+.network button{font-size:11.8px}#guide li{font-size:13px}#cueTip{font-size:13px}h2{font-size:23px}
+}
+@media(max-height:530px) and (min-aspect-ratio:8/7) and (min-width:781px){
+aside{gap:5px;padding-block:6px}#cueTip,details,#inspect{font-size:13px}
+#guide ol{gap:5px;margin-top:4px}#guide li{font-size:12px}#reset{min-height:36px}.network{min-height:155px}
+}
+@media(prefers-reduced-motion:reduce){.knob::after{transition:none}}
+
+#inspect .key{margin-left:auto;white-space:nowrap}
+#inspect::after{margin-left:0}
+@media(max-width:480px){
+  .stage{height:clamp(203px,35.5svh,76vw)}
+  #verdict{bottom:4%}
+  .controls{padding:10px 5% 14px}
+  .teach{min-height:45px;padding:.6em .8em}
+  aside{gap:5px;padding:6px 5% 12px}
+  .network{height:clamp(156px,21.5svh,194px);min-height:156px}
+  #guide ol{gap:5px;margin-top:4px}
+  #guide[open]{margin-bottom:4px}
+  .network button{min-height:44px}
+  #inspect{min-height:44px;padding:.52em .74em}
+  h1{font-size:clamp(24px,7.7vw,32px)}
+  .brand svg{width:clamp(24px,7.5vw,32px)}
+  #replay{padding:.48em .83em;min-height:37px}
+  th,td{padding:.53em .33em}
+  th:first-child{padding-left:12px}
+  td:last-child,th:last-child{padding-right:12px}
+}
+@media(max-width:350px){
+  #guide li{font-size:12.5px}
+  #guide summary{min-height:24px}
+  .stage{height:192px}
+  #replay{font-size:12px}
+  #verdict{bottom:3%;padding:.46em 1em}
+  .controls{padding:8px 4.6% 12px}
+  aside{gap:3px;padding-block:4px}
+  .network{height:150px;min-height:150px}
+  dialog{max-width:97vw}
+}
+@media(min-width:481px) and (max-aspect-ratio:8/7){.stage{height:min(58vw,43svh)}.network{height:min(35vw,21svh)}}
+
+#how h3{font-size:1.1em;margin:1.1em 0 0;color:var(--paper)}
+#how a{color:var(--mint);text-underline-offset:3px}
+#starter{font:inherit;font-size:max(16px,.95em);color:var(--paper);display:block;width:100%;resize:vertical;background:#0d252f;border:1px solid #406871;border-radius:.5em;margin:.8em 0;padding:.6em}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.84em;margin:.45em 0 1em}
+#copy{border-radius:9px;padding:0 .86em;min-height:44px;background:var(--mint);color:var(--ink);font-weight:840}
+@media(max-width:350px){#guide ol{gap:1px;margin-top:1px}#guide summary{min-height:22px}}
+</style>
+<main>
+<div class="stage">
+<canvas id="world" aria-label="A red fox in a coastal garden, between a yellow ball and a waving green robot."></canvas>
+<div class="brand"><svg viewBox="0 0 32 31" aria-hidden="true"><path d="M2 3 11 7 21 7 30 3 30 20 16 30 2 20Z"/><path fill="#fff9e8" d="M2 15 10 15 16 20 22 15 30 15 30 20 16 30 2 20Z"/><path fill="#16343b" d="M8 12h4v5H8zm12 0h4v5h-4zm-8 8h8l-4 4z"/></svg><h1>Fig learns</h1></div>
+<button id="replay" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6"/></svg>Run again</button>
+<div aria-live="polite" id="verdict">Pick Fig’s first lesson</div>
+</div>
+<div class="controls" role="group" aria-label="Teach Fig">
+<b>Teach Fig</b>
+<button id="ball" class="teach" aria-label="Teach Fig to play ball"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.45"><circle cx="16" cy="16" r="13"/><path d="M3 14C13 14 20 9 18 3M13 28Q9 13 28 11M17 15Q28 19 25 25"/></svg>Play ball</button>
+<button id="friend" class="teach" aria-label="Teach Fig to say hello"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 28 5 18Q-1 11 5 6T16 9Q21 1 27 6T27 17Z"/></svg>Say hello</button>
+</div>
+</main>
+<aside aria-labelledby="head">
+<header><h2 id="head">Inside Fig’s head</h2>
+<button id="reset" title="Clear lessons and restore the first scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 7h14M7 7l1 13h8l1-13M9 7V4h6v3M11 11v5M14 11v5"/></svg>Reset</button></header>
+<p class="note" id="cueTip">Tap <b>Rolling</b> to <span id="toggleVerb">stop</span> the ball. Tap again to <span id="reverseVerb">start</span>.</p>
+<div class="network" role="group" aria-label="Change the scene">
+<canvas id="net" aria-label="Three inputs feed four hidden neurons and one output. Use the weights button for a table of values."></canvas>
+<button id="roll" type="button" aria-pressed="true" aria-label="Rolling" aria-description="Turn ball movement on or off.">Rolling<span class="knob" aria-hidden="true"></span></button>
+<button id="wave" type="button" aria-pressed="true" aria-label="Waving" aria-description="Turn the robot’s wave on or off.">Waving<span class="knob" aria-hidden="true"></span></button>
+<button id="rain" type="button" aria-pressed="false" aria-label="Rain" aria-description="Turn rain on or off.">Rain<span class="knob" aria-hidden="true"></span></button>
+</div>
+<section id="result" hidden>
+<div class="strip"><span>Friendly score</span><span id="prob">—</span></div>
+<div class="gauge" aria-hidden="true"><div id="meter"></div><i id="last"></i></div>
+<p class="caption" id="readout" aria-live="polite"></p>
+</section>
+<details id="guide" open><summary>Quick guide</summary>
+<ol>
+<li><span>Teach <b class="ball">Play ball</b> or <b class="hello">Say hello</b>.</span></li>
+<li><span>Tap a line to see its weight change.</span></li>
+<li><span>Try <b>Rain</b>. Does Fig remember?</span></li>
+</ol>
+</details>
+<button id="inspect" aria-haspopup="dialog" aria-controls="values"><span><span id="weightTitle">Explore the weights</span><b id="diff" aria-live="polite"></b></span><span id="weightLabel" class="key">21 values</span></button>
+<details id="how"><summary>How does Fig learn?</summary>
+<p>A lesson changes the strength of connections, called weights. The gold pulses travel backward as Fig learns from the difference between your lesson and the Friendly score. This is backpropagation.</p>
+<p>The three switches feed four hidden neurons. Their signals combine into one Friendly score. At 50% or higher Fig visits the robot. Below 50% Fig plays ball.</p>
+<p>Thicker lines have stronger weights. Mint lines show positive weights and violet lines show negative weights. Each lesson also practices your latest example for other scenes.</p>
+<p>Try teaching “Say hello” in sunshine and “Play ball” in rain. Switch back to sunshine. What does Fig remember? Run again tests without teaching. Reset clears the lessons and puts Fig back in the middle.</p>
+<h3>Build your own</h3>
+<p>Give your coding agent this prompt or read <a href="https://github.com/SnapYard/client/blob/main/public/fig.html" target="_blank" rel="noopener noreferrer">Fig’s source</a>. Fig runs entirely in this tab.</p>
+<textarea aria-label="Prompt to build a neural pet" id="starter" rows="5" readonly>Make a tiny offline game in a single HTML file. Draw a fox between a ball and a robot in a seaside garden. Show a short guide. Keep the fox in the middle until the player first teaches “Play ball” or “Say hello”. Let me switch Rolling, Waving and Rain on or off. Stopping the ball should freeze it.
+
+Feed the three switches into four tanh neurons and one sigmoid Friendly score. Use backpropagation to train both layers. At 50% or higher the fox visits the robot. Otherwise it plays ball. Only the network’s prediction may choose the destination. Show a changed connection before and after each lesson and let me inspect all 16 weights and five biases.
+
+Teach hello in sunshine and play ball in rain. Switch back to sunshine. Can the fox remember both? Rehearse earlier examples if needed. Run again should never train. Reset should clear the lessons and wait in the middle. Use no libraries, servers or API keys.</textarea>
+<div class="actions"><button id="copy" type="button" aria-live="polite">Copy prompt</button><a href="https://snapyard.org/contribute.html" target="_blank" rel="noopener noreferrer">Build with Snapyard</a></div>
+</details>
+</aside>
+<dialog id="values" aria-labelledby="valuesHeading">
+<header><h2 id="valuesHeading">Fig’s weights</h2><button id="dismiss" type="button" autofocus>Close</button></header>
+<p id="explain"></p>
+<table><thead><tr><th scope="col">Connection</th><th id="prior" scope="col">Before</th><th scope="col">Now</th></tr></thead><tbody id="rows"></tbody></table>
+<footer>Each neuron has a starting value called a bias. Those five values and the 16 lines in the diagram make 21 trainable numbers.</footer>
+</dialog>
+<script>
+'use strict'
+// Fig is a small, standalone experiment. All parameters live in this page.
+const $=id=>document.getElementById(id), cues=['roll','wave','rain']
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const T=()=>performance.now()/1000
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t
+function smooth(x){let q=clamp(x);return q*q*(3-2*q)}
+const initial=()=>[.7,-.3,.5, -.2,.6,-.4, .3,.5,.6, .5,-.5,-.7, -.1,.2,-.1,.15, -.22,.25,-.09,.06,-.28]
+let w=initial(), scene=3, examples=new Map()
+function forward(bits,p=w){
+ const x=[bits&1,bits>>1&1,bits>>2&1]
+ const h=[0,1,2,3].map(j=>Math.tanh(x.reduce((v,a,i)=>v+a*p[3*j+i],p[12+j])))
+ const z=h.reduce((v,a,j)=>v+a*p[16+j],p[20])
+ return {x,h,score:1/(1+Math.exp(-z))}
+}
+// Binary cross-entropy gradient. Read every derivative from the same weights.
+function gradient(bits,y){
+ const {x,h,score}=forward(bits), e=score-y, g=Array(21).fill(0)
+ g[20]=e
+ for(let j=0;j<4;j++){
+   g[16+j]=e*h[j]
+   const d=e*w[16+j]*(1-h[j]*h[j])
+   g[12+j]=d
+   for(let i=0;i<3;i++) g[3*j+i]=d*x[i]
+ }
+ return g
+}
+function teach(y){
+ examples.set(scene,y)
+ const start=w.slice()
+ // Fit the current example and rehearse the others. No table lookup at decision time.
+ const data=[...examples, [scene,y]]
+ // If training gets stuck, try a few fresh starts on the same examples.
+ // Only keep a new network if it lowers the worst error across the set.
+ let best=w.slice(), bestLoss=Infinity, seed=5143
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2147483648-1)
+ for(let attempt=0;attempt<8 && bestLoss>.45;attempt++){
+   if(attempt)w=initial().map(()=>random()*1.1)
+   const velocity=w.map(()=>0)
+   for(let step=0;step<350;step++){
+     const total=Array(21).fill(0)
+     let loss=0
+     for(const [mask,target] of data){
+       loss=Math.max(loss,Math.abs(forward(mask).score-target))
+       gradient(mask,target).forEach((v,k)=>total[k]+=v)
+     }
+     if(loss<bestLoss){best=w.slice();bestLoss=loss}
+     if(loss<.175)break
+     for(let k=0;k<w.length;k++){
+       velocity[k]=(step<96?0:.86)*velocity[k]+.68*total[k]/data.length
+       w[k]-=velocity[k]
+     }
+   }
+ }
+ w=best
+ return start
+}
+</script>
+
+<script>
+const tau=2*Math.PI,{sin,cos,abs,PI}=Math
+let c,now=0,motion=0,learnAt=-100,runAt=-100,choice=null,decision=null,prev=null,verdict='',homeFrom=null,homeP=0,ballPhase=0,links=[]
+const ctx=id=>$(id).getContext('2d')
+function screen(id){
+ let e=$(id),b=e.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3)
+ let W=Math.round(b.width*d),H=Math.round(b.height*d)
+ if(e.width!==W||e.height!==H){e.width=W;e.height=H}
+ c=ctx(id);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H)
+ c.scale(d,d)
+ return [b.width,b.height]
+}
+function box(x,y,w,h,col,r=0){
+ c.fillStyle=col;if(!r){c.fillRect(x,y,w,h);return}
+ c.beginPath();c.roundRect(x,y,w,h,r);c.fill()
+}
+function oval(x,y,w,h,col){
+ c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fillStyle=col;c.fill()
+}
+function path(a,col,stroke=0){
+ c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1])
+ if(stroke){c.lineWidth=stroke;c.lineJoin='round';c.lineCap='round';c.strokeStyle=col;c.stroke()}
+ else{c.closePath();c.fillStyle=col;c.fill()}
+}
+function grad(y,y2,from,to){let g=c.createLinearGradient(0,y,0,y2);g.addColorStop(0,from);g.addColorStop(1,to);return g}
+function here(x,y,s=1,a=0){c.save();c.translate(x,y);c.scale(s,s);c.rotate(a)}
+function done(){c.restore()}
+function hash(i){let r=sin(45.888*i+12)*6356;return r-Math.floor(r)}
+function heart(x,y,s,col='#ff5a60'){
+ here(x,y,s);path([-12,-3,-12,-8,-7,-12,-3,-12,0,-8,3,-12,7,-12,12,-8,12,-3,0,10],col)
+ box(-8,-9,4,3,'#ffdebd',1);done()
+}
+function shrub(x,y,s){
+ here(x,y,s);oval(0,0,47,10,'#52865460')
+ for(let i=0;i<3;i++){
+ let a=(i-1)*23,b=i===1?-14:0
+ oval(a,b-16,23,19,'#217b58');oval(a,b-23,21,17,i===1?'#469e4c':'#56aa53')
+ oval(a-3,b-29,14,11,'#92c943')
+ oval(a-8,b-34,5,3,'#cee967')
+ }done()
+}
+function tree(x,y,s){
+ here(x,y,s);oval(8,3,69,14,'#295f5944');box(-11,-131,23,132,'#923f29',5)
+ box(-11,-120,9,118,'#d47b42',4)
+ path([0,-35,-30,-69], '#a54b23',9)
+ for(let k=0;k<3;k++){
+  const r=73-k*13,Y=-52-k*42
+  c.save();c.translate(0,Y);c.rotate(.014*sin(motion*1.8+k*.53))
+  path([-r,0,-2,-104,r,0,28,15,-33,15],k<1?'#127466':'#279064')
+  path([-r,0,-2,-104,0,10,-33,15],k<1?'#349454':'#48ad54')
+  path([-r,-3,-2,-104,-r*.42,-15],k<1?'#6bbb54':'#a5d949')
+  done()
+ }done()
+}
+function scenery(W,H){
+ const wet=!!(scene&4),t=motion
+ box(-900,-850,1800,1050,grad(-275,-40,wet?'#74aec5':'#68cafa',wet?'#c3dbda':'#ffeebd'))
+ for(let i=0;i<8;i++){
+  here((i*259+t*4*(1+hash(i)))%2100-950,-97-hash(i+17)*102,.66+hash(i*42))
+  oval(0,0,88,13,'#fff9e5a0');oval(0,-13,47,24,'#fff9e5c4');oval(-42,-9,22,13,'#fff9e5b0');done()
+ }
+ for(let i=0;i<17;i++){
+  let x=i*95-740,h=21+hash(62+i)*50
+  path([x-125,-62,x-25,-67-h,x+31,-67-h,x+85,-60],i%2?'#6fbca9':'#7cc4b7')
+  path([x-125,-62,x-25,-67-h,x-8,-67-h,x-58,-62],'#a5d6b1')
+ }
+ box(-900,-65,1800,166,grad(-65,38,wet?'#529bb4':'#45b3cd','#8bf2da'))
+ for(let i=0;i<55;i++)box(-580+hash(492+i)*1120+4*sin(i+t),-62+hash(55+i)*74,10+hash(i)*31,1.1+hash(i)*1.1,'#f0fff697',1)
+ // Lighthouse with a handrail, stripes and a lit window.
+ here(50,-86,.68);oval(0,19,130,12,'#d8fdd4')
+ path([-125,18,-64,-17,33,-13,61,19],'#91865e');path([-91,0,-65,-22,31,-17,45,-3],'#93c554')
+ path([-23,-9,-16,-99,16,-99,23,-9],'#fff9e9')
+ box(-18,-78,36,19,'#ed6040');box(-21,-42,42,18,'#ed6040');box(-4,-81,8,12,'#294d5e',2)
+ box(-22,-126,44,27,'#264d59');box(-15,-122,13,18,'#ffd86d');box(2,-122,13,18,'#feee8b')
+ box(-27,-101,54,5,'#1e6269');path([-27,-126,0,-145,27,-126],'#d64d39')
+ path([0,-143,0,-155],'#2a434a',3);box(-7,-20,15,11,'#7e4641',3)
+ tree(-65,-12,.44);tree(34,-9,.38);done()
+ // Meadow and fork in the path.
+ path([-900,50,-460,-9,-295,-36,44,6,329,-16,900,21,900,760,-900,760],grad(-10,223,'#a7cd4e','#8ac64b'))
+ for(let j=0;j<85;j++){
+  const x=hash(j*8)*1100-550,y=15+hash(j+85)*370
+  oval(x,y,16+hash(44+j)*55,4+hash(73+j)*18,j%2?'#73b9405c':'#c2d84c55')
+ }
+ for(let side of [-1,1]){
+  let u=side
+  here(0,0);c.scale(side,1)
+  for(let i=0;i<8;i++){
+   const x=86+i*53,y=-14+i*3
+   box(x,y-5,52,22,'#a87747',3);box(x-2,y-11,54,9,'#ebae67',2)
+   box(x+37,y-28,12,54,'#aa6f4a',3);box(x+36,y-28,11,50,'#ec9e59',3);box(x+36,y-30,14,6,'#ffe495',2)
+  }
+  for(let i=0;i<8;i++)shrub(110+65*i,25-i%3*8,.4+.52*hash(i+6+side))
+  tree(385,42,1.3);tree(300,11,.97);tree(469,12,1.9);tree(243,-8,.72)
+  shrub(379,74,1.17);shrub(311,89,.76)
+  path([-14,405,-15,174,120,82,154,60,199,72,181,106,65,185,101,405], '#e0b04d')
+  path([-14,405,-15,169,130,71,165,59,203,77,55,179,94,405],'#f7d787')
+  oval(189,82,96,34,'#ddae53');oval(189,77,96,35,'#ffe098')
+  done()
+ }
+ for(let i=0;i<83;i++){
+  let x=hash(i+37)*1040-520,y=18+hash(i+241)*318
+  if((y<120&&abs(x)<295)||(abs(x)<95&&y>98)||(abs(x)<241&&y<195))continue
+  if(i%3){path([x-6,y-5,x,y+2,x+4,y-9],'#489a46',3)}
+  else{
+   for(let k=0;k<5;k++)oval(x+5*cos(k*tau/5),y+5*sin(k*tau/5),4,4,i%2?'#fff5e8':'#ff8b62')
+   oval(x,y,3,3,'#ffb41b')
+  }
+ }
+ for(let x of [-1,1]){shrub(x*428,311,2.4);shrub(x*339,349,1.9);shrub(x*235,344,1.84)}
+}
+
+function robot(great){
+ const swing=!!(scene&2),t=motion
+ here(207,80,.85);oval(1,0,68,11,'#8352174d')
+ for(let i of [-1,1]){box(i*20-11,-39,21,32,'#213e49',6);box(i*20-18,-16,32,16,'#1b6768',5);box(i*20-18,-16,32,10,'#49d4b9',5)}
+ c.translate(0,sin(t*2)*2)
+ box(-38,-81,76,57,'#125965',9);box(-38,-83,74,46,'#139e92',8);box(-33,-69,56,22,'#58e3b7',4)
+ box(-40,-89,78,18,'#ea793a',6);box(-41,-89,77,13,'#ffbf4f',5)
+ for(let i of [-1,1]){
+  here(i*39,-66,1,(i<0?1:-1)*(i>0&&swing?2.38+.34*sin(t*6):.34))
+  box(-8,0,16,34,'#153d4a',4);box(-13,10,26,30,'#0e686f',6)
+  box(-13,10,25,25,'#2fc9aa',5);box(-10,12,11,6,'#98ebbc',3);box(6,29,15,14,'#1fa89e',5);done()
+ }
+ here(-6,-116,1,great?-.17:sin(1.4*t)*.04)
+ path([0,-36,0,-62],'#174954',6);oval(0,-61,9,9,'#eb6924');oval(-3,-65,5,4,'#ffe384')
+ box(-56,-37,112,77,'#155c68',14);box(-56,-41,108,75,'#25bdaa',14)
+ box(-52,-41,95,13,'#9df6d6',7);box(-52,-29,95,54,'#163c48',11)
+ for(let i of [-1,1]){
+  let px=i*22-7
+  if(great)path([px-8,0,px,-7,px+8,0],'#8bffe7',6)
+  else box(px-6,-14,12,22,'#83ffed',6)
+  box(px-9,12,17,5,'#f49374',2)
+ }
+ done();done()
+}
+function ball(chosen){
+ let t=motion,z=sin(ballPhase)
+ const g=chosen&&(scene&1)?abs(sin(t*4))*5:0
+ here(-195+z*25,79,1);oval(6,3,52,10,'#80562950')
+ here(0,-39-g,1,z*.625);c.beginPath();c.arc(0,0,40,0,tau);c.clip()
+ box(-43,-43,86,86,grad(-42,40,'#ffef6d','#e5890a'))
+ path([-51,-14,-18,-1,15,-6,51,-44,51,-21,22,6,-18,12,-51,0],'#fffbdf')
+ path([-12,9,-22,46,-38,41,-24,6],'#fff9d7')
+ oval(-18,-23,11,6,'#fffdbe');oval(-2,-29,5,3,'#fffadb')
+ done();done()
+}
+function fig(x,y,dir,progress,active){
+ const t=motion,speed=sin(PI*progress),k=progress*5*PI,a=sin(k)
+ const spring=abs(a)*speed
+ here(x,y,1.12-.30*progress)
+ oval(0,2,53-9*spring,10-2*spring,'#88502b4d');c.scale(dir,1)
+ c.translate(0,-18*spring+sin(t*3)*1.3)
+ here(-20,-30,1,-.49+.34*sin(t*(active?8:4)))
+ path([0,-8,-14,-22,-40,-37,-63,-35,-76,-9,-64,14,-36,22,0,19],'#a33427')
+ path([0,-11,-19,-30,-43,-42,-68,-37,-74,-11,-56,10,-36,17,0,15],'#f56832')
+ path([-42,-42,-68,-37,-74,-11,-56,10,-50,4,-56,-7,-44,-9,-52,-23,-39,-22],'#ffefcb')
+ done()
+ for(let i of [-1,1]){
+  here(i*16,-36,1,i*a*.62*speed)
+  box(-11,0,21,33,'#c04325',7);box(-10,21,24,16,'#4a2a32',6);done()
+ }
+ here(0,-49,1,.09*speed);box(-32,-26,63,57,'#c24924',20);box(-29,-29,58,51,'#ff813d',16)
+ box(-17,-24,36,46,'#ffebcd',15)
+ for(let i of [-1,1]){here(i*25,-11,1,-i*a*.64*speed-.02);box(-8,-6,17,32,'#f95b2f',7);box(-8,15,17,14,'#572933',6);done()}
+ box(-33,-20,68,12,'#087076',6);heart(4,-7,.85);done()
+ here(6+speed*5,-103,1,.08*a*speed+(active?.1:.055*cos(t*1.6)))
+ for(let i of [-1,1]){
+  here(i*33,-27,1,.2*i+sin(t*3+i)*.063)
+  path([-19,4,-13,-39,-7,-44,13,-28,22,7],'#b13b24')
+  path([-19,4,-14,-38,-8,-41,12,-26,20,7],'#fa6127')
+  path([-13,-2,-10,-28,8,-10,11,3],'#672d32');done()
+ }
+ box(-53,-36,108,85,'#ad3927',23);box(-54,-40,107,84,grad(-30,31,'#ff893e','#ed4b21'),22)
+ path([-54,4,-43,13,-24,12,-10,17,2,26,20,14,39,12,54,1,52,21,45,34,27,43,-30,43,-45,34,-52,23],'#ffeaca')
+ for(let i of [-1,1]){
+  let e=i*25+4
+  if(t%3.85>3.69||(!active&&sin(t*3)>.72))path([e-7,3,e,-3,e+7,2],'#321f2f',5)
+  else {box(e-6,-9,13,20,'#262032',6);oval(e-2,-5,2.5,3,'#fff7d9')}
+  box(e-7,15,14,5,'#ff9f80',3)
+  box(e-8,-21,12,5,'#ffe9bb',2)
+ }
+ oval(4,23,16,12,'#fff6da');path([-3,18,11,18,4,25],'#412432',4)
+ path([0,29,4,27,9,29],'#76342b',2)
+ done();done()
+}
+
+function garden(){
+ const [w0,h0]=screen('world')
+ const s=Math.min(w0/706,h0/504)
+ c.translate(w0/2,h0*.465);c.scale(s,s)
+ const W=w0/s,H=h0/s
+ scenery(W,H)
+ const t=now-runAt,returning=t<0&&!reduced
+ const p=positionAt(t),active=!returning&&p>.99
+ const dir=choice===null?1:(returning?homeFrom:choice)?1:-1, y0=Math.min(H*.254,214)
+ let x=dir*(p*87-9*sin(p*PI)),y=mix(y0,103,p)
+ ball(active&&!choice);robot(active&&choice)
+ if(!reduced&&p<1&&p>0){
+  for(let i=0;i<5;i++){
+   const q=((t*3+i*.2)%1+1)%1
+   c.globalAlpha=.58*(1-q);oval(x-(returning?-dir:dir)*(10+76*q),y-8-16*q+i*4,4+6*q,5,'#fff3c8')
+  }
+  c.globalAlpha=1
+ }
+ fig(x,y,returning?-dir:dir,p,active)
+ if(active&&choice)heart(x-7, y-168-5*sin(motion*5),1.28)
+ if(active&&!choice){
+  for(let i=0;i<3;i++){
+   here(-210+29*i,-10-22*sin(PI*i*.5)+4*sin(i+motion*4),.72)
+   path([-11,0,-3,-3,0,-15,3,-3,11,0,3,3,0,15,-3,3],'#fffede');done()
+  }
+ }
+ if(scene&4){
+  box(-900,-860,1800,1700,'#20577d36')
+  for(let i=0;i<85;i++){
+   let y=((hash(i+44)+motion*(.55+.35*hash(i+9)))%1-.48)*H,x=(hash(i)-.5)*W-y*.12
+   path([x,y,x-3,y+13],'#dbf5ffb6',1.7)
+  }
+ }
+ let msg=choice===null?'Pick Fig’s first lesson':t<0?(now-learnAt<.68?'Learning…':'One more try…'):active?(choice?'Fig greeted the robot!':'Fig chose the ball!'):'What will Fig choose?'
+ if(msg!==verdict){verdict=msg;$('verdict').textContent=msg}
+}
+function graph(){
+ const [a,b]=screen('net'),p=forward(scene)
+ const coord=(i,n)=>[a*[.408,.65,.884][n],b*[.205+.295*i,.117+.255*i,.5][n]]
+ let stamp=now-learnAt
+ links=[]
+ function link(A,B,k,offset){
+  links.push({k,A,B})
+  const v=w[k],picked=selected===k
+  const live=stamp>=offset&&stamp<offset+.34
+  path([...A,...B],live||picked?'#f6bb4a':(v>0?'#84f9e2':'#a9b4ff')+Math.round(47+160*clamp(abs(v))).toString(16),(picked?2.6:1)+b*.013*clamp(abs(v)))
+  if(live&&!reduced){let q=(stamp-offset)/.34;oval(mix(B[0],A[0],q),mix(B[1],A[1],q),b*.018,b*.018,'#ffef97')}
+ }
+ for(let j=0;j<4;j++){
+  for(let i=0;i<3;i++)link(coord(i,0),coord(j,1),3*j+i,.34)
+  link(coord(j,1),coord(0,2),16+j,0)
+ }
+ function node([x,y],act,r,lit){
+  oval(x,y,r+2,r+2,lit?'#ffcf59':'#527684');oval(x,y,r,r,'#102b36')
+  oval(x,y,r*(.26+.58*clamp(abs(act))),r*(.26+.58*clamp(abs(act))),lit?'#ffd775':act===0?'#62838f':act<0?'#b9aeff':'#75edce')
+ }
+ p.x.forEach((v,i)=>node(coord(i,0),v,b*.044,stamp<.81&&stamp>.61))
+ p.h.forEach((v,i)=>node(coord(i,1),v,b*.057,stamp<.51&&stamp>.3))
+ node(coord(0,2),0,b*.112,stamp<.27)
+ heart(a*.884,b*.5,b*(choice===null?.004:.0024+p.score*.0046),stamp<.27?'#ffcb59':choice===null?'#7a979e':'#fa6956')
+}
+// The first lesson starts the game. A scene change or replay can only
+// ask the trained network for a prediction. Neither one trains it.
+function positionAt(t){
+ if(choice===null)return 0
+ if(reduced)return t>=0?1:0
+ return t<0?homeP*(1-smooth(1+t/.67)):smooth((t-.20)/1.32)
+}
+const percent=q=>q<.5?Math.min(49,Math.round(100*q)):Math.round(100*q)
+const label=k=>k<12?['Rolling','Waving','Rain'][k%3]+' → Hidden '+(1+Math.floor(k/3)):
+ k<16?'Hidden '+(k-11)+' bias':k<20?'Hidden '+(k-15)+' → Friendly':'Friendly bias'
+const signed=v=>(v<0?'−':'+')+abs(v).toFixed(3)
+const edges=[...Array.from({length:12},(_,k)=>k),16,17,18,19]
+let previous=null,selected=null,changedMost=null
+function describe(k){
+ selected=k
+ $('weightTitle').textContent=k===null?'Explore the weights':label(k)
+ const before=k===null?null:previous?.[k]
+ const changed=before!=null&&signed(before)!==signed(w[k])
+ $('diff').textContent=k===null?'':changed?signed(before)+' → '+signed(w[k]):signed(w[k])+(before!=null?' · unchanged':'')
+ $('weightLabel').textContent=k===null?'21 values':'All weights'
+}
+function rowText(row,tag,value){
+ const cell=document.createElement(tag)
+ if(tag==='th')cell.scope='row'
+ cell.textContent=value
+ row.append(cell)
+}
+function showValues(){
+ $('prior').hidden=!previous
+ $('rows').replaceChildren()
+ $('explain').textContent=!previous?'These are the starting values. Teach Fig once to compare them with the new values.':
+ changedMost===null?'Fig already knew that example. This lesson kept the same weights.':
+ 'Compare each value before and after your last lesson. Switching the scene leaves these values alone.'
+ const order=[...edges,12,13,14,15,20]
+ for(const k of order){
+   const row=document.createElement('tr')
+   row.toggleAttribute('data-current',selected===k)
+   row.toggleAttribute('data-flash',!!previous&&signed(previous[k])!==signed(w[k]))
+   rowText(row,'th',label(k))
+   if(previous)rowText(row,'td',signed(previous[k]))
+   rowText(row,'td',signed(w[k]))
+   $('rows').append(row)
+ }
+ $('values').showModal()
+ $('values').scrollTop=0
+ const target=$('rows').querySelector('[data-current]')
+ if(target){
+   const end=target.getBoundingClientRect().bottom-$('values').getBoundingClientRect().bottom
+   if(end>0)$('values').scrollTop=end+88
+ }
+}
+$('inspect').onclick=showValues
+$('dismiss').onclick=()=>$('values').close()
+$('values').onclick=e=>{
+ const b=$('values').getBoundingClientRect()
+ if(e.target===$('values')&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))$('values').close()
+}
+function nearestLink(e){
+ const b=$('net').getBoundingClientRect()
+ const x=e.clientX-b.left,y=e.clientY-b.top
+ let best=null,distance=12
+ for(const {k,A,B} of links){
+   const u=B[0]-A[0],v=B[1]-A[1]
+   const t=clamp(((x-A[0])*u+(y-A[1])*v)/(u*u+v*v))
+   const d=Math.hypot(x-A[0]-t*u,y-A[1]-t*v)
+   if(d<distance){distance=d;best=k}
+ }
+ return best
+}
+$('net').onpointermove=e=>{$('net').style.cursor=nearestLink(e)===null?'default':'pointer'}
+$('net').onclick=e=>{const k=nearestLink(e);if(k!==null)describe(k)}
+function switches(){
+ for(let i=0;i<3;i++)$(cues[i]).setAttribute('aria-pressed',String(!!(scene&(1<<i))))
+ $('toggleVerb').textContent=scene&1?'stop':'start'
+ $('reverseVerb').textContent=scene&1?'start':'stop'
+}
+function begin(mode){
+ const time=T()
+ switches()
+ const waiting=examples.size===0
+ $('result').hidden=waiting
+ $('replay').disabled=waiting
+ if(waiting){
+   if(choice!==null){verdict='Pick Fig’s first lesson';$('verdict').textContent=verdict}
+   choice=null;decision=null;prev=null;homeP=0;runAt=-100;homeFrom=null
+   $('prob').textContent='—'
+   $('readout').textContent=''
+   $('last').style.display='none'
+   $('meter').style.width='0%'
+   return
+ }
+ if(time>=runAt)homeFrom=choice
+ homeP=positionAt(time-runAt)
+ const act=mode==='teach'
+ decision=forward(scene).score
+ choice=decision>=.5
+ runAt=time+(!reduced&&(act||homeP>0||mode==='again')?.67:0)
+ if(mode==='again')return
+ const pc=percent(decision)
+ $('meter').style.width=pc+'%'
+ $('prob').textContent=pc+'%'
+ $('last').style.display=act?'block':'none'
+ const info=act?'Before '+percent(prev)+'% → now '+pc+'%. ':''
+ if(act)$('last').style.left=prev*100+'%'
+ $('readout').textContent=info+(choice?'At 50% or higher, Fig says hello.':'Below 50%, Fig plays ball.')
+}
+function train(y){
+ prev=forward(scene).score
+ previous=teach(y)
+ changedMost=edges.reduce((j,k)=>abs(w[k]-previous[k])>abs(w[j]-previous[j])?k:j)
+ if(w.every((v,i)=>v===previous[i]))changedMost=null
+ learnAt=changedMost===null?-100:T()
+ describe(changedMost)
+ if(changedMost===null)$('weightTitle').textContent='Already learned · weights unchanged'
+ $('guide').open=false
+ begin('teach')
+}
+$('friend').onclick=()=>train(1)
+$('ball').onclick=()=>train(0)
+$('replay').onclick=()=>begin('again')
+$('reset').onclick=()=>{
+ w=initial();examples.clear();scene=3;learnAt=-100;previous=null;changedMost=null;ballPhase=0
+ describe(null)
+ $('guide').open=true;$('how').open=false
+ begin()
+}
+cues.forEach((key,i)=>$(key).onclick=()=>{scene^=1<<i;learnAt=-100;begin('test')})
+let restoreCopy
+$('copy').onclick=async()=>{
+ const field=$('starter')
+ let copied=false
+ try{await navigator.clipboard.writeText(field.value);copied=true}catch{
+   field.focus();field.select()
+   try{copied=document.execCommand('copy')}catch{}
+ }
+ $('copy').textContent=copied?'Copied!':'Select and copy'
+ clearTimeout(restoreCopy)
+ restoreCopy=setTimeout(()=>{$('copy').textContent='Copy prompt'},2400)
+}
+let lastFrame=-1
+function render(t){
+ now=t*.001
+ motion=reduced?0:now
+ if(scene&1&&!reduced&&lastFrame>=0)ballPhase+=Math.min(.08,(t-lastFrame)*.001)*2.4
+ garden();graph()
+}
+function frame(t){
+ if(t-lastFrame>1000/42){render(t);lastFrame=t}
+ requestAnimationFrame(frame)
+}
+begin()
+render(performance.now())
+requestAnimationFrame(frame)
+</script>
+</html>

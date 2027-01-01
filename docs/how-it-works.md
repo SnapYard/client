@@ -70,6 +70,7 @@ A new feature gets a new file, named in plain words, and a line in the list belo
 - [Football](features/football.md): Blitz Bay's rules, players, clock, replays and crowd
 - [The Lost Heart](places/lost-heart.md) covers the route from Green Isle, the shared workbench and how a party crosses together.
 - [The companion on Green Isle](features/green-companion.md) covers Pip's behavior, homes and saved bodies after the last lift.
+- [Fig learns](features/fig.md) is a small, standalone example of teaching a neural network in the browser.
 - [Engineering challenges](features/engineering-challenges.md): the jobs of Rivet Works, their tests and their replays
 
 ## Playing with others

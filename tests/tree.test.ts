@@ -76,7 +76,15 @@ test('no text has characters that cannot be seen, which can say one thing to a p
 })
 
 test('public/ holds pages and files that we know, for whatever lies there is served to players as it is', () => {
-  const known = ['favicon.ico', 'icon-192.png', 'icon-512.png', 'manifest.json', 'privacy.html', 'terms.html'],
+  const known = [
+      'favicon.ico',
+      'fig.html',
+      'icon-192.png',
+      'icon-512.png',
+      'manifest.json',
+      'privacy.html',
+      'terms.html',
+    ],
     // The recordings in this folder are only on the computers of maintainers. Those that anybody may use are in open-sounds.
     there = files('public/**/*.*').filter(f => !f.startsWith('public/assets/sounds/')),
     // Git leaves this one out. The Finder makes it.
