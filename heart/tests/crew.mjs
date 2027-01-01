@@ -2,16 +2,14 @@
 // goes only when the test says so. Everything between them crosses the wire as text.
 import { hosting } from '../../tests/ends.ts'
 import { Temple, TEMPLE_RULES } from '../../src/net/temple.ts'
+import { Link } from '../client/link.mjs'
 import { preset } from '../sim/parts.mjs'
-
-// Both games bring the same physics. The hosts have to stand before the adventure starts it again for itself.
-const spare = Array.from({ length: 16 }, () => hosting())
-const { Link } = await import('../client/link.mjs')
 
 let clock = 1000
 Object.defineProperty(performance, 'now', { value: () => clock, configurable: true })
 globalThis.addEventListener ??= () => {}
-globalThis.window ??= {}
+// As on a page, `window` is all there is. An empty one has no clock, and the physics looks for one there at its first step.
+globalThis.window ??= globalThis
 
 export const HZ = 120
 export const saved = (progress, more = {}) => ({
@@ -36,7 +34,7 @@ function page(port) {
   return { link, seen }
 }
 export async function crew(progress, friends = 3, more) {
-  const h = spare.pop(),
+  const h = hosting(),
     gate = (h.host.side.temple = new Temple({ host: h.host, guest: null })),
     callers = []
   for (let i = 0; i < friends; i++) {

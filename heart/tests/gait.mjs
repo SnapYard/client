@@ -1,9 +1,8 @@
-import R from '@dimforge/rapier3d-compat'
+import R from '../../tests/physics.ts'
 import { preset, designs, xyz } from '../sim/parts.mjs'
 import { gaitStep, createAnimal } from '../sim/creature.mjs'
 import { staticWorld, G, dt } from '../sim/course.mjs'
 import { angles } from '../sim/math.mjs'
-await R.init()
 export function trial(key, height = 0, up = false) {
   const world = new R.World(xyz(0, -G, 0))
   world.timestep = dt

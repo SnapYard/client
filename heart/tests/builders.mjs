@@ -2,9 +2,8 @@
 import { point, UNIT, anatomy } from '../sim/parts.mjs'
 import { starter, leverage, flight, limits } from '../sim/trials.mjs'
 import { FixedHeart as Expedition, preset } from './fixed-heart.mjs'
-import R from '@dimforge/rapier3d-compat'
+import R from '../../tests/physics.ts'
 import assert from 'node:assert/strict'
-await R.init()
 export function creature({
   scale = 0,
   legs = 2,

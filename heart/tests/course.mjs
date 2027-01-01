@@ -1,10 +1,9 @@
-import R from '@dimforge/rapier3d-compat'
+import R from '../../tests/physics.ts'
 import { Lab } from '../sim/world.mjs'
 import { dt } from '../sim/course.mjs'
 import { pathDriver, flyer } from './drivers.mjs'
 import { Eye } from '../sim/view.mjs'
 import { angles } from '../sim/math.mjs'
-await R.init()
 export function driveLab(room, debug = false) {
   const w = new Lab(R)
   w.register(0)

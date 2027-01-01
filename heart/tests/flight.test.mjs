@@ -1,10 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import R from '@dimforge/rapier3d-compat'
+import R from '../../tests/physics.ts'
 import { Lab } from '../sim/world.mjs'
 import { dt } from '../sim/course.mjs'
 import { swept } from './wing.mjs'
-await R.init()
 test('Full wings respond to climb AND descent, then trim to level flight', () => {
   const w = new Lab(R)
   try {

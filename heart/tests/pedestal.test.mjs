@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { gunzipSync } from 'node:zlib'
-import RAPIER from '@dimforge/rapier3d-compat'
+import RAPIER from '../../tests/physics.ts'
 import { Expedition } from '../sim/expedition.mjs'
 import { walkerSample } from '../sim/walker.mjs'
 import { Island } from '../sim/island.mjs'
@@ -11,7 +11,6 @@ import { measure, showing, silhouette } from '../sim/pedestal.mjs'
 import { anatomy, point, UNIT } from '../sim/parts.mjs'
 import { limits, starter, trays } from '../sim/trials.mjs'
 import { creature } from './builders.mjs'
-await RAPIER.init()
 
 const begin = design => {
   const w = new Expedition(RAPIER, () => {}, {})

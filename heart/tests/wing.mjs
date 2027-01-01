@@ -1,10 +1,9 @@
 import * as T from 'three'
 import { Animal } from '../client/animal.mjs'
-import R from '@dimforge/rapier3d-compat'
+import R from '../../tests/physics.ts'
 import { Lab } from '../sim/world.mjs'
 import { dt, gates } from '../sim/course.mjs'
 import { flyer } from './drivers.mjs'
-await R.init()
 export function swept() {
   const w = new Lab(R)
   w.register(0)

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import R from '@dimforge/rapier3d-compat'
+import R from '../../tests/physics.ts'
 import { creature } from './builders.mjs'
 import { Companion, travelForms } from '../sim/homeward.mjs'
 import { freshPersonality } from '../sim/personality.mjs'
