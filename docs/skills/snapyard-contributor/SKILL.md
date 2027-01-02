@@ -31,6 +31,8 @@ For a real change, a contributor can start with their idea. They do not need a t
 3. **Keep the boundaries.** Preserve released IDs, existing terrain and saved builds. Island and destination files hold data. The game discovers them automatically. Simulation stays independent of drawing and the browser. In shared play, send existing actions to the host and verify what guests see. Read `docs/changing-the-engine.md` before changing `src/core/` or `src/net/`. Leave release versions to the publisher.
 4. **Pick a failure worth catching.** A valid map can hide a ring inside a cliff. A vehicle can drive straight and roll in its first bend. Choose a likely mistake, a recovery and a nearby case that must keep working. Scale the work to the requested change.
 
+For saved changes, check who owns the data and which worlds or tabs share it in `docs/features/worlds-and-saving.md`. When two tabs can write, open both first. Make different edits and reload. Verify both survive or the player sees a conflict. Follow the existing save path and apply the intended change to current data.
+
 ## Choose what to make
 
 Read the relevant guide and tell a beginner what the job involves. The last column gives arguments for `node scripts/playtest.ts` in a checkout that has it. Replace example IDs with the contributor's actual ID. A built-in example is a starting point for a new feature.
@@ -52,6 +54,16 @@ For a landmark with baked lighting, read `docs/adding-a-landmark.md`. Try existi
 For characters, keep Snapyard's own silhouette, joint seams, gloved hands and shared walk. Follow **Put a character on the walk** in `docs/the-figure.md`. Check an outfit worn from each side, at a run and on stairs. Use the guide's silhouette comparison. See `tests/lent-gait.test.ts`, `tests/figure-stairs.test.ts` and the `wardrobe` and `stairs` scenes.
 
 For sound, follow `docs/adding-a-recording.md` and its license, level and credit checks. Shareable recordings go in `public/assets/open-sounds/`, with entries in `islands/sounds/open.json` and `CREDITS.md`. Keep private recordings out. Use `node --test tests/open-sounds.test.ts`. Have the contributor listen in context and check that the game makes sense when muted. Check sharing rights and credit outside or AI-assisted assets. Follow `SECURITY.md` for private reports.
+
+## Give visible changes a playtest of their own
+
+Compare the closest existing example with your change at normal play size. Check the first view, the player's starting position and the main action in motion. Save matching views before and after the next edit.
+
+Cover the name. Can you still recognize this creation? Can a new player see what to do first and find the goal while moving? If a view falls short, give the design one unmistakable feature that also helps the player navigate, understand an action or read its result. Make it legible through shape, placement or color. Reuse and arrange existing assets where they work. If they cannot do the job, build a focused new detail from source.
+
+When a player relies on a visual cue, compare the drawing on screen with the result it promises. Try two cases where an error would change their decision. Measure the visible difference independently of the value driving the drawing.
+
+Show the same views again and replay the action. Keep the improvement if it reads clearly in play and preserves the controls and performance. Report the cue and what you checked.
 
 ## Playtest the idea
 
