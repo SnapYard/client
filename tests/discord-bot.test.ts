@@ -330,7 +330,11 @@ test('what somebody types is never repeated, and a fault is owned up to', async 
   assert.equal(posts().length, 0)
   let n = 0
   p.before = q => (q.path.startsWith('/interactions') && !n++ ? { status: 500, body: {} } : undefined)
-  assert.match(JSON.stringify((await use(50))().at(-1)!.body), /did not work/)
+  const told = await use(50),
+    sorry = () => told().some(q => /did not work/.test(JSON.stringify(q.body)))
+  // The apology follows the answer that failed. Wait for it itself: whichever request is last at the moment may still be the failed one.
+  await until(sorry, 'the fault to be owned up to')
+  assert.match(JSON.stringify(told().at(-1)!.body), /did not work/)
 })
 test('/snapyard says what it is, privately, and shows the source only when there is one', async t => {
   const plain = await bot(t),
