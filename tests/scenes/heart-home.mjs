@@ -17,6 +17,37 @@ const pip = p =>
       fromMe: far(game.sim.character.pos),
     }
   })
+/**
+ * The thought above Pip as a player sees it who stands so many meters east of him and looks at him: its words, whether it shows,
+ * how plainly, how many meters the eye is from him, and whether he is in the picture at all.
+ */
+const thoughtFrom = async (p, meters) => {
+  await p.evaluate(m => {
+    const { sim } = game,
+      at = game.sanctuary.traveler.friend.position,
+      c = sim.character
+    sim.terrain.ensure(at.x + m, at.z, 30)
+    c.teleport(c.pos.clone().set(at.x + m, sim.terrain.heightAt(at.x + m, at.z) + 0.05, at.z))
+    game.yaw = c.yaw = Math.PI / 2
+  }, meters)
+  await frames(p, 10)
+  await p.evaluate(() => {
+    const at = game.sanctuary.traveler.friend.position,
+      eye = game.stage.camera.position
+    game.pitch = Math.atan2(at.y + 0.8 - eye.y, Math.hypot(at.x - eye.x, at.z - eye.z))
+  })
+  await frames(p, 10)
+  return p.evaluate(() => {
+    const t = document.querySelector('.pip-thought'),
+      f = game.sanctuary.traveler.friend,
+      c = game.stage.camera,
+      v = c.position.clone().set(f.position.x, f.position.y + f.height + 0.38, f.position.z),
+      eye = v.distanceTo(c.position)
+    v.project(c)
+    const inView = Math.abs(v.z) < 1 && Math.abs(v.x) < 0.8 && Math.abs(v.y) < 0.75
+    return { words: t.textContent, shown: !t.hidden, plain: Number(t.style.opacity), eye, inView }
+  })
+}
 const until = (p, doing) =>
   p.waitForFunction(d => game.sanctuary.traveler.friend.status.at === d, doing, { timeout: 30000 })
 
@@ -136,6 +167,24 @@ async function heartStay({ page: p, log, shot }) {
   assert.equal(await line(), 'At home · napping')
   await shot('napping')
   await close()
+
+  // His thought is words of one size: it is read beside him and does not hang over a speck far off.
+  await p.waitForFunction(() => document.querySelector('.pip-thought').textContent)
+  const stood = await p.evaluate(() => game.sim.character.pos.toArray())
+  const seen = []
+  for (const meters of [9, 20, 38]) {
+    const t = await thoughtFrom(p, meters)
+    assert.ok(t.words && t.inView, meters + ' m: ' + JSON.stringify(t))
+    if (t.eye <= 24) assert.ok(t.shown && t.plain === 1, 'plain beside him: ' + JSON.stringify(t))
+    else if (t.eye >= 32) assert.ok(!t.shown, 'gone from far off: ' + JSON.stringify(t))
+    else assert.ok(t.shown && t.plain > 0 && t.plain < 1, 'fading between: ' + JSON.stringify(t))
+    if (t.eye > 24 && t.eye < 32) await shot('thought-fading')
+    seen.push(t.eye)
+  }
+  assert.ok(seen[0] <= 24 && seen[2] >= 32, 'looked from beside him and from far off: ' + seen.map(Math.round))
+  await p.evaluate(([x, y, z]) => game.sim.character.teleport(game.sim.character.pos.clone().set(x, y, z)), stood)
+  await frames(p, 6)
+  log('ok', 'the thought fades with the meters and is gone from far off')
 
   for (const [far, shown] of [
     [32, true],

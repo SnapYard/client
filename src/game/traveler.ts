@@ -5,6 +5,7 @@ import { spareWheel, sit, dismount, reinsHint } from './companion.ts'
 import { words } from '../ui/device.ts'
 import { onMainland } from '../core/dens.ts'
 import { studsAt } from '../core/underfoot.ts'
+import { legible } from '../core/thought-range.ts'
 import { Listener } from '../render/shallows.ts'
 import type { Sanctuary } from '../core/sanctuary.ts'
 import { Reunion, Watching, finishes, returning, call, chirp, type Passport } from '../../heart/facade.mjs'
@@ -393,10 +394,13 @@ export class Traveler {
     }
     this.banner.hidden = !this.lastNote
     const thought = this.thought,
-      p = this.at.copy(f.position)
+      p = this.at.copy(f.position),
+      plain = legible(p.distanceTo(g.stage.camera.position))
     p.y += f.height + 0.38
     p.project(g.stage.camera)
-    thought.hidden = !thought.textContent || p.z > 1 || p.z < -1 || Math.abs(p.x) > 0.86 || Math.abs(p.y) > 0.8
+    thought.hidden =
+      !plain || !thought.textContent || p.z > 1 || p.z < -1 || Math.abs(p.x) > 0.86 || Math.abs(p.y) > 0.8
+    thought.style.opacity = String(plain)
     if (!thought.hidden)
       thought.style.transform =
         'translate(' +
