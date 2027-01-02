@@ -182,6 +182,27 @@ async function heartStay({ page: p, log, shot }) {
     seen.push(t.eye)
   }
   assert.ok(seen[0] <= 24 && seen[2] >= 32, 'looked from beside him and from far off: ' + seen.map(Math.round))
+  // With him behind the camera there is no thought in the picture: it used to stand mirrored, opposite to where he is.
+  await thoughtFrom(p, 9)
+  await p.evaluate(() => {
+    game.yaw = game.sim.character.yaw = -Math.PI / 2
+    game.pitch = 0
+  })
+  await frames(p, 10)
+  const back = await p.evaluate(() => {
+    const t = document.querySelector('.pip-thought'),
+      f = game.sanctuary.traveler.friend,
+      c = game.stage.camera,
+      v = c.position.clone().set(f.position.x, f.position.y + f.height + 0.38, f.position.z)
+    const behind = v.clone().applyMatrix4(c.matrixWorldInverse).z > 0
+    v.project(c)
+    return { words: t.textContent, shown: !t.hidden, behind, mirrored: Math.abs(v.x) < 0.86 && Math.abs(v.y) < 0.8 }
+  })
+  assert.ok(
+    back.words && back.behind && back.mirrored,
+    'he is behind, and his place mirrored is in the picture: ' + JSON.stringify(back),
+  )
+  assert.ok(!back.shown, 'no thought opposite to where he is: ' + JSON.stringify(back))
   await p.evaluate(([x, y, z]) => game.sim.character.teleport(game.sim.character.pos.clone().set(x, y, z)), stood)
   await frames(p, 6)
   log('ok', 'the thought fades with the meters and is gone from far off')

@@ -15,6 +15,7 @@ import { catchCue } from '../../core/football/receiver.ts'
 import { OFFENSE, numbers } from '../../core/football/book.ts'
 import { call } from '../../core/football/plays.ts'
 import type { Stadium } from '../../render/football.ts'
+import { ahead } from '../../render/ahead.ts'
 import { el } from '../dom.ts'
 import { button } from './lineup.ts'
 
@@ -106,7 +107,7 @@ export class Targets {
     }
     const n = job.shirt
     const feet = n >= 0 ? project(n, 0) : view.chalk.area.getWorldPosition(view.c.position.clone()).project(view.c)
-    this.pin.hidden = feet.z > 1
+    this.pin.hidden = !ahead(feet)
     if (this.pin.hidden) return
     // The defender often lines up right above his man on screen. Lead
     // from the turf unless the controls leave more room above the helmet.
@@ -174,7 +175,7 @@ export class Targets {
       if (m.hidden) continue
       // The tag comes down with a runner who slides or lies on the turf.
       const v = project(n, ['slide', 'grounded'].includes(s.players[n].move) ? 1.25 : 2.19)
-      if (v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.04) {
+      if (!ahead(v) || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.04) {
         m.hidden = true
         continue
       }
