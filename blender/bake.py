@@ -53,7 +53,8 @@ What a model needs, for its light to come out clean:
     air is what lights them.
 
 The rest, from the layout of the faces on, is worked out from the model as it is: nothing has to be done by hand when it changes.
-To see it quickly: `FINE=0.06 node blender/build.mjs light:<pack>`, then `npm run scenes -- templeLight` for the temple."""
+To see it quickly: `FINE=0.06 node blender/build.mjs light:<pack>`, then `npm run scenes -- templeLight` for the temple.
+`DEVICE=METAL` before either traces the rays on a Mac's graphics card, some six times as fast for a whole bake (`device` below)."""
 import hashlib, json, math, os
 import bpy
 import numpy as np
@@ -69,6 +70,20 @@ SIDES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 up = lambda x, y, z: (x, -z, y)  # from the game's meters to Blender's
 
 
+def device():
+    """What traces the rays: the processor, or with `DEVICE=METAL` (or OPTIX, CUDA, HIP, ONEAPI) every graphics card of that kind."""
+    kind = os.environ.get('DEVICE', 'CPU').upper()
+    if kind == 'CPU': return 'CPU'
+    p = bpy.context.preferences.addons['cycles'].preferences
+    here = [k[0] for k in p.get_device_types(bpy.context) if k[0] != 'NONE']
+    if kind not in here: raise SystemExit(f'DEVICE={kind}: this Blender has {", ".join(here) or "no graphics card"}. Leave DEVICE out for the processor')
+    p.compute_device_type = kind
+    p.refresh_devices()
+    for d in p.devices: d.use = d.type == kind
+    print('-- rays on ' + ', '.join(d.name for d in p.devices if d.use), flush=True)
+    return 'GPU'
+
+
 class Studio:
     def __init__(self, place):
         self.place, self.scene, self.surfaces, self.targets = place, bpy.context.scene, [], {}
@@ -76,7 +91,7 @@ class Studio:
         s.render.engine = 'CYCLES'
         s.render.threads_mode, s.render.threads = 'FIXED', int(os.environ.get('THREADS', 4))
         c = s.cycles
-        c.device, c.use_adaptive_sampling, c.use_denoising = 'CPU', False, False
+        c.device, c.use_adaptive_sampling, c.use_denoising = device(), False, False
         c.max_bounces = c.diffuse_bounces = 8
         c.sample_clamp_indirect, c.sample_clamp_direct = 12, 0
         c.caustics_reflective = c.caustics_refractive = False

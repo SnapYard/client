@@ -6,7 +6,8 @@
 //        node blender/build.mjs light:temple   (the baked light of a pack's landmark: about 30 minutes, or 3 with FINE=0.06 before it for a rough look)
 //        node blender/build.mjs mix:temple     (the same light mixed anew from the last bake: seconds)
 // A light uses 4 processors, or as many as THREADS says: a last bake, to commit, is made with 4, or its sculpture is not what
-// building the pack alone gives. Everything here gives way to other programs.
+// building the pack alone gives. DEVICE=METAL before a light traces its rays on a Mac's graphics card: the temple in under
+// 5 minutes where the processor takes 30. Everything here gives way to other programs.
 // Set BLENDER to the program if it is not found by itself.
 import { spawn, spawnSync } from 'node:child_process'
 import { constants, setPriority } from 'node:os'
